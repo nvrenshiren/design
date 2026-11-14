@@ -20,17 +20,11 @@ web
 
 ## Capabilities and Constraints
 
-- 保持可静态部署的交付方式，保留旧 token 别名兼容；源码可拆分并预编译，不把现有 dist 当成可清空构建目录。
-- 提供可操作示例与浅深主题、响应式布局、键盘操作和减少动效支持。
-- 真实产品案例、客户数量、性能指标及原生实现不得虚构。演示数据需明确标示。
-- 用户于 2026-10-19 确认以多业务通用为基线，采用直接代码设计与浏览器验证。
-- 用户进一步明确以 Ant Design / shadcn 等成熟设计系统的预设 token 为基础，并要求两套体系都可见。文档分别展示 Ant Design v6 与 shadcn/ui 的真实组件和预设，不把一种体系的示例标记为另一种。
-- 用户随后纠正 shadcn/ui 色系与既有组件动效：官方预设是基础，两套体系仍需共享 COHESION 品牌语义；既有动效参考与品牌预设应可完整查阅，暂停时保留可见的最终状态。
-- 用户要求参考 Transitions.dev 的整个 Transitions 目录，在 shadcn/ui 中分类实现，并明确包括 Pro 公开演示的自主实现；不访问或复制付费私有源码。
-- 新增动效优先采用 CSS3；需要脚本补间时优先 Anime.js。React 状态、事件和定时状态交接不等同于脚本逐帧动画。
-- 用户继续要求重点细化 Pro 的图片展开、烟雾消散与彩屑，优先贴近公开预览的轨迹和材质；保留 shadcn 语义、品牌配色及 CSS3 优先策略，明确 Canvas 自主近似与实际性能观测的边界。
-- 用户明确要求全系统自有样式迁移至 Tailwind；文档、shadcn、Transitions、原参考和品牌基础样式已完成迁移，正式主题、Logo、组件与行为保留，未引入 UnoCSS，也未把旧选择器搬进规则对象或 `@apply`。
-- 用户进一步要求整个设计系统不再使用手写原生 CSS，并评估 UnoCSS 与现有 Tailwind 方案的选型。当前页面、组件、Transitions 与既有动效参考中的自有布局和状态样式已迁入 Tailwind；静态关键帧由正式插件生成，彩屑运行时通过结构化 CSSOM 添加关键帧。Tailwind 编译产物、第三方组件样式与 Token 快照仍是必要的生成／运行资源；迁移范围、工具链和分构建验证见 `docs/tailwind-migration-2026-10-19.md`。不把旧选择器或 CSS 字符串移入配置后宣称完成迁移。
+- 支持静态部署、可操作预览、浅深主题、响应式布局、键盘操作与减少动效；兼容 Token 和分发边界见 [README](README.md) 与 [分发说明](dist/README.md)。
+- 预览基于 Ant Design 与 shadcn/ui 展示真实组件；两套体系都映射 COHESION 品牌语义，但产品接入时应选定合适的基础体系并保持一致。
+- 页面、组件、Transitions 和品牌基础样式中的自有布局与状态样式使用 Tailwind；静态动效由插件生成，运行时彩屑使用结构化 CSSOM。生成产物、第三方样式及 Token 快照属于必要资源。实现边界见 [Tailwind 迁移记录](docs/tailwind-migration-2026-10-19.md)。
+- 动效优先采用 CSS；需要补间时使用现有 Anime.js。示例只实现公开演示范围内的自主版本，不复制付费私有源码，也不宣称逐像素或全设备性能一致。
+- 演示数据、性能结论和平台能力以仓库中可复核的证据为准；原生 APP 与小程序组件、转换器尚未实现。
 
 ## Brand Commitments
 
@@ -40,14 +34,11 @@ web
 
 ## Evidence on Hand
 
-- theme/cohesion-theme.json 为品牌定制入口，theme/create-theme.mjs 共用官方算法与可读性扩展；tokens/tokens.css 和 tokens/tokens.json 为派生产物，tokens/sync-tokens.mjs 提供兼容校验入口。
-- theme/shadcn-preset.json 保留 shadcn/ui 官方 new-york / neutral 原值；theme/create-shadcn-theme.mjs 映射共享品牌配置，theme/shadcn-tokens.json 为品牌主题生成快照。组件源码在 preview/shadcn/，由 components.json 记录官方 CLI 配置。Tailwind 和 Portal 在独立 ShadowRoot 作用域运行。
-- reference/ 与 vendor/ 包含可运行的品牌动效参考。
-- preview/shadcn/transitions/ 提供 43 项自主 React 扩展和六类用途目录，基础源码组件共 27 个；42 项 CSS3、1 项 CSS3 配合 Anime.js 4.5.0。新增扩展复用 shadcn 主题及交互，历史 27 项参考仍在原动效页独立维护。来源与接入见 docs/shadcn-transitions-2026-10-19.md。
-- 编辑式媒体样板统一使用 `dist/graphics/cohesion-signal.svg` 与固定 Logo 三色；已纳入场景模式、Ant Design 内容组件、shadcn 产品组合，以及字体和布局规范页。通过现有浅色产品强调与主题 Token 适配，不改变状态语义或组件基础比例。
-- pro-image、pro-smoke、pro-confetti 为三项独立 CSS3 模块，effects 保留兼容导出；迁移前 Pro 版本 433 项／12 张截图与 ship、公共 ConfigProvider 状态稳定性诊断保留历史范围，见 docs/pro-transitions-refinement-2026-10-19.md。
-- 自有样式现在由 doc:/tw:/sc:/mr:/bb:/cb: 六类 Tailwind 工具类编译；63 静态动效为正式插件关键帧，彩屑用结构化 CSSOM/adopted sheet，响应断点为正式有序 at-most-N 插件。旧 10 个选择器 CSS 已删除。确认构建 433 项通过，最终断点构建另有 180 项专项通过，均无失败／浏览器错误；不得合称同构建 613。18 张截图已有来源；新的五节独立终审 ship、0 实质待修复，范围见 docs/tailwind-migration-2026-10-19.md。
-- docs/design-system-audit-2026-10-19.md 记录 v1.1 历史修复；当前接入以 README.md 和 DESIGN.md 为准。
+- `theme/cohesion-theme.json` 是 Ant Design 品牌配置；`theme/create-theme.mjs` 负责主题派生，`tokens/` 保存生成快照。
+- `theme/shadcn-preset.json` 保留 shadcn 官方预设来源；`theme/create-shadcn-theme.mjs` 派生 COHESION 品牌主题，组件与主题作用域位于 `preview/shadcn/`。
+- `preview/shadcn/transitions/` 提供 43 项自主交互扩展；`reference/` 与 `vendor/` 保存旧动效参考的源码及可运行资源。接入边界见 [Transitions 说明](docs/shadcn-transitions-2026-10-19.md) 与 [分发说明](dist/README.md)。
+- C 端媒体样板使用 `dist/graphics/cohesion-signal.svg` 和固定 Logo 三色；装饰素材不承担功能状态语义。
+- 当前源码、生成产物和已知限制以 `README.md`、`DESIGN.md`、主题工厂及 [一致性审计记录](docs/design-system-consistency-audit-2026-11-03.md) 为准；带日期的验证结果仅适用于所列版本与范围。
 
 ## Product Principles
 

@@ -38,7 +38,7 @@
 
 - `preview/src/views/Overview.jsx` 与 `index.html` 的概览说明此前仍把“内容、工具、服务”说成产品范围，与 `PRODUCT.md`／`DESIGN.md` 中的管理后台、C 端、商业展示三类产品定位不一致。现已同步首页主文案和搜索／分享元描述，并将交互样例标签从“预览产品类型”改为“预览业务场景”。
 - `.impeccable/surfaces/index-html.md` 仍要求沿用旧方向，并把历史场景当成产品家族；现已改为服从 `PRODUCT.md`／`DESIGN.md` 的当前定位，补上浅深画布要求，并修复 “The63” 拼写。
-- `DESIGN.md` 之前把 10 月 19 日的品牌与动效报告指作当前状态；`docs/shadcn-brand-and-motion-2026-10-19.md` 也写有“当前最新构建”。现已标为历史记录，指向后续迁移记录和本报告。`docs/theme-isolation-and-shadcn-2026-10-19.md` 的后续记录链接已同步。
+- `DESIGN.md` 之前把阶段性品牌与动效记录指作当前状态；相关报告曾改标为历史记录。本次维护复核中，已将这些已被当前规范和后续审计取代的阶段记录移除。
 - `README.md` 的组件清单将“本轮增加”留在长期说明中；现已改为当前组件集合描述，并说明 Tailwind 项目与非 Tailwind CSS Token 接入的适用范围。
 - `index.html` 的搜索／分享描述仍列出旧的“内容、工具与服务”；现已与当前三类产品表达同步。
 - `PRODUCT.md` 将全系统 Tailwind 迁移继续描述为“目标、提出后尚未迁移”，与当前已经完成的样式迁移记录矛盾；现已按当前实现及正式迁移记录改写，并说明生成 CSS、第三方样式与 Token 快照仍是必要产物。
@@ -82,3 +82,9 @@ git diff --check    passed
 截至本次复核，仓库精确锁定的 Ant Design `6.6.8`、Tailwind `4.3.3` 与 shadcn CLI 源码快照 `4.22.0` 均低于 npm 当前版本 `6.7.0`、`4.3.5` 与 `4.23.0`，见 [Ant Design npm](https://www.npmjs.com/package/antd)、[Tailwind CSS npm](https://www.npmjs.com/package/tailwindcss) 与 [shadcn CLI npm](https://www.npmjs.com/package/shadcn)。当前文档描述的是实际锁定版本和 2026-10-19 源码快照，不是“最新版”承诺；版本漂移需要单独进行兼容性升级与完整回归评估，不能只改说明文字或来源元数据。
 
 本次只修正文档指向、运行时版本展示和快照命名，没有更换已验证的依赖基线。Token 源配置没有发现需要修正的值；带日期的历史构建计数与结论继续保留为历史数据。
+
+## 维护复核（2026-11-15）
+
+本次复核检查源码、构建与生成脚本、所有 Markdown 和本地文档链接。README 与 DESIGN 中重复的历史测试计数和本机临时报告路径已移除，`PRODUCT.md` 从需求时间线改为当前能力与约束；Canvas 与品牌图形重复说明已合并。V1.1 审计、初版重设计、早期 shadcn 补齐／品牌修正和重复的组件审计报告已删除；与之对应的 11 张不再引用的旧截图，以及无引用、无生成入口的 `vendor/transitions-manifest.json` 也已清理。Tailwind 迁移、Transitions 实现与动效参数、Pro 细化和最近一致性审计仍保留为后续维护所需资料。
+
+本轮未修改运行时代码、主题配置或依赖。只读检查通过：`pnpm check`、`pnpm check:styles`、27 个 Node 脚本语法检查、10 个 package 脚本入口检查、108 个 Markdown 本地链接检查（缺失 0）及 `git diff --check`。本轮未运行浏览器回归套件，也没有将历史浏览器回归数扩写成当前验证结论。

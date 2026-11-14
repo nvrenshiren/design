@@ -131,21 +131,13 @@ COHESION 的统一感来自稳定的品牌资产与使用规则，也来自克�
 
 头部仅摘录常用 token，不作为独立配置入口。未加前缀的既有键保持 Ant Design `light`／`comfortable` 语义，`dark-` 来自 `dark`；`shadcn-` 键摘录 COHESION 浅深主题。Ant Design 源为 [theme/cohesion-theme.json](theme/cohesion-theme.json) 与 `theme/create-theme.mjs`；[tokens/tokens.json](tokens/tokens.json) 保存完整快照，由 `scripts/generate-antd-tokens.mjs` 维护（536 token × 4 模式）。shadcn 官方基础保存在 [theme/shadcn-preset.json](theme/shadcn-preset.json)，`theme/create-shadcn-theme.mjs` 将共享品牌角色映射为每模式 41 个语义／圆角变量；`scripts/generate-shadcn-tokens.mjs` 同时生成 [theme/shadcn-tokens.json](theme/shadcn-tokens.json) 快照与 CSS。shadcn CLI（4.22.0）与 `retrievedAt` 是 2026-10-19 源码快照的获取记录，不是运行依赖或最新版本承诺；配置与适配记录在预设和 `components.json`，配置 style 为 `new-york`，Tailwind 4 实际解析 registry 为 `new-york-v4`。调整后同步摘要。
 
-以下审阅结果、计数和截图是各自标明日期的历史构建记录，不能代替当前工作树的复核。`.impeccable/review/` 是本地产物目录，报告未纳入版本控制；下文提及的具体本地报告路径仅记录当时的文件位置，新克隆不保证包含它们。可持续引用的审阅摘要、实现记录与截图保存在 `docs/`。
+## Source and validation boundaries
 
-[公开重设计记录](docs/design-system-redesign-2026-10-19.md) 保存 `ship` 终审结论、56 个组合、27 项通过的交互检查及 20 张截图的覆盖范围。代表视图见 [桌面概览](docs/redesign-assets/overview-desktop.png)、[手机概览](docs/redesign-assets/overview-mobile.png) 与 [深色组件](docs/redesign-assets/components-dark.png)。原始本地证据 `.impeccable/review/finish-review.md`、`.impeccable/review/browser-review-final.json` 不部署，不作为公共下载链接。
+正式品牌规则见本页；Ant Design 与 shadcn 的实现入口和运行方式见 [README](README.md)；资源分发见 [dist/README.md](dist/README.md)。主题工厂、Token 生成器和 Tailwind 入口是配置事实源，编译文件与镜像不应手工编辑。
 
-[上一轮局部主题与 shadcn 记录](docs/theme-isolation-and-shadcn-2026-10-19.md) 保存当时独立 `ship` 结论、26 项回归通过、0 个浏览器运行错误及 9 张截图的审阅范围，包含当时的 32 个变量。其截图和黑白预设属于历史版本，不能证明后续品牌主题和动效修正已通过；10 月 19 日之后的 Tailwind 接入与验证范围见[迁移记录](docs/tailwind-migration-2026-10-19.md)，当前静态镜像核验见 [2026-11-03 一致性审计](docs/design-system-consistency-audit-2026-11-03.md)。
+自有布局与状态样式使用 Tailwind，静态关键帧由正式插件生成，彩屑运行时通过结构化 CSSOM 创建。生成 CSS、第三方组件样式和 Token 快照是必要的运行资源，不属于手写样式源。实现边界见 [Tailwind 迁移记录](docs/tailwind-migration-2026-10-19.md)；Transitions 的动效参数与专门规则见 [核对记录](docs/transitions-fidelity-2026-10-19.md) 和 [Pro 动效说明](docs/pro-transitions-refinement-2026-10-19.md)。
 
-上一轮品牌与动效修正已获独立 **ship** 结论：当时构建的常规（26 项）、品牌（18 项）和动效（38 项）回归共（82 项）通过，三份记录均无浏览器运行错误，`pnpm check` 通过。独立审阅逐张查看该轮（9 张）截图并核对源码；代表视图见 [shadcn 深色组件](docs/redesign-assets/brand-shadcn-dark-desktop.png)、[手机浅色组件](docs/redesign-assets/brand-shadcn-light-mobile.png)、[完整动效入口](docs/redesign-assets/brand-motion-desktop.png)。结论限于当时已记录的 Chromium Web 场景，不外推为完整 WCAG 或原生平台认证；本地报告为 `.impeccable/review/brand-motion-finish-review.md`。
-
-首轮扩充完整（43 项）shadcn Transitions 交互的历史记录：新增回归（305 项）通过，原常规／品牌／动效（82 项）在当时构建重跑通过，共（387 项）、0 失败、0 浏览器运行错误，`pnpm check` 通过。已捕获（10 张）浅深、桌面、手机与关键交互证据，代表视图见 [浅色画廊](docs/transition-assets/native-transitions-light-desktop.png)、[深色画廊](docs/transition-assets/native-transitions-dark-desktop.png)、[手机画廊](docs/transition-assets/native-transitions-light-mobile.png)、[拖放](docs/transition-assets/native-transitions-drag.png)、[卡片扇出](docs/transition-assets/native-transitions-pro-stack.png)。独立终审结论为 **ship**，无实质待修复问题；审阅逐张核对全部（10 张）截图、43 项源码映射、CSS3／Anime.js、主题、控制与来源边界，并确认 5 项局部动效例外理由成立。结论限于当前已记录的 Chromium Web 范围，报告为 `.impeccable/review/native-transitions-finish-review.md`；详细范围见 [Transitions 实现记录](docs/shadcn-transitions-2026-10-19.md)。
-
-上一轮按照官网逐个操作（43 项）公开演示，修正页面大位移、面板方向、头像进出曲线、矩阵相位和图片 Portal 缓动失效等差异。[逐项核对表](docs/transitions-fidelity-2026-10-19.md) 保留每项来源、观察时长与缓动、修正摘要和 shadcn／品牌适配边界。该历史构建的 Transitions（325 项）和常规／品牌／历史动效（82 项）共（407 项）通过，0 失败、0 浏览器运行错误，`pnpm check` 通过，捕获（15 张）截图并嵌入来源；设计检测（9 项）局部弹性提示均记录意图。独立终审初次仅指出目录三处旧说明合为（1 项）fix，同步后 Verdict Pass 确认（1/1 项）解决、0 项剩余，判定 **ship**。原 fix 与最终 verdict 完整保留；407 项与 15 张证据仅证明该历史版本。
-
-迁移前 Pro 版本已细化图片展开、烟雾消散与彩屑，用连续曲面、540ms 整图柔化与真实表面碰撞改善材质；来源与近似边界见 [Pro 记录](docs/pro-transitions-refinement-2026-10-19.md)。当时（433 项）检查通过、0 失败／浏览器错误，（12 张）截图有来源，单次 detector（4 项）既有局部弹性／0 机械待修复，独立报告 `.impeccable/review/pro-refinement-finish-review.md` 判定 ship、0 实质待修复。该结论只证明迁移前 Chromium Web 范围，保留为历史。
-
-当前自有样式已全系统迁移至 Tailwind，普通布局／状态在工具类，静态关键帧由正式插件生成，彩屑用结构化 CSSOM/adopted sheet；主题、Logo、组件与行为保留。真实冻结旧基线为（24 份）DOM／计算样式及（16 张）PNG。确认构建（7fde0262…19b66）的（433 项）回归全过，对照后仍发现375px筛选列级联回归，最终通过有序 `at-most-N` 插件修复；最终构建（f9afd885…2310b）另有（180 项）断点专项全过，均0失败／浏览器错误，不合称同构建613项。现有（18 张）本轮来源截图，单次detector原始（218 项）均逐项归类、0机械待修复。该轮五节独立审阅逐张检查（18 张）本轮图及（4 张）冻结基线代表，核对构建范围、来源与检测处置，判定 **ship，0项实质待修复**；审阅没有另开浏览器、重跑构建／测试／截图或detector。当前实现、检测意图和不同构建范围见 [迁移记录](docs/tailwind-migration-2026-10-19.md)，历史407／433与ship仅证明各自旧版。
+验证报告按日期和范围解释结果。最新一次仓库一致性核对见[审计记录](docs/design-system-consistency-audit-2026-11-03.md)；历史构建数字不代表当前工作树状态，也不扩展为原生设备或完整辅助技术认证。
 
 ## Colors
 
@@ -226,7 +218,7 @@ shadcn 使用源码中的细边框、Card 轻阴影、Input／outline Button 的
 
 连接线、节点和轨道可作为 COHESION 的辅助图形，在概览、空状态或品牌介绍等有空间的区域使用。优先选择轻量、静态的 SVG 或 CSS 图形，并提供纯色画布回退；纹理只放在页面画布层，高密度表格、表单和长文应位于清晰、不透明的内容表面上，也不在每个卡片内重复装饰。媒体内容可以在主题构图、图片处理与局部色块上变化，同时保留一致的标题、元信息和内容入口规则；此灵感参考 [Muse Group by COLLINS](https://wearecollins.com/case-studies/musegroup/)、[Netflix Queue by Pentagram](https://www.pentagram.com/work/netflix-queue) 与 [Spotify by COLLINS](https://wearecollins.com/case-studies/spotify/)，实际色值仍服从 COHESION 品牌 Token。
 
-`dist/graphics/cohesion-field.svg` 是可选的连接场景素材，用于文档壳层和品牌介绍；`dist/graphics/cohesion-signal.svg` 是可选的波形和轨迹素材，用于内容封面、专题主视觉和媒体状态示例。两者均以固定 Logo 资产色绘制，属于装饰，不替代主色、链接或成功／警告／错误／信息语义。浅色与深色配对需要分别检查背景和前景；减少动效偏好下保持静态即可。
+`dist/graphics/cohesion-field.svg` 是可选的连接场景素材，用于文档壳层和品牌介绍；`dist/graphics/cohesion-signal.svg` 是可选的波形和轨迹素材，用于内容封面、专题主视觉和媒体状态示例。两者均以固定 Logo 资产色绘制，属于装饰，不替代主色、链接或功能语义色。浅色与深色配对需分别检查背景和前景；减少动效偏好下保持静态即可。
 
 ## Shapes
 

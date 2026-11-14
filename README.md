@@ -270,7 +270,7 @@ platforms.md                         跨端适配目标与实现边界
 
 维护时从正式配置、JSX 工具类与结构化动效源码修改，再执行生成、构建和校验。不要直接编辑 Token、`preview/app.js`／`app.css`、`tailwind.generated.css`、`vendor/motion-reference.css` 或分发镜像。可选基础／Orb 需加载编译后的 `dist/css/cohesion-base.css` 并应用 `cohesion-base.classes.mjs` 类组合；详见 [分发说明](dist/README.md)。升级 Ant Design 时同时审查官方默认变化、主题差异、对比度记录、组件行为和四种模式。
 
-设计延续规则见 [`DESIGN.md`](DESIGN.md)，重设计决定见[重设计记录](docs/design-system-redesign-2026-10-19.md)，色系与既有动效修正见[品牌主题与动效记录](docs/shadcn-brand-and-motion-2026-10-19.md)，新增扩展见[Transitions 实现记录](docs/shadcn-transitions-2026-10-19.md)。
+设计延续规则见 [`DESIGN.md`](DESIGN.md)。实现说明见 [Tailwind 迁移记录](docs/tailwind-migration-2026-10-19.md)、[Transitions 接入说明](docs/shadcn-transitions-2026-10-19.md)、[43 项动效核对](docs/transitions-fidelity-2026-10-19.md) 与 [Pro 动效说明](docs/pro-transitions-refinement-2026-10-19.md)。最近一次一致性检查见[审计记录](docs/design-system-consistency-audit-2026-11-03.md)；其中标明各项检查的日期与适用范围。
 
 ## 浏览器回归检查
 
@@ -289,11 +289,7 @@ pnpm test:breakpoints
 
 检查编译后的真实页面，默认启动临时本地服务。常规检查覆盖父浅／深与舒适／紧凑下的局部浅深主题、主按钮三态、消息上下文、shadcn 三页签与表单／弹层／菜单、窄屏和双体系样式隔离。品牌检查补充共享主题生成链、实体操作三态与链接、可见焦点、选中态和实际键盘路径；动效检查覆盖原有参考、品牌预设和暂停后的状态。结果与可选截图写入本机 `.impeccable/review/`；该目录为本地产物，不纳入版本控制，历史文档中的报告路径仅标识当时的本地文件。`COHESION_PREVIEW_URL` 可指定已运行的预览。此检查补充 token 导出校验，不代替真实辅助技术与设备验收。
 
-`test:transitions` 验证 43 项目录、真实交互及运行参数；`test:pro` 验证三项 Pro 的几何、中间帧和中断。Tailwind 迁移的确认构建（`7fde0262…19b66`）**433 项通过、0 失败／浏览器错误**，并与冻结旧版对照 24 份 DOM／16 张截图。对照仍发现 375px 筛选列级联问题，最终改为正式有序 `at-most-N` 插件；最终构建（`f9afd885…2310b`）另有 **180 项断点专项通过、0 错误**，`check`／`check:styles` 通过。两组来自不同构建，不能合称同构建全套 613 项。本轮共 **18 张**有来源截图；单次 detector 原始 218 项均记录误报／原参考用途，机械待修复 0。该轮五节独立审阅结论为 **ship，0 项实质待修复**；审阅逐张检查 18 张本轮图与 4 张基线代表，核对构建范围、来源与检测处置，未另开浏览器、重测或检测。原始审阅报告仅保存在当时本机 `.impeccable/review/`，没有纳入版本控制，因此新克隆不保证有该文件。完整范围见 [迁移记录](docs/tailwind-migration-2026-10-19.md)。
-
-迁移前 Pro 细化版本共 433 项通过、0 失败／浏览器错误、12 张新截图，独立终审 ship；公共 `ConfigProvider` 稳定动效边界的附加诊断也通过。这些是迁移前历史，不能证明新样式实现通过，范围见 [Pro 动效细化](docs/pro-transitions-refinement-2026-10-19.md)。
-
-历史全量核对版本的 Transitions 325 项、常规 26 项、品牌 18 项、历史动效 38 项共 407 项通过，0 失败、0 浏览器运行错误，保存 15 张新截图；目录三处说明修正后独立 Verdict Pass 判定 **ship**，原 fix 报告完整保留。该轮设计检测的 9 项局部弹性提示逐项记录意图。上述检查及截图仅证明当时构建，不代替本轮三项 Pro 改动的验证；详见 [43 项核对记录](docs/transitions-fidelity-2026-10-19.md)。首轮 305／387 项与更早的 ship 也保留在历史实现记录中。
+`test:transitions` 检查 43 项目录、交互和运行参数；`test:pro` 检查三项 Pro 动效。最近一次完整验证的命令、范围和限制见[一致性审计记录](docs/design-system-consistency-audit-2026-11-03.md)。历史构建结果只代表其记录日期和对应代码，不作为当前工作树的验证结论。
 
 独立嵌套主题示例必须显式设置 `theme: { ...createCohesionTheme(...), inherit: false }`，以免 ConfigProvider 合并父级的组件覆盖。例如，暗色 `Button.primaryColor` 不应传入浅色样例。常规只调整局部 token 的子主题则可继续按需继承。
 
