@@ -9,11 +9,13 @@ import {
   ArrowRightOutlined, BellOutlined, CheckCircleOutlined, CheckOutlined,
   CopyOutlined, DeleteOutlined, DownloadOutlined,
   FileTextOutlined, FolderOutlined, MoreOutlined, PlusOutlined,
-  SearchOutlined, SettingOutlined, UserOutlined,
+  PlayCircleOutlined, SearchOutlined, SettingOutlined, UserOutlined,
 } from '@ant-design/icons';
+import { themeSource } from '../../../theme/create-theme.mjs';
 
-function useSurfaceTokens() {
+function useSurfaceTokens(mode) {
   const { token } = theme.useToken();
+  const accents = mode === 'light' ? themeSource.brand.productAccents.light : null;
   return {
     '--ds-example-bg': token.colorBgContainer,
     '--ds-example-subtle': token.colorFillAlter,
@@ -22,6 +24,10 @@ function useSurfaceTokens() {
     '--ds-example-muted': token.colorTextSecondary,
     '--ds-example-primary': token.colorPrimary,
     '--ds-example-primary-bg': token.colorPrimaryBg,
+    '--ds-product-cyan': accents?.cyan.ink ?? token.colorPrimary,
+    '--ds-product-cyan-wash': accents?.cyan.wash ?? token.colorPrimaryBg,
+    '--ds-product-lime': accents?.lime.ink ?? token.colorPrimary,
+    '--ds-product-lime-wash': accents?.lime.wash ?? token.colorPrimaryBg,
     '--ds-example-radius': `${token.borderRadiusLG}px`,
   };
 }
@@ -209,8 +215,34 @@ function DataExamples() {
   </div>;
 }
 
-const categoryAliases = { 操作: 'actions', 输入: 'input', 导航: 'navigation', 反馈: 'feedback', 数据: 'data', forms: 'input', buttons: 'actions' };
+function ContentExamples() {
+  const { message } = App.useApp();
+  const [saved, setSaved] = useState(false);
+  return <div className="ds-example-stack tw:flex tw:flex-col tw:gap-9 tw:min-w-0 tw:at-most-700:gap-7">
+    <Example title="内容卡片有自己的阅读节奏" description="封面先吸引注意，标题说明主题，作者与时长提供判断依据。内容色用作分类与氛围，不覆盖操作语义。" note="封面使用逐科的静态信号图形示意；正式产品需替换为有授权来源的真实素材。">
+      <div className="tw:grid tw:[grid-template-columns:1.05fr_.95fr] tw:gap-5 tw:items-stretch tw:at-most-767:[grid-template-columns:1fr]">
+        <article className="tw:relative tw:min-h-[280px] tw:overflow-hidden tw:rounded-[12px] tw:text-white tw:[background:linear-gradient(120deg,#102923,#123A35_58%,#104351)]">
+          <img className="tw:absolute tw:inset-0 tw:h-full tw:w-full tw:object-cover tw:opacity-[.9]" src="/dist/graphics/cohesion-signal.svg" alt="青蓝与青柠色构成的逐科声音信号封面" />
+          <div className="tw:absolute tw:inset-x-0 tw:bottom-0 tw:p-6 tw:[background:linear-gradient(transparent,rgba(4,20,20,.86))]"><span className="tw:text-[#9AE4C1] tw:[font-size:10px] tw:[letter-spacing:.12em] tw:font-semibold">FIELD NOTES / 声音专题</span><h3 className="tw:max-w-[18ch] tw:m-[9px_0] tw:[font-size:23px] tw:leading-[1.3] tw:font-semibold">从一段声音，找到内容的节奏</h3><div className="tw:flex tw:items-center tw:justify-between tw:gap-3 tw:text-[rgba(255,255,255,.72)] tw:[font-size:11px]"><span>COHESION 编辑部 · 08 分钟</span><Button type="text" className="tw:text-white! tw:min-h-11" icon={<PlayCircleOutlined />} aria-label="播放声音专题演示" onClick={() => message.info('正在播放内容体验演示')} /></div></div>
+        </article>
+        <div className="tw:flex tw:flex-col tw:gap-4">
+          <article className="tw:flex tw:flex-1 tw:min-h-[128px] tw:overflow-hidden tw:rounded-[12px] tw:[border:1px_solid_var(--ds-example-border)] tw:bg-[var(--ds-example-bg)]">
+            <div className="tw:flex tw:w-[34%] tw:shrink-0 tw:items-end tw:p-4 tw:text-white tw:[background:radial-gradient(ellipse_at_80%_15%,rgba(177,198,64,.52),transparent_45%),linear-gradient(145deg,#263B24,#102F32)]"><span className="tw:[font-size:10px] tw:[letter-spacing:.1em]">STORY / 02</span></div>
+            <div className="tw:flex tw:min-w-0 tw:flex-col tw:justify-center tw:p-5"><Tag className="tw:[color:var(--ds-product-lime)] tw:[background-color:var(--ds-product-lime-wash)] tw:[border-color:transparent]">品牌观察</Tag><h3 className="tw:m-[10px_0_5px] tw:[font-size:15px] tw:font-semibold">让品牌故事进入日常</h3><span className="tw:text-[var(--ds-example-muted)] tw:[font-size:11px]">影像 · 04 分钟</span></div>
+          </article>
+          <div className="tw:flex tw:flex-wrap tw:items-center tw:justify-between tw:gap-4 tw:rounded-[12px] tw:bg-[var(--ds-product-cyan-wash)] tw:p-5"><div><span className="tw:text-[var(--ds-product-cyan)] tw:[font-size:10px] tw:[letter-spacing:.1em] tw:font-semibold">CONTINUE READING</span><p className="tw:m-[5px_0_0] tw:text-[var(--ds-example-text)] tw:[font-size:13px]">把专题、短片与文章串成一段体验。</p></div><Button type={saved ? 'default' : 'primary'} aria-pressed={saved} onClick={() => { setSaved(value => !value); message.success(saved ? '已取消收藏' : '已加入收藏'); }}>{saved ? '已收藏' : '收藏专题'}</Button></div>
+        </div>
+      </div>
+    </Example>
+    <Example title="品牌内容与操作状态分开" description="类别、阅读状态与明确操作分别使用各自的语义。内容配色可以丰富，主按钮、链接、成功和错误仍读取系统主题。">
+      <div className="tw:flex tw:flex-wrap tw:items-center tw:gap-3"><Tag className="tw:[color:var(--ds-product-cyan)] tw:[background-color:var(--ds-product-cyan-wash)] tw:[border-color:transparent]">媒体专题</Tag><Tag color="success">已发布</Tag><Tag>08 分钟</Tag><Button type="primary" className="tw:min-h-11">打开专题 <ArrowRightOutlined /></Button><Button className="tw:min-h-11">稍后阅读</Button><span className="tw:ml-auto tw:text-[var(--ds-example-muted)] tw:[font-size:12px] tw:at-most-700:ml-0">分类色不代表功能状态</span></div>
+    </Example>
+  </div>;
+}
+
+const categoryAliases = { 内容: 'content', 操作: 'actions', 输入: 'input', 导航: 'navigation', 反馈: 'feedback', 数据: 'data', forms: 'input', buttons: 'actions' };
 const categories = [
+  { key: 'content', label: '内容', children: <ContentExamples /> },
   { key: 'actions', label: '操作', children: <ActionExamples /> },
   { key: 'input', label: '输入', children: <InputExamples /> },
   { key: 'navigation', label: '导航', children: <NavigationExamples /> },
@@ -218,14 +250,14 @@ const categories = [
   { key: 'data', label: '数据', children: <DataExamples /> },
 ];
 
-export default function ComponentsView({ category, onCategoryChange }) {
+export default function ComponentsView({ category, onCategoryChange, mode = 'light' }) {
   const initialCategory = categoryAliases[category] || category;
-  const [activeCategory, setActiveCategory] = useState(categories.some(item => item.key === initialCategory) ? initialCategory : 'actions');
+  const [activeCategory, setActiveCategory] = useState(categories.some(item => item.key === initialCategory) ? initialCategory : 'content');
   useEffect(() => {
     const key = categoryAliases[category] || category;
     if (categories.some(item => item.key === key)) setActiveCategory(key);
   }, [category]);
-  return <div className="ds-components-view tw:text-[var(--ds-example-text)] tw:min-w-0 tw:motion-reduce:[&_*]:[scroll-behavior:auto]!" style={useSurfaceTokens()}>
+  return <div className="ds-components-view tw:text-[var(--ds-example-text)] tw:min-w-0 tw:motion-reduce:[&_*]:[scroll-behavior:auto]!" style={useSurfaceTokens(mode)}>
     <header className="ds-page-heading tw:max-w-[760px] tw:[&_h1]:m-[0_0_12px] tw:[&_>_p]:m-0 tw:mb-9 tw:[&_h1]:[font-size:var(--ant-token-font-size-heading1,_38px)] tw:[&_h1]:[font-weight:var(--ds-strong)] tw:[&_h1]:leading-[1.23] tw:[&_h1]:mb-4 tw:[&_h1]:[letter-spacing:-.025em] tw:[&_>_p]:text-[var(--ds-muted)] tw:[&_>_p]:max-w-[70ch] tw:[&_>_p]:[font-size:15px] tw:[&_>_p]:leading-[1.8] tw:[&_>_p]:mb-0 tw:at-most-767:[&_h1]:[font-size:30px] tw:at-most-767:[&_>_p]:[font-size:14px]"><h1>Ant Design 组件</h1><p>沿用 Ant Design 的成熟交互与状态，用一致的主题预设支撑内容、工具与服务。</p></header>
     <Tabs activeKey={activeCategory} onChange={key => { setActiveCategory(key); onCategoryChange?.(key); }} items={categories} className="ds-category-tabs tw:min-w-0" classNames={{ header: "tw:mb-7" }} />
   </div>;

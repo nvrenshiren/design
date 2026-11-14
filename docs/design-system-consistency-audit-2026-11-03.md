@@ -69,3 +69,16 @@ git diff --check    passed
 浏览器回归合计 613 项，运行于升级后的当前工作树；六组为独立专项，覆盖断点、基础页面、品牌、动效、Transitions 与商业效果。另以 `pnpm view <package> version` 对照图标、样式与动效依赖版本，抽查版本均与 registry 相符。Token 工厂报告的 408 组对比度是限定配对检查，不等于完整 WCAG 或全部辅助技术认证。
 
 本次检查确认的是仓库内部规范、生成文件、当前浏览器交互与历史验证记录之间的一致性。仍未核查 shadcn 源码与上游 registry 的逐文件差异；真实低性能设备、多浏览器和原生端也仍需在各自环境验证。
+
+## 后续复核（2026-11-08）
+
+重新检查全部 17 份 Markdown、133 个本地链接、主题入口、派生 Token 和集成页后，确认本地链接均有目标，DESIGN.md 的 44 个摘要色值与主题／Token 源逐项一致；Ant Design 为 536 个 Token × 4 模式，shadcn 为每模式 41 个语义／圆角角色。发现并修复以下当前文档和入口问题：
+
+- 工程接入页把 Ant Design 写成 6.6.6，运行依赖和主题配置实际是 6.6.8。展示值现由主题配置的 `foundation.version` 读取；React 展示值改由当前运行实例读取。
+- 接入页与浏览器校验脚本把 COHESION 品牌主题快照变量命名为 `shadcnPreset`，容易与官方 Neutral 原始预设混淆。现改名为 `shadcnThemeSnapshot`。
+- `platforms.md` 和 `dist/README.md` 曾将官方 Neutral 预设误指向品牌快照。现分别明确 `theme/shadcn-preset.json` 是官方原值，`theme/shadcn-tokens.json` 是品牌主题生成物。
+- 历史摘要曾把 `.impeccable/review/` 的本地报告路径写成仿佛可从仓库取得。该目录中的报告没有纳入版本控制；README 和 DESIGN 已明确此边界，并保留 `docs/` 中有版本记录的摘要与截图。
+
+截至本次复核，仓库精确锁定的 Ant Design `6.6.8`、Tailwind `4.3.3` 与 shadcn CLI 源码快照 `4.22.0` 均低于 npm 当前版本 `6.7.0`、`4.3.5` 与 `4.23.0`，见 [Ant Design npm](https://www.npmjs.com/package/antd)、[Tailwind CSS npm](https://www.npmjs.com/package/tailwindcss) 与 [shadcn CLI npm](https://www.npmjs.com/package/shadcn)。当前文档描述的是实际锁定版本和 2026-10-19 源码快照，不是“最新版”承诺；版本漂移需要单独进行兼容性升级与完整回归评估，不能只改说明文字或来源元数据。
+
+本次只修正文档指向、运行时版本展示和快照命名，没有更换已验证的依赖基线。Token 源配置没有发现需要修正的值；带日期的历史构建计数与结论继续保留为历史数据。

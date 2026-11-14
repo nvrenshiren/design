@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 560" fill="none">
+  <defs>
+    <linearGradient id="signal-base" x1="0" y1="0" x2="880" y2="560" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#102827"/>
+      <stop offset=".54" stop-color="#123D3A"/>
+      <stop offset="1" stop-color="#172A37"/>
+    </linearGradient>
+    <radialGradient id="signal-cyan" cx="0" cy="0" r="1" gradientTransform="matrix(295 258 -259 296 626 232)" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#17A4BD" stop-opacity=".42"/>
+      <stop offset="1" stop-color="#17A4BD" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="signal-green" cx="0" cy="0" r="1" gradientTransform="matrix(220 185 -187 223 254 364)" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#42A136" stop-opacity=".32"/>
+      <stop offset="1" stop-color="#42A136" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="signal-wave" x1="96" y1="286" x2="806" y2="286" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#17A4BD"/>
+      <stop offset=".5" stop-color="#B1C640"/>
+      <stop offset="1" stop-color="#42A136"/>
+    </linearGradient>
+    <pattern id="signal-grid" width="36" height="36" patternUnits="userSpaceOnUse">
+      <path d="M36 0H0v36" stroke="#E4F3E9" stroke-opacity=".08"/>
+    </pattern>
+    <filter id="signal-blur" x="142" y="66" width="624" height="427" color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse">
+      <feGaussianBlur stdDeviation="25"/>
+    </filter>
+  </defs>
+  <rect width="880" height="560" rx="12" fill="url(#signal-base)"/>
+  <rect width="880" height="560" rx="12" fill="url(#signal-grid)"/>
+  <g filter="url(#signal-blur)">
+    <ellipse cx="605" cy="275" rx="176" ry="142" fill="url(#signal-cyan)"/>
+    <ellipse cx="303" cy="365" rx="138" ry="104" fill="url(#signal-green)"/>
+  </g>
+  <g stroke-linecap="round">
+    <path d="M75 286c62 0 64-93 127-93s65 187 128 187 65-132 128-132 65 82 128 82 65-132 128-132 66 94 133 94" stroke="#DCEDE5" stroke-opacity=".2" stroke-width="1.5"/>
+    <path d="M75 286c62 0 64-61 127-61s65 122 128 122 65-86 128-86 65 54 128 54 65-86 128-86 66 61 133 61" stroke="#DCEDE5" stroke-opacity=".28" stroke-width="1.5"/>
+    <path d="M75 286h45c42 0 43-44 82-44s43 89 83 89 42-61 83-61 43 39 83 39 43-61 83-61 43 44 88 44h181" stroke="url(#signal-wave)" stroke-width="4"/>
+    <path d="M75 286h61m22 0h24m21 0h38m24 0h45m23 0h34m25 0h44m21 0h28m25 0h35m22 0h37m24 0h51" stroke="#F3F8F2" stroke-opacity=".6" stroke-width="1" stroke-dasharray="2 12"/>
+  </g>
+  <g stroke="url(#signal-wave)" stroke-opacity=".28">
+    <ellipse cx="626" cy="269" rx="184" ry="105" transform="rotate(-21 626 269)"/>
+    <ellipse cx="626" cy="269" rx="228" ry="139" transform="rotate(17 626 269)"/>
+  </g>
+  <g fill="#EAF4EA" stroke="url(#signal-wave)" stroke-width="2">
+    <circle cx="202" cy="225" r="5"/>
+    <circle cx="330" cy="347" r="6"/>
+    <circle cx="458" cy="261" r="5"/>
+    <circle cx="586" cy="315" r="6"/>
+    <circle cx="714" cy="229" r="5"/>
+  </g>
+</svg>

@@ -28,6 +28,10 @@ colors:
   logo-green: "#42A136"
   logo-lime: "#B1C640"
   logo-cyan: "#17A4BD"
+  product-cyan-ink: "#006D7A"
+  product-cyan-wash: "#E6F7F8"
+  product-lime-ink: "#5D7418"
+  product-lime-wash: "#F2F7D9"
   shadcn-background: "#ffffff"
   shadcn-foreground: "oklch(0.145 0 0)"
   shadcn-primary: "#167c4b"
@@ -82,7 +86,7 @@ components:
 
 COHESION 逐科以鲜明而克制的品牌气质连接管理工具、C 端体验与商业页面。通过固定的 Logo 资产、语义主题、层次清晰的页面氛围、精确的信息排布和一致的交互反馈形成识别；成熟组件保留用户熟悉的比例和操作预期。各业务围绕自己的任务组织内容和布局，不复制同一套页面。
 
-两套实现分别采用真实 Ant Design 6.6.8 的 defaultAlgorithm、darkAlgorithm、compactAlgorithm，以及 shadcn/ui 的 new-york / neutral / Radix 源码组件与 Tailwind 4.3.3。各自字体、间距、圆角、控件高度、阴影和交互保留官方基础；品牌角色通过正式主题工厂统一派生，shadcn 的官方 Neutral 原值单独保留。系统字体是已确认的基础选择。
+两套实现使用仓库锁定并验证的 Ant Design 6.6.8 与 Tailwind 4.3.3；Ant Design 使用 defaultAlgorithm、darkAlgorithm、compactAlgorithm，shadcn/ui 使用 new-york / neutral / Radix 源码组件。各自字体、间距、圆角、控件高度、阴影和交互保留官方基础；品牌角色通过正式主题工厂统一派生，shadcn 的官方 Neutral 原值单独保留。系统字体是已确认的基础选择。
 
 **Key Characteristics:**
 
@@ -127,6 +131,8 @@ COHESION 的统一感来自稳定的品牌资产与使用规则，也来自克�
 
 头部仅摘录常用 token，不作为独立配置入口。未加前缀的既有键保持 Ant Design `light`／`comfortable` 语义，`dark-` 来自 `dark`；`shadcn-` 键摘录 COHESION 浅深主题。Ant Design 源为 [theme/cohesion-theme.json](theme/cohesion-theme.json) 与 `theme/create-theme.mjs`；[tokens/tokens.json](tokens/tokens.json) 保存完整快照，由 `scripts/generate-antd-tokens.mjs` 维护（536 token × 4 模式）。shadcn 官方基础保存在 [theme/shadcn-preset.json](theme/shadcn-preset.json)，`theme/create-shadcn-theme.mjs` 将共享品牌角色映射为每模式 41 个语义／圆角变量；`scripts/generate-shadcn-tokens.mjs` 同时生成 [theme/shadcn-tokens.json](theme/shadcn-tokens.json) 快照与 CSS。shadcn CLI（4.22.0）与 `retrievedAt` 是 2026-10-19 源码快照的获取记录，不是运行依赖或最新版本承诺；配置与适配记录在预设和 `components.json`，配置 style 为 `new-york`，Tailwind 4 实际解析 registry 为 `new-york-v4`。调整后同步摘要。
 
+以下审阅结果、计数和截图是各自标明日期的历史构建记录，不能代替当前工作树的复核。`.impeccable/review/` 是本地产物目录，报告未纳入版本控制；下文提及的具体本地报告路径仅记录当时的文件位置，新克隆不保证包含它们。可持续引用的审阅摘要、实现记录与截图保存在 `docs/`。
+
 [公开重设计记录](docs/design-system-redesign-2026-10-19.md) 保存 `ship` 终审结论、56 个组合、27 项通过的交互检查及 20 张截图的覆盖范围。代表视图见 [桌面概览](docs/redesign-assets/overview-desktop.png)、[手机概览](docs/redesign-assets/overview-mobile.png) 与 [深色组件](docs/redesign-assets/components-dark.png)。原始本地证据 `.impeccable/review/finish-review.md`、`.impeccable/review/browser-review-final.json` 不部署，不作为公共下载链接。
 
 [上一轮局部主题与 shadcn 记录](docs/theme-isolation-and-shadcn-2026-10-19.md) 保存当时独立 `ship` 结论、26 项回归通过、0 个浏览器运行错误及 9 张截图的审阅范围，包含当时的 32 个变量。其截图和黑白预设属于历史版本，不能证明后续品牌主题和动效修正已通过；10 月 19 日之后的 Tailwind 接入与验证范围见[迁移记录](docs/tailwind-migration-2026-10-19.md)，当前静态镜像核验见 [2026-11-03 一致性审计](docs/design-system-consistency-audit-2026-11-03.md)。
@@ -139,7 +145,7 @@ COHESION 的统一感来自稳定的品牌资产与使用规则，也来自克�
 
 迁移前 Pro 版本已细化图片展开、烟雾消散与彩屑，用连续曲面、540ms 整图柔化与真实表面碰撞改善材质；来源与近似边界见 [Pro 记录](docs/pro-transitions-refinement-2026-10-19.md)。当时（433 项）检查通过、0 失败／浏览器错误，（12 张）截图有来源，单次 detector（4 项）既有局部弹性／0 机械待修复，独立报告 `.impeccable/review/pro-refinement-finish-review.md` 判定 ship、0 实质待修复。该结论只证明迁移前 Chromium Web 范围，保留为历史。
 
-当前自有样式已全系统迁移至 Tailwind，普通布局／状态在工具类，静态关键帧由正式插件生成，彩屑用结构化 CSSOM/adopted sheet；主题、Logo、组件与行为保留。真实冻结旧基线为（24 份）DOM／计算样式及（16 张）PNG。确认构建（7fde0262…19b66）的（433 项）回归全过，对照后仍发现375px筛选列级联回归，最终通过有序 `at-most-N` 插件修复；最终构建（f9afd885…2310b）另有（180 项）断点专项全过，均0失败／浏览器错误，不合称同构建613项。现有（18 张）本轮来源截图，单次detector原始（218 项）均逐项归类、0机械待修复。新的五节报告 `.impeccable/review/tailwind-finish-review.md` 实际审阅（18 张）本轮图及（4 张）冻结基线代表，逐文件核对Origin、构建范围和源码编译链，判定 **ship，0项实质待修复**；审阅没有另开浏览器、重跑构建／测试／截图或detector。当前实现、检测意图和不同构建范围见 [迁移记录](docs/tailwind-migration-2026-10-19.md)，历史407／433与ship仅证明各自旧版。
+当前自有样式已全系统迁移至 Tailwind，普通布局／状态在工具类，静态关键帧由正式插件生成，彩屑用结构化 CSSOM/adopted sheet；主题、Logo、组件与行为保留。真实冻结旧基线为（24 份）DOM／计算样式及（16 张）PNG。确认构建（7fde0262…19b66）的（433 项）回归全过，对照后仍发现375px筛选列级联回归，最终通过有序 `at-most-N` 插件修复；最终构建（f9afd885…2310b）另有（180 项）断点专项全过，均0失败／浏览器错误，不合称同构建613项。现有（18 张）本轮来源截图，单次detector原始（218 项）均逐项归类、0机械待修复。该轮五节独立审阅逐张检查（18 张）本轮图及（4 张）冻结基线代表，核对构建范围、来源与检测处置，判定 **ship，0项实质待修复**；审阅没有另开浏览器、重跑构建／测试／截图或detector。当前实现、检测意图和不同构建范围见 [迁移记录](docs/tailwind-migration-2026-10-19.md)，历史407／433与ship仅证明各自旧版。
 
 ## Colors
 
@@ -157,7 +163,7 @@ Ant Design 容器、画布、浮层分别读取 `colorBgContainer`、`colorBgLay
 
 ### Brand assets and modes
 
-`logo-green`、`logo-lime`、`logo-cyan` 固定为现有 Logo 三色，不新增界面语义；品牌实验可选择性使用三色。设计系统外壳直接展示仓库根目录的 PNG 品牌资产：浅色背景用 `原色.png`，深色背景用 `白色.png`；`灰色.png` 留作满足对比度要求的单色品牌场景。
+`logo-green`、`logo-lime`、`logo-cyan` 固定为现有 Logo 三色，不直接充当界面语义。浅色 C 端、内容与品牌展示可使用 `brand.productAccents.light` 的青色和柠檬色色阶：深色前景配浅色表面，用来丰富封面、类别提示和品牌图形；不表示状态或替代主操作绿。后台、数据密集区保持绿与中性层级；深色继续使用现有配色。设计系统外壳直接展示仓库根目录的 PNG 品牌资产：浅色背景用 `原色.png`，深色背景用 `白色.png`；`灰色.png` 留作满足对比度要求的单色品牌场景。
 
 Ant Design 模式：
 
@@ -206,13 +212,21 @@ shadcn 使用源码中的细边框、Card 轻阴影、Input／outline Button 的
 
 ## Canvas & Brand Atmosphere
 
-页面画布使用 `colorBgLayout`，卡片、导航和浮层使用各自的容器 Token。浅色画布可叠加低对比度的绿、青、柠檬色光晕与细网格，建立背景层次；深色模式沿用相同构图并降低亮度与饱和度。明暗装饰值集中在 `theme/cohesion-theme.json` 的 `canvasAtmosphere`，不混入组件状态 Token。装饰纹理不承载状态、分组或可点击语义，内容表面保持清晰、可读。
+页面画布使用 `colorBgLayout`，卡片、导航和浮层使用各自的容器 Token。浅色画布叠加可辨认但低对比的绿、青、柠檬色光晕与细网格，建立背景层次；深色模式保留原有构图与强度。画布装饰值集中在 `theme/cohesion-theme.json` 的 `canvasAtmosphere`，不混入组件状态 Token。装饰纹理不承载状态、分组或可点击语义，内容表面保持清晰、可读。
 
-**The Visual Signature Rule.** 科技感与高级感来自明确的排版层级、克制的品牌色、精细的材质和有目的的动态反馈，不靠全屏霓虹、过多玻璃面或重复发光边框。COHESION 绿承担品牌和主要操作，青色与柠檬色只用于小范围的高光、数据强调或品牌纹理。首页可使用更鲜明的标题、紧凑的技术标签、局部渐变和有序数字；业务内容保持安静。玻璃材质仅用于固定导航等薄层，面板和长文保持不透明、对比清楚。卡片只在需要表达可操作性或分组时形成独立表面，避免将每段内容都装入卡片。此规则参考 [Apple Human Interface Guidelines · Materials](https://developer.apple.com/design/human-interface-guidelines/materials)：材料用于区分前景导航与背景内容，避免在正文层滥用透明材质。
+**The Visual Signature Rule.** 科技感与高级感来自明确的排版层级、精细的材质和有目的的动态反馈，不靠全屏霓虹、过多玻璃面或重复发光边框。COHESION 绿承担主要操作与交互；浅色 C 端和内容页面可用青色、柠檬色的成对前景与浅表面，以及局部品牌渐变，建立更鲜明的内容节奏。后台、数据密集区和长文维持安静层级；所有产品主题都让成功、警告、错误、信息各自保留语义。首页可使用更鲜明的标题、紧凑的技术标签、局部渐变和有序数字。玻璃材质仅用于固定导航等薄层，面板和长文保持不透明、对比清楚。卡片只在需要表达可操作性或分组时形成独立表面，避免将每段内容都装入卡片。此规则参考 [Apple Human Interface Guidelines · Materials](https://developer.apple.com/design/human-interface-guidelines/materials)：材料用于区分前景导航与背景内容，避免在正文层滥用透明材质。
 
-连接线、节点和轨道可作为 COHESION 的辅助图形，在概览、空状态或品牌介绍等有空间的区域使用。优先选择轻量、静态的 SVG 或 CSS 图形，并提供纯色画布回退；纹理只放在页面画布层，高密度表格、表单和长文应位于清晰、不透明的内容表面上，也不在每个卡片内重复装饰。
+**The Media Content Rule.** C 端内容页以内容素材和编辑节奏建立活力：一篇重点内容可获得更大的标题、完整封面与独立构图，后续条目恢复统一的栅格、标注和信息层级。图片优先保留素材自身色彩；品牌双色调、裁切框或渐变只用于确实需要归属感的主视觉，不对所有缩略图套滤镜。主色、青色和柠檬色分别服务主要操作、内容发现和次级内容区分；单个内容面只突出一个辅助色，其他色留给 Logo、图像和轻量注记。成熟组件的控件比例和可读性保持原样。
 
-`dist/graphics/cohesion-field.svg` 是可选的连接场景素材，用于文档壳层和品牌介绍。它以固定 Logo 资产色绘制，属于装饰，不替代主色、链接或成功／警告／错误／信息语义。浅色与深色配对需要分别检查背景和前景；减少动效偏好下保持静态即可。
+**The Editorial Component Rule.** 内容发现页以一项重点内容建立首屏，再以精选卡片、作者、分类、时长和阅读入口延续浏览；内容管理仍采用可扫描的数据表格与批量操作。共用品牌和组件不要求共用页面密度。排版与布局规范应同时展示任务型工作区和编辑式内容版面，让接入团队能依据目标选择结构，而不是把管理界面缩小后用于 C 端。
+
+**The Signal Graphic Rule.** 波形、轨迹、节点和频谱可表达内容传播、数据关系或媒体状态；静态图形必须在去掉动效后仍能说明它是装饰还是信息。`dist/graphics/cohesion-signal.svg` 是可用于内容封面、专题主视觉或播放示例的静态信号图，`dist/graphics/cohesion-field.svg` 用于有留白的品牌背景。两项素材使用固定 Logo 色，均属于装饰图形；不能替代主色、链接或成功／警告／错误／信息语义。接入端应保留纯色背景回退和适当的浅深对比。
+
+**The Motion Meaning Rule.** 只在用户操作、真实媒体状态或信息变化发生时触发动效，例如进度推进、内容切换和焦点转移。页面装饰不自动持续播放；状态文字、进度和关键内容在动画停止时仍可理解。沿用组件与产品的动效 token，优先动画化 opacity 或 transform；系统减少动效或用户暂停时，立即呈现完整的静态状态。媒体内容不同于状态颜色和按钮反馈，三者需分别表达。
+
+连接线、节点和轨道可作为 COHESION 的辅助图形，在概览、空状态或品牌介绍等有空间的区域使用。优先选择轻量、静态的 SVG 或 CSS 图形，并提供纯色画布回退；纹理只放在页面画布层，高密度表格、表单和长文应位于清晰、不透明的内容表面上，也不在每个卡片内重复装饰。媒体内容可以在主题构图、图片处理与局部色块上变化，同时保留一致的标题、元信息和内容入口规则；此灵感参考 [Muse Group by COLLINS](https://wearecollins.com/case-studies/musegroup/)、[Netflix Queue by Pentagram](https://www.pentagram.com/work/netflix-queue) 与 [Spotify by COLLINS](https://wearecollins.com/case-studies/spotify/)，实际色值仍服从 COHESION 品牌 Token。
+
+`dist/graphics/cohesion-field.svg` 是可选的连接场景素材，用于文档壳层和品牌介绍；`dist/graphics/cohesion-signal.svg` 是可选的波形和轨迹素材，用于内容封面、专题主视觉和媒体状态示例。两者均以固定 Logo 资产色绘制，属于装饰，不替代主色、链接或成功／警告／错误／信息语义。浅色与深色配对需要分别检查背景和前景；减少动效偏好下保持静态即可。
 
 ## Shapes
 

@@ -1,10 +1,14 @@
 # COHESION 2.0 · 主题与参考资源
 
-这是一套可复制的主题、Token 与品牌动效参考资源。此目录的主题配置对应 **Ant Design 6.6.8**，需要由应用安装并通过 `ConfigProvider` 接入；此目录没有独立打包出一套替代 Ant Design 的完整组件库。
+这是一套可复制的主题、Token 与品牌动效参考资源。此目录的主题配置按仓库锁定的 **Ant Design 6.6.8** 基线生成，需要由应用安装并通过 `ConfigProvider` 接入；此目录没有独立打包出一套替代 Ant Design 的完整组件库。
 
 正式配置为源仓库的 `theme/cohesion-theme.json`，主题工厂为 `theme/create-theme.mjs`。Token CSS／JSON 通过 `node scripts/generate-antd-tokens.mjs` 生成，`--check` 校验派生结果与镜像；请从正式来源修改，不直接编辑生成文件。
 
-shadcn/ui 的真实源码和官方 Neutral 预设在源仓库的 `preview/shadcn/` 与 `theme/shadcn-tokens.json`；它通过官方 CLI 接入目标产品，未在本目录重复打包。完整说明见源仓库 README。
+配置中的 `brand.productAccents.light` 为 C 端、内容和品牌展示提供青色与柠檬色的可读前景和浅表面组合；用于内容强调与品牌图形，不承担功能状态。管理端和深色模式继续使用原有的主色与语义状态。
+
+浅色内容页可通过重点封面、编辑式标题节奏与少量辅助色形成表达变化；图片本身的色彩优先保留。`graphics/cohesion-signal.svg` 提供静态波形和轨迹图形，适合专题封面、品牌介绍与媒体状态演示。它是装饰素材，适配时提供纯色回退；不承担操作或状态语义，也不需要自动循环动画。用色与场景边界见源仓库 `DESIGN.md` 的 Media Content 与 Signal Graphic 规则。
+
+shadcn/ui 的真实源码在源仓库 `preview/shadcn/`。官方 Neutral 原始预设位于 `theme/shadcn-preset.json`，COHESION 品牌主题快照位于 `theme/shadcn-tokens.json`；它通过官方 CLI 接入目标产品，未在本目录重复打包。完整说明见源仓库 README。
 
 ## 产品类型与品牌边界
 
@@ -32,7 +36,8 @@ dist/
 │   ├── border-beam.js
 │   └── transitions.js              历史动效参考编排
 ├── graphics/
-│   └── cohesion-field.svg          可选的静态连接线背景素材
+│   ├── cohesion-field.svg          可选的静态连接线背景素材
+│   └── cohesion-signal.svg         可选的静态媒体信号与波形主视觉
 ├── css/
 │   ├── cohesion-base.css           可选 cb: Tailwind 工具类生成物
 │   ├── cohesion-base.classes.mjs   根节点、正文与 Orb 的类组合

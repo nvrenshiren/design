@@ -44,6 +44,7 @@ web
 - theme/shadcn-preset.json 保留 shadcn/ui 官方 new-york / neutral 原值；theme/create-shadcn-theme.mjs 映射共享品牌配置，theme/shadcn-tokens.json 为品牌主题生成快照。组件源码在 preview/shadcn/，由 components.json 记录官方 CLI 配置。Tailwind 和 Portal 在独立 ShadowRoot 作用域运行。
 - reference/ 与 vendor/ 包含可运行的品牌动效参考。
 - preview/shadcn/transitions/ 提供 43 项自主 React 扩展和六类用途目录，基础源码组件共 27 个；42 项 CSS3、1 项 CSS3 配合 Anime.js 4.5.0。新增扩展复用 shadcn 主题及交互，历史 27 项参考仍在原动效页独立维护。来源与接入见 docs/shadcn-transitions-2026-10-19.md。
+- 编辑式媒体样板统一使用 `dist/graphics/cohesion-signal.svg` 与固定 Logo 三色；已纳入场景模式、Ant Design 内容组件、shadcn 产品组合，以及字体和布局规范页。通过现有浅色产品强调与主题 Token 适配，不改变状态语义或组件基础比例。
 - pro-image、pro-smoke、pro-confetti 为三项独立 CSS3 模块，effects 保留兼容导出；迁移前 Pro 版本 433 项／12 张截图与 ship、公共 ConfigProvider 状态稳定性诊断保留历史范围，见 docs/pro-transitions-refinement-2026-10-19.md。
 - 自有样式现在由 doc:/tw:/sc:/mr:/bb:/cb: 六类 Tailwind 工具类编译；63 静态动效为正式插件关键帧，彩屑用结构化 CSSOM/adopted sheet，响应断点为正式有序 at-most-N 插件。旧 10 个选择器 CSS 已删除。确认构建 433 项通过，最终断点构建另有 180 项专项通过，均无失败／浏览器错误；不得合称同构建 613。18 张截图已有来源；新的五节独立终审 ship、0 实质待修复，范围见 docs/tailwind-migration-2026-10-19.md。
 - docs/design-system-audit-2026-10-19.md 记录 v1.1 历史修复；当前接入以 README.md 和 DESIGN.md 为准。

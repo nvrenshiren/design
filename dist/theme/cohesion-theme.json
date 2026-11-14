@@ -14,14 +14,21 @@
       "lime": "#B1C640",
       "cyan": "#17A4BD"
     },
-    "description": "三个 Logo 资产色固定；Logo 颜色不承担正文、链接或操作状态。"
+    "productAccents": {
+      "light": {
+        "cyan": { "ink": "#006D7A", "wash": "#E6F7F8" },
+        "lime": { "ink": "#5D7418", "wash": "#F2F7D9" }
+      },
+      "description": "浅色 C 端、内容与品牌展示可用青色和柠檬色的可读色阶做封面、类别与品牌纹理；不表示操作结果或功能状态。深色模式沿用既有主色语义。"
+    },
+    "description": "三个 Logo 资产色固定；Logo 颜色不承担正文、链接、操作或功能状态。"
   },
   "canvasAtmosphere": {
     "light": {
-      "grid": "rgba(22,124,75,0.032)",
-      "cyan": "rgba(23,164,189,0.09)",
-      "lime": "rgba(177,198,64,0.085)",
-      "green": "rgba(66,161,54,0.055)"
+      "grid": "rgba(22,124,75,0.04)",
+      "cyan": "rgba(23,164,189,0.12)",
+      "lime": "rgba(177,198,64,0.105)",
+      "green": "rgba(66,161,54,0.065)"
     },
     "dark": {
       "grid": "rgba(92,184,137,0.035)",

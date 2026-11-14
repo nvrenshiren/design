@@ -1024,7 +1024,7 @@ function ComponentView() {
 const DEFAULT_PREFERENCES = {
   name: "林晓",
   email: "design@example.com",
-  direction: "tool",
+  direction: "content",
   bio: "让内容、工具与服务拥有一致而清晰的体验。",
   weekly: true,
   channels: ["product", "service"],
@@ -1139,6 +1139,30 @@ function PatternView() {
         </p>
       </div>
       <Feedback notice={notice} />
+      {form.direction === "content" && (
+        <section
+          className="sc-media-direction sc:grid sc:[grid-template-columns:1.02fr_.98fr] sc:overflow-hidden sc:rounded-[14px] sc:border sc:border-border sc:bg-[#102D2D] sc:text-white sc:at-most-767:[grid-template-columns:1fr]"
+          aria-label="内容与媒体产品组合示例"
+        >
+          <div className="sc:flex sc:flex-col sc:justify-center sc:p-[28px_32px] sc:at-most-767:p-6">
+            <span className="sc:text-[#A5E9C3] sc:[font-size:10px] sc:[letter-spacing:.12em] sc:font-semibold">COHESION / FIELD NOTES</span>
+            <h3 className="sc:mt-3 sc:mb-2 sc:max-w-[14ch] sc:text-[28px] sc:leading-[1.2] sc:tracking-[-.035em] sc:font-semibold">让内容与品牌发生连接。</h3>
+            <p className="sc:mb-5 sc:max-w-[48ch] sc:text-[13px] sc:leading-[1.8] sc:text-white/75">
+              内容方向以主题、封面与阅读线索建立节奏；操作、表单和状态仍由 shadcn/ui 的语义组件负责。
+            </p>
+            <div className="sc:flex sc:flex-wrap sc:items-center sc:gap-2">
+              <Badge variant="secondary">声音</Badge>
+              <Badge variant="outline" className="sc:border-white/30 sc:text-white">影像</Badge>
+              <Badge variant="outline" className="sc:border-white/30 sc:text-white">专题</Badge>
+              <Button className="sc:min-h-11 sc:ml-auto" onClick={() => announce("打开内容发现示意", "这里可以连接专题目录和阅读体验。")}>浏览专题</Button>
+            </div>
+          </div>
+          <figure className="sc:relative sc:m-0 sc:min-h-[260px] sc:overflow-hidden sc:bg-[#0B2928] sc:at-most-767:min-h-[210px]">
+            <img className="sc:absolute sc:inset-0 sc:h-full sc:w-full sc:object-cover" src="/dist/graphics/cohesion-signal.svg" alt="逐科青绿与青蓝品牌色组成的媒体信号图形" />
+            <figcaption className="sc:absolute sc:inset-x-0 sc:bottom-0 sc:p-4 sc:text-[10px] sc:tracking-[.08em] sc:text-white/70 sc:[background:linear-gradient(transparent,rgba(4,20,20,.7))]">内容分类 · 编辑精选 · 阅读体验</figcaption>
+          </figure>
+        </section>
+      )}
       <div className="sc-workspace-grid sc:grid sc:[grid-template-columns:minmax(0,_1.45fr)_minmax(0,_1fr)] sc:gap-6 sc:items-start sc:[&_aside]:min-w-0 sc:[&_[data-slot='card-content']_.sc-inline_>_div]:min-w-0 sc:[&_[data-slot='card-content']_.sc-inline_>_div]:[overflow-wrap:anywhere] sc:at-most-1100:[grid-template-columns:minmax(0,_1.4fr)_minmax(0,_1fr)] sc:at-most-1100:gap-[18px] sc:at-most-767:[grid-template-columns:minmax(0,_1fr)] sc:at-most-767:gap-5 sc:at-most-767:[&_[data-slot='card-footer']_>_.sc-inline]:w-full sc:at-most-767:[&_[data-slot='card-footer']_>_.sc-inline]:justify-end">
         <Card>
           <CardHeader>

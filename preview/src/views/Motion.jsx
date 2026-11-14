@@ -92,7 +92,21 @@ function BrandExperiments({ theme, paused }) {
           <Paragraph type="secondary">用于品牌展示或关键完成反馈，避免覆盖常规操作与信息列表。</Paragraph>
           <div className="tw:py-(--ant-token-padding-lg)">
             {stopped ? beamContent : (
-              <BorderBeam key={beamSize} size={beamSize} theme={theme} bundleUrl="/vendor/border-beam.js" strength={0.65}>
+              <BorderBeam
+                key={beamSize}
+                size={beamSize}
+                colorVariant="cohesion"
+                staticColors
+                theme={theme}
+                bundleUrl="/vendor/border-beam.js"
+                strength={1}
+                style={{
+                  '--bb-border-width': beamSize === 'md' ? '2px' : '1px',
+                  '--beam-stroke-opacity': beamSize.startsWith('pulse-') ? 0.55 : 5,
+                  '--beam-core-opacity': 0.45,
+                  '--beam-bloom-opacity': 0.3,
+                }}
+              >
                 {beamSize === 'sm' ? <Button>完成演示任务</Button> : beamContent}
               </BorderBeam>
             )}

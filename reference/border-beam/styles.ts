@@ -139,7 +139,7 @@ export const themeColors: Record<'dark' | 'light', ThemeColors> = {
 /**
  * Color palettes for each color variant
  */
-export const colorPalettes = {
+const baseColorPalettes = {
   colorful: {
     border: [
       { color: 'rgb(255, 50, 100)', pos: '33% -7.4%', size: '70px 40px' },
@@ -202,10 +202,38 @@ export const colorPalettes = {
   },
 };
 
+const cohesionRGB = ['66, 161, 54', '177, 198, 64', '23, 164, 189'];
+const cohesionSolid = cohesionRGB.map(color => `rgb(${color})`);
+function cohesionColor(color: string, index: number): string {
+  const rgb = cohesionRGB[index % cohesionRGB.length];
+  const alpha = color.match(/^rgba\([^,]+,\s*[^,]+,\s*[^,]+,\s*([\d.]+)\)$/)?.[1];
+  return alpha ? `rgba(${rgb}, ${alpha})` : `rgb(${rgb})`;
+}
+function cohesionColorList<T extends { color: string }>(items: T[]): T[] {
+  return items.map((item, index) => ({ ...item, color: cohesionColor(item.color, index) }));
+}
+function cohesionSpikes(set: { spikes: { color1: string; color2: string }[] }) {
+  return {
+    spikes: set.spikes.map((spike, index) => ({
+      ...spike,
+      color1: cohesionColor(spike.color1, index),
+      color2: cohesionColor(spike.color2, index),
+    })),
+  };
+}
+export const colorPalettes = {
+  ...baseColorPalettes,
+  cohesion: {
+    border: cohesionColorList(baseColorPalettes.colorful.border),
+    spike: { primary: cohesionSolid[0], secondary: cohesionSolid[2] },
+    spikeLt: { primary: 'rgb(38, 115, 34)', secondary: 'rgb(0, 109, 122)' },
+  },
+};
+
 /**
  * Small size color palettes (compact gradients for button-sized elements)
  */
-export const smallColorPalettes = {
+const baseSmallColorPalettes = {
   colorful: {
     border: [
       { color: 'rgb(50, 200, 80)', pos: '2% 68%', size: '9px 18px' },
@@ -296,6 +324,14 @@ export const smallColorPalettes = {
   },
 };
 
+export const smallColorPalettes = {
+  ...baseSmallColorPalettes,
+  cohesion: {
+    border: cohesionColorList(baseSmallColorPalettes.colorful.border),
+    inner: cohesionColorList(baseSmallColorPalettes.colorful.inner),
+  },
+};
+
 function getSmallColorGradients(colorVariant: BorderBeamColorVariant): string {
   const palette = smallColorPalettes[colorVariant];
   return palette.border
@@ -320,7 +356,7 @@ function getColorGradients(colorVariant: BorderBeamColorVariant): string {
 function getInnerGradients(colorVariant: BorderBeamColorVariant): string {
   const palette = colorPalettes[colorVariant];
   // Mono variant gets 50% lower opacity
-  const baseOpacity = colorVariant === 'mono' ? 0.225 : 0.45;
+  const baseOpacity = colorVariant === 'mono' ? 0.225 : colorVariant === 'cohesion' ? 0.2 : 0.45;
   return palette.border
     .map(c => {
       const rgba = c.color.replace('rgb(', 'rgba(').replace(')', `, ${baseOpacity})`);
@@ -338,7 +374,7 @@ function getSpikeColors(colorVariant: BorderBeamColorVariant, isDark: boolean) {
   return isDark ? palette.spike : palette.spikeLt;
 }
 
-export const lineColorPalettes = {
+const baseLineColorPalettes = {
   colorful: {
     dark: [
       { color: 'rgb(255, 50, 100)', sizeW: 36, sizeH: 36, offsetX: 0, offsetY: 2 },
@@ -437,6 +473,14 @@ export const lineColorPalettes = {
   },
 };
 
+export const lineColorPalettes = {
+  ...baseLineColorPalettes,
+  cohesion: {
+    dark: cohesionColorList(baseLineColorPalettes.colorful.dark),
+    light: cohesionColorList(baseLineColorPalettes.colorful.light),
+  },
+};
+
 function getLineColorGradients(colorVariant: BorderBeamColorVariant, isDark: boolean, id: string): string {
   const palette = lineColorPalettes[colorVariant][isDark ? 'dark' : 'light'];
   return palette
@@ -449,7 +493,7 @@ function getLineColorGradients(colorVariant: BorderBeamColorVariant, isDark: boo
 }
 
 // Inner gradient data matching v5.css exactly
-export const lineInnerGradientData = {
+const baseLineInnerGradientData = {
   colorful: [
     { color: 'rgba(255, 50, 100, 0.48)', sizeW: 33, sizeH: 30, offsetX: 0, offsetY: 0 },
     { color: 'rgba(40, 180, 220, 0.42)', sizeW: 24, sizeH: 26, offsetX: 39, offsetY: -3 },
@@ -496,6 +540,11 @@ export const lineInnerGradientData = {
   ],
 };
 
+export const lineInnerGradientData = {
+  ...baseLineInnerGradientData,
+  cohesion: cohesionColorList(baseLineInnerGradientData.colorful),
+};
+
 function getLineInnerGradients(colorVariant: BorderBeamColorVariant, id: string): string {
   const data = lineInnerGradientData[colorVariant];
   return data
@@ -507,7 +556,7 @@ function getLineInnerGradients(colorVariant: BorderBeamColorVariant, id: string)
     .join(',\n    ');
 }
 
-export const lineBloomColors = {
+const baseLineBloomColors = {
   colorful: {
     dark: {
       spikes: [
@@ -587,6 +636,14 @@ export const lineBloomColors = {
         { color1: 'rgb(190, 70, 30)', color2: 'rgba(190, 70, 30, 0.78)' },
       ],
     },
+  },
+};
+
+export const lineBloomColors = {
+  ...baseLineBloomColors,
+  cohesion: {
+    dark: cohesionSpikes(baseLineBloomColors.colorful.dark),
+    light: cohesionSpikes(baseLineBloomColors.colorful.light),
   },
 };
 
@@ -983,7 +1040,8 @@ export interface BeamStyleModel {
   properties: MotionProperty[];
 }
 
-const beamRingMask = 'linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0)';
+const beamRingMaskImages = 'linear-gradient(#fff 0 0), linear-gradient(#fff 0 0)';
+const beamRingMaskBoxes = 'content-box, border-box';
 const beamEdgeMask = 'linear-gradient(white, transparent 28px, transparent calc(100% - 28px), white), linear-gradient(to right, white, transparent 28px, transparent calc(100% - 28px), white)';
 const travelPoints = [[0, .06, .5], [10, .15, .8], [20, .25, 1.1], [30, .35, 1.3], [40, .44, 1.45], [50, .5, 1.5], [60, .56, 1.45], [70, .65, 1.3], [80, .75, 1.1], [90, .85, .8], [100, .94, .5]];
 
@@ -1000,12 +1058,14 @@ export function createBeamStyleModel(options: BeamStyleOptions): BeamStyleModel 
   const opacityFor = (layer: 'stroke' | 'inner' | 'bloom', value: number) => `calc(${opacity} * ${line ? `${variable('beam-edge')} * ` : ''}${(value * mono).toFixed(2)} * var(--beam-${layer}-opacity, 1) * var(--beam-strength, 1))`;
   const tone = `brightness(${brightness.toFixed(2)}) saturate(${saturation.toFixed(2)})`;
   const hue = staticColors ? '' : `hue-rotate(calc(var(--beam-hue-base, 0deg) + ${variable('beam-hue')})) `;
-  const clip = `inset(0 round ${radius}px)`;
   const angle = variable('beam-angle');
   const sweep = `conic-gradient(from ${angle}, transparent 0%, transparent 30%, rgba(255,255,255,.1) 36%, rgba(255,255,255,.35) 44%, white 52%, white 80%, rgba(255,255,255,.35) 86%, rgba(255,255,255,.1) 92%, transparent 95%, transparent 100%)`;
   const smallMask = `conic-gradient(from ${angle}, transparent 0%, transparent 22%, rgba(255,255,255,.12) 28%, rgba(255,255,255,.4) 36%, white 46%, white 82%, rgba(255,255,255,.4) 88%, rgba(255,255,255,.12) 94%, transparent 97%, transparent 100%)`;
-  const lineMask = `radial-gradient(ellipse calc(78px * ${variable('beam-w')}) calc(60px * ${variable('beam-h')}) at calc(${variable('beam-x')} * 100%) 100%, white 0%, rgba(255,255,255,.5) 45%, transparent 100%)`;
-  const neutral = dark ? '255,255,255' : '0,0,0';
+  const lineMask = `radial-gradient(ellipse calc(78px * ${variable('beam-w')}) calc(12px * ${variable('beam-h')}) at calc(${variable('beam-x')} * 100%) calc(100% - 1px), white 0%, rgba(255,255,255,.5) 45%, transparent 100%)`;
+  const clip = `inset(0 round ${radius}px)`;
+  const neutral = colorVariant === 'cohesion'
+    ? dark ? '117,218,230' : '0,109,122'
+    : dark ? '255,255,255' : '0,0,0';
   const whiteStops = dark ? [.1, .3, .6, .75, .6, .3, .1] : [.08, .2, .4, .55, .4, .2, .08];
   const bloomStops = dark ? [.03, .08, .2, .45, .85, .85, .45, .2, .08, .03] : [.02, .08, .2, .4, .6, .6, .4, .2, .08, .02];
   const whiteGradient = `conic-gradient(from ${angle}, transparent 0%, transparent 54%, ${whiteStops.map((alpha, i) => `rgba(${neutral},${alpha}) ${57 + i * 3}%`).join(', ')}, transparent 78%, transparent 100%)`;
@@ -1020,13 +1080,19 @@ export function createBeamStyleModel(options: BeamStyleOptions): BeamStyleModel 
     '--bb-stroke-animation': !pulse && !staticColors ? `beam-hue-shift-${id} 12s ease-in-out infinite` : 'none',
     '--bb-core-animation': !pulse && !staticColors ? `beam-hue-shift-${id} 12s ease-in-out infinite` : 'none',
     '--bb-bloom-animation': line && !staticColors ? `beam-hue-shift-bloom-${id} 8s ease-in-out infinite` : 'none',
-    '--bb-stroke-mask': pulse ? beamRingMask : `${line ? lineMask : sweep}, ${beamRingMask}`,
-    '--bb-stroke-composite': pulse ? 'exclude' : 'intersect, exclude', '--bb-stroke-webkit-composite': pulse ? 'xor' : 'source-in, xor',
-    '--bb-core-mask': pulse ? beamEdgeMask : small ? smallMask : `${line ? lineMask : sweep}, ${beamEdgeMask}`,
-    '--bb-core-composite': pulse || small ? 'add' : 'intersect, add', '--bb-core-webkit-composite': pulse || small ? 'source-over' : 'source-in, source-over',
+    '--bb-stroke-mask': line ? lineMask : pulse ? beamRingMaskImages : `${sweep}, ${beamRingMaskImages}`,
+    '--bb-stroke-mask-origin': line ? 'border-box' : pulse ? beamRingMaskBoxes : `border-box, ${beamRingMaskBoxes}`,
+    '--bb-stroke-mask-clip': line ? 'border-box' : pulse ? beamRingMaskBoxes : `border-box, ${beamRingMaskBoxes}`,
+    '--bb-stroke-composite': line ? 'add' : pulse ? 'exclude' : 'intersect, exclude', '--bb-stroke-webkit-composite': line ? 'source-over' : pulse ? 'xor' : 'source-in, xor',
+    '--bb-core-mask': line ? lineMask : pulse ? beamEdgeMask : small ? smallMask : `${sweep}, ${beamEdgeMask}`,
+    '--bb-core-mask-origin': line ? 'border-box' : pulse ? 'border-box, border-box' : 'border-box, border-box, border-box',
+    '--bb-core-mask-clip': line ? 'border-box' : pulse ? 'border-box, border-box' : 'border-box, border-box, border-box',
+    '--bb-core-composite': line || pulse || small ? 'add' : 'intersect, add', '--bb-core-webkit-composite': line || pulse || small ? 'source-over' : 'source-in, source-over',
     '--bb-bloom-radius': `${outer ? radius + 30 : pulse ? radius : Math.max(0, radius - width)}px`,
     '--bb-bloom-clip': outer ? 'none' : clip,
-    '--bb-bloom-mask': line ? `radial-gradient(ellipse calc(84px * ${variable('beam-w')}) calc(110px * ${variable('beam-h')}) at calc(${variable('beam-x')} * 100%) 100%, white 0%, rgba(255,255,255,.5) 35%, transparent 100%)` : outer ? 'none' : beamRingMask,
+    '--bb-bloom-mask': line ? lineMask : outer ? 'none' : beamRingMaskImages,
+    '--bb-bloom-mask-origin': line || outer ? 'border-box' : beamRingMaskBoxes,
+    '--bb-bloom-mask-clip': line || outer ? 'border-box' : beamRingMaskBoxes,
     '--bb-bloom-composite': line || outer ? 'add' : 'exclude', '--bb-bloom-webkit-composite': line || outer ? 'source-over' : 'xor',
     '--bb-bloom-opacity': opacityFor('bloom', options.bloomOpacity),
     '--bb-bloom-filter': line ? colorVariant === 'mono' ? 'blur(6px)' : 'none' : `blur(8px) ${pulse ? hue : ''}${tone}`,

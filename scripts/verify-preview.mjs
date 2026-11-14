@@ -5,7 +5,7 @@ import { resolve } from 'node:path';
 import { chromium } from 'playwright';
 import { createPreviewServer } from './serve.mjs';
 import { compositeColor, createCohesionTheme, getCohesionTokens, parseColor } from '../theme/create-theme.mjs';
-import shadcnPreset from '../theme/shadcn-tokens.json' with { type: 'json' };
+import shadcnThemeSnapshot from '../theme/shadcn-tokens.json' with { type: 'json' };
 
 // Exercise the compiled, served preview rather than its React implementation.
 // In particular these assertions fail when a light sample inherits the parent
@@ -225,12 +225,12 @@ async function shadcnChecks(page) {
           return { background: style.getPropertyValue('--background').trim(), foreground: style.getPropertyValue('--foreground').trim(), primary: style.getPropertyValue('--primary').trim(), theme: element.dataset.shadcnTheme, density: document.documentElement.dataset.density };
         });
         assert.equal(colors.theme, mode, 'shadcn scope did not follow global theme');
-        const roles = Object.keys(shadcnPreset[mode]);
+        const roles = Object.keys(shadcnThemeSnapshot[mode]);
         const actualTokens = await scope.evaluate((element, names) => {
           const style = getComputedStyle(element);
           return Object.fromEntries(names.map(role => [role, style.getPropertyValue(`--${role}`).trim()]));
         }, roles);
-        for (const role of roles) assert.equal(canonicalCSS(actualTokens[role]), canonicalCSS(shadcnPreset[mode][role]), `shadcn ${role} diverged from its COHESION theme`);
+        for (const role of roles) assert.equal(canonicalCSS(actualTokens[role]), canonicalCSS(shadcnThemeSnapshot[mode][role]), `shadcn ${role} diverged from its COHESION theme`);
         const geometry = await noOverflow(page, `shadcn ${mode}/${width}/tokens`);
         if ([375, 1440].includes(width)) await shot(page, `shadcn-${mode}-${width === 1440 ? 'desktop' : 'mobile'}.png`);
         const panels = [{ tab: 'tokens', ...geometry }];
@@ -285,7 +285,7 @@ async function shadcnChecks(page) {
     });
     check(evidence.scoped, `${type} portal is outside shadcn scope`);
     assert.equal(evidence.theme, mode, `${type} portal inherited a different theme`);
-    approximatelyColor(evidence.background, shadcnPreset[mode][type === 'Dialog' ? 'background' : 'popover'], `${type} portal background does not use its own theme`);
+    approximatelyColor(evidence.background, shadcnThemeSnapshot[mode][type === 'Dialog' ? 'background' : 'popover'], `${type} portal background does not use its own theme`);
     return evidence;
   };
   for (const mode of ['light', 'dark']) {
