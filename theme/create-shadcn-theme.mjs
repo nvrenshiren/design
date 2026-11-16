@@ -47,11 +47,11 @@ export function getCohesionShadcnTheme() {
     ...preset,
     source: {
       ...preset.source,
-      theme: 'COHESION',
+      theme: 'whzhuke',
       presetSource: 'theme/shadcn-preset.json',
       brandSource: 'theme/cohesion-theme.json',
       resolver: 'theme/create-shadcn-theme.mjs',
-      note: 'COHESION brand theme on the official New York / Neutral foundation. Shared action, focus, selection, danger, surface and chart roles derive from the existing brand theme. Official component proportions and Radix behavior are retained; local component variants consume opaque semantic state colors and visible focus rings. This is a customized theme, not the unmodified official Neutral preset.',
+      note: 'whzhuke brand theme on the official New York / Neutral foundation. Shared action, focus, selection, danger, surface and chart roles derive from the existing brand theme. Official component proportions and Radix behavior are retained; local component variants consume opaque semantic state colors and visible focus rings. This is a customized theme, not the unmodified official Neutral preset.',
     },
     light: getCohesionShadcnTokens({ mode: 'light' }),
     dark: getCohesionShadcnTokens({ mode: 'dark' }),

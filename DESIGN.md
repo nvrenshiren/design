@@ -1,6 +1,6 @@
 ---
-name: "COHESION 逐科设计系统"
-description: "以成熟 Web 组件基础映射共享 COHESION 品牌，为管理后台、C 端产品、商业页面与服务体验提供可复用的设计规范。"
+name: "whzhuke 逐科设计系统"
+description: "以成熟 Web 组件基础映射共享 whzhuke 品牌，为管理后台、C 端产品、商业页面与服务体验提供可复用的设计规范。"
 colors:
   primary: "#167c4b"
   primary-hover: "#2d8558"
@@ -78,13 +78,13 @@ components:
   shadcn-card: {"backgroundColor": "{colors.shadcn-background}", "textColor": "{colors.shadcn-foreground}", "rounded": "{rounded.shadcn-card}", "padding": "24px"}
 ---
 
-# Design System: COHESION 逐科
+# Design System: whzhuke 逐科
 
 ## Overview
 
 **Creative North Star: "专业、现代、有辨识度"**
 
-COHESION 逐科以鲜明而克制的品牌气质连接管理工具、C 端体验与商业页面。通过固定的 Logo 资产、语义主题、层次清晰的页面氛围、精确的信息排布和一致的交互反馈形成识别；成熟组件保留用户熟悉的比例和操作预期。各业务围绕自己的任务组织内容和布局，不复制同一套页面。
+whzhuke 逐科以鲜明而克制的品牌气质连接管理工具、C 端体验与商业页面。通过固定的 Logo 资产、语义主题、层次清晰的页面氛围、精确的信息排布和一致的交互反馈形成识别；成熟组件保留用户熟悉的比例和操作预期。各业务围绕自己的任务组织内容和布局，不复制同一套页面。
 
 两套实现使用仓库锁定并验证的 Ant Design 6.6.8 与 Tailwind 4.3.3；Ant Design 使用 defaultAlgorithm、darkAlgorithm、compactAlgorithm，shadcn/ui 使用 new-york / neutral / Radix 源码组件。各自字体、间距、圆角、控件高度、阴影和交互保留官方基础；品牌角色通过正式主题工厂统一派生，shadcn 的官方 Neutral 原值单独保留。系统字体是已确认的基础选择。
 
@@ -98,16 +98,18 @@ COHESION 逐科以鲜明而克制的品牌气质连接管理工具、C 端体验
 
 ## Scope, Brand, and Product Families
 
-COHESION 是逐科各类产品共同使用的设计语言与实施参考，覆盖管理后台、C 端产品、内容体验、服务流程和商业页面。目标是让这些产品在识别、品质和交互原则上属于同一产品家族，同时允许它们围绕各自用户和任务形成不同的页面表达。
+whzhuke 是逐科各类产品共同使用的英文标识；本设计系统为管理后台、C 端产品、内容体验、服务流程和商业页面提供共同的设计语言与实施参考。目标是让这些产品在识别、品质和交互原则上属于同一产品家族，同时允许它们围绕各自用户和任务形成不同的页面表达。
 
 ### 品牌核心与项目表达
 
+逐科的英文标识固定为小写 `whzhuke`。现有 `COHESION` 仅保留在内部技术标识和兼容接口中，不作为公司英文名或用户可见品牌名；逐科自有产品的 Logo 图形及三色继续沿用正式品牌配置。
+
 | 层级 | 跨项目约定 | 可按项目调整 |
 | --- | --- | --- |
-| 逐科自有产品 | COHESION 名称与 Logo 资产、Logo 三色的使用边界、语义化主题、信息层级、交互状态、焦点与减少动效规则 | 页面布局、导航结构、信息密度、内容模块、图像与装饰强度、适合业务的组件组合 |
-| 客户品牌商业项目 | 组件选型方法、语义映射方式、状态与可访问性原则、动效质量、响应式与跨端思路 | 客户的名称、Logo、品牌色、字体、文案语气和视觉素材；应映射到 COHESION 的语义角色，不直接套用逐科品牌资产 |
+| 逐科自有产品 | whzhuke 名称与 Logo 资产、Logo 三色的使用边界、语义化主题、信息层级、交互状态、焦点与减少动效规则 | 页面布局、导航结构、信息密度、内容模块、图像与装饰强度、适合业务的组件组合 |
+| 客户品牌商业项目 | 组件选型方法、语义映射方式、状态与可访问性原则、动效质量、响应式与跨端思路 | 客户的名称、Logo、品牌色、字体、文案语气和视觉素材；应映射到 whzhuke 的语义角色，不直接套用逐科品牌资产 |
 
-COHESION 的统一感来自稳定的品牌资产与使用规则，也来自克制一致的色彩关系、表面层级、排版节奏、细节反馈和动效质量。品牌氛围可以随主题和页面变化，但 Logo 三色不替代正文、链接或功能状态色；背景光效、网格及其他装饰只强化层次，不降低内容对比度或承担状态表达。商业客户明确要求使用 COHESION 品牌时，再按项目约定应用品牌资产。
+whzhuke 的统一感来自稳定的品牌资产与使用规则，也来自克制一致的色彩关系、表面层级、排版节奏、细节反馈和动效质量。品牌氛围可以随主题和页面变化，但 Logo 三色不替代正文、链接或功能状态色；背景光效、网格及其他装饰只强化层次，不降低内容对比度或承担状态表达。商业客户明确要求使用 whzhuke 品牌时，再按项目约定应用品牌资产。
 
 ### 产品类型与组件选择
 
@@ -117,11 +119,11 @@ COHESION 的统一感来自稳定的品牌资产与使用规则，也来自克�
 | C 端产品与服务 | 让用户理解价值、顺利完成关键路径并获得信任 | shadcn/ui 适合定制组合；Ant Design 也可用于需要成熟企业组件行为的服务流程 | 首页与内容节奏、清晰的单一主路径、移动触控、反馈和支持入口 |
 | 商业展示与客户项目 | 清楚传达定位、建立可信度并引导转化 | 按既有技术栈、定制程度、数据复杂度和团队维护能力选择一种基础 | 品牌叙事、证据内容、产品/服务说明、明确 CTA；客户品牌项目保留客户身份 |
 
-两套基础都可以服务多种产品类型。项目应在接入时选择一种主要组件体系，并在一个产品内保持一致；只有明确的技术、体验或迁移理由才跨体系组合。不要把“后台用 Ant Design、C 端用 shadcn/ui”变成硬性边界，也不要把 COHESION 误解为所有产品必须采用相同页面模板。
+两套基础都可以服务多种产品类型。项目应在接入时选择一种主要组件体系，并在一个产品内保持一致；只有明确的技术、体验或迁移理由才跨体系组合。不要把“后台用 Ant Design、C 端用 shadcn/ui”变成硬性边界，也不要把 whzhuke 误解为所有产品必须采用相同页面模板。
 
 ### 新项目使用路径
 
-1. 确认品牌归属：逐科自有产品应用 COHESION 品牌；客户项目默认继承方法和组件质量规则，并映射客户自己的品牌。
+1. 确认品牌归属：逐科自有产品应用 whzhuke 品牌；客户项目默认继承方法和组件质量规则，并映射客户自己的品牌。
 2. 确认产品类型、主要用户、关键任务、设备范围与信息密度。
 3. 选择主要组件基础，检查已有项目技术栈、组件需求和团队维护能力。
 4. 将品牌映射到正式语义 Token；按任务组合页面、组件、反馈和装饰，不逐页创造新的品牌色或基础比例。
@@ -129,7 +131,7 @@ COHESION 的统一感来自稳定的品牌资产与使用规则，也来自克�
 
 当前仓库提供 Web 规范、Ant Design 与 shadcn/ui 主题和交互参考；原生 APP、小程序组件与 Token 转换仍由接入项目实现。跨平台复用的是品牌语义、信息意图和交互结果，具体控件形态遵循目标平台。
 
-头部仅摘录常用 token，不作为独立配置入口。未加前缀的既有键保持 Ant Design `light`／`comfortable` 语义，`dark-` 来自 `dark`；`shadcn-` 键摘录 COHESION 浅深主题。Ant Design 源为 [theme/cohesion-theme.json](theme/cohesion-theme.json) 与 `theme/create-theme.mjs`；[tokens/tokens.json](tokens/tokens.json) 保存完整快照，由 `scripts/generate-antd-tokens.mjs` 维护（536 token × 4 模式）。shadcn 官方基础保存在 [theme/shadcn-preset.json](theme/shadcn-preset.json)，`theme/create-shadcn-theme.mjs` 将共享品牌角色映射为每模式 41 个语义／圆角变量；`scripts/generate-shadcn-tokens.mjs` 同时生成 [theme/shadcn-tokens.json](theme/shadcn-tokens.json) 快照与 CSS。shadcn CLI（4.22.0）与 `retrievedAt` 是 2026-10-19 源码快照的获取记录，不是运行依赖或最新版本承诺；配置与适配记录在预设和 `components.json`，配置 style 为 `new-york`，Tailwind 4 实际解析 registry 为 `new-york-v4`。调整后同步摘要。
+头部仅摘录常用 token，不作为独立配置入口。未加前缀的既有键保持 Ant Design `light`／`comfortable` 语义，`dark-` 来自 `dark`；`shadcn-` 键摘录 whzhuke 浅深主题。Ant Design 源为 [theme/cohesion-theme.json](theme/cohesion-theme.json) 与 `theme/create-theme.mjs`；[tokens/tokens.json](tokens/tokens.json) 保存完整快照，由 `scripts/generate-antd-tokens.mjs` 维护（536 token × 4 模式）。shadcn 官方基础保存在 [theme/shadcn-preset.json](theme/shadcn-preset.json)，`theme/create-shadcn-theme.mjs` 将共享品牌角色映射为每模式 41 个语义／圆角变量；`scripts/generate-shadcn-tokens.mjs` 同时生成 [theme/shadcn-tokens.json](theme/shadcn-tokens.json) 快照与 CSS。shadcn CLI（4.22.0）与 `retrievedAt` 是 2026-10-19 源码快照的获取记录，不是运行依赖或最新版本承诺；配置与适配记录在预设和 `components.json`，配置 style 为 `new-york`，Tailwind 4 实际解析 registry 为 `new-york-v4`。调整后同步摘要。
 
 ## Source and validation boundaries
 
@@ -206,7 +208,7 @@ shadcn 使用源码中的细边框、Card 轻阴影、Input／outline Button 的
 
 页面画布使用 `colorBgLayout`，卡片、导航和浮层使用各自的容器 Token。浅色画布叠加可辨认但低对比的绿、青、柠檬色光晕与细网格，建立背景层次；深色模式保留原有构图与强度。画布装饰值集中在 `theme/cohesion-theme.json` 的 `canvasAtmosphere`，不混入组件状态 Token。装饰纹理不承载状态、分组或可点击语义，内容表面保持清晰、可读。
 
-**The Visual Signature Rule.** 科技感与高级感来自明确的排版层级、精细的材质和有目的的动态反馈，不靠全屏霓虹、过多玻璃面或重复发光边框。COHESION 绿承担主要操作与交互；浅色 C 端和内容页面可用青色、柠檬色的成对前景与浅表面，以及局部品牌渐变，建立更鲜明的内容节奏。后台、数据密集区和长文维持安静层级；所有产品主题都让成功、警告、错误、信息各自保留语义。首页可使用更鲜明的标题、紧凑的技术标签、局部渐变和有序数字。玻璃材质仅用于固定导航等薄层，面板和长文保持不透明、对比清楚。卡片只在需要表达可操作性或分组时形成独立表面，避免将每段内容都装入卡片。此规则参考 [Apple Human Interface Guidelines · Materials](https://developer.apple.com/design/human-interface-guidelines/materials)：材料用于区分前景导航与背景内容，避免在正文层滥用透明材质。
+**The Visual Signature Rule.** 科技感与高级感来自明确的排版层级、精细的材质和有目的的动态反馈，不靠全屏霓虹、过多玻璃面或重复发光边框。whzhuke 绿承担主要操作与交互；浅色 C 端和内容页面可用青色、柠檬色的成对前景与浅表面，以及局部品牌渐变，建立更鲜明的内容节奏。后台、数据密集区和长文维持安静层级；所有产品主题都让成功、警告、错误、信息各自保留语义。首页可使用更鲜明的标题、紧凑的技术标签、局部渐变和有序数字。玻璃材质仅用于固定导航等薄层，面板和长文保持不透明、对比清楚。卡片只在需要表达可操作性或分组时形成独立表面，避免将每段内容都装入卡片。此规则参考 [Apple Human Interface Guidelines · Materials](https://developer.apple.com/design/human-interface-guidelines/materials)：材料用于区分前景导航与背景内容，避免在正文层滥用透明材质。
 
 **The Media Content Rule.** C 端内容页以内容素材和编辑节奏建立活力：一篇重点内容可获得更大的标题、完整封面与独立构图，后续条目恢复统一的栅格、标注和信息层级。图片优先保留素材自身色彩；品牌双色调、裁切框或渐变只用于确实需要归属感的主视觉，不对所有缩略图套滤镜。主色、青色和柠檬色分别服务主要操作、内容发现和次级内容区分；单个内容面只突出一个辅助色，其他色留给 Logo、图像和轻量注记。成熟组件的控件比例和可读性保持原样。
 
@@ -216,7 +218,7 @@ shadcn 使用源码中的细边框、Card 轻阴影、Input／outline Button 的
 
 **The Motion Meaning Rule.** 只在用户操作、真实媒体状态或信息变化发生时触发动效，例如进度推进、内容切换和焦点转移。页面装饰不自动持续播放；状态文字、进度和关键内容在动画停止时仍可理解。沿用组件与产品的动效 token，优先动画化 opacity 或 transform；系统减少动效或用户暂停时，立即呈现完整的静态状态。媒体内容不同于状态颜色和按钮反馈，三者需分别表达。
 
-连接线、节点和轨道可作为 COHESION 的辅助图形，在概览、空状态或品牌介绍等有空间的区域使用。优先选择轻量、静态的 SVG 或 CSS 图形，并提供纯色画布回退；纹理只放在页面画布层，高密度表格、表单和长文应位于清晰、不透明的内容表面上，也不在每个卡片内重复装饰。媒体内容可以在主题构图、图片处理与局部色块上变化，同时保留一致的标题、元信息和内容入口规则；此灵感参考 [Muse Group by COLLINS](https://wearecollins.com/case-studies/musegroup/)、[Netflix Queue by Pentagram](https://www.pentagram.com/work/netflix-queue) 与 [Spotify by COLLINS](https://wearecollins.com/case-studies/spotify/)，实际色值仍服从 COHESION 品牌 Token。
+连接线、节点和轨道可作为 whzhuke 的辅助图形，在概览、空状态或品牌介绍等有空间的区域使用。优先选择轻量、静态的 SVG 或 CSS 图形，并提供纯色画布回退；纹理只放在页面画布层，高密度表格、表单和长文应位于清晰、不透明的内容表面上，也不在每个卡片内重复装饰。媒体内容可以在主题构图、图片处理与局部色块上变化，同时保留一致的标题、元信息和内容入口规则；此灵感参考 [Muse Group by COLLINS](https://wearecollins.com/case-studies/musegroup/)、[Netflix Queue by Pentagram](https://www.pentagram.com/work/netflix-queue) 与 [Spotify by COLLINS](https://wearecollins.com/case-studies/spotify/)，实际色值仍服从 whzhuke 品牌 Token。
 
 `dist/graphics/cohesion-field.svg` 是可选的连接场景素材，用于文档壳层和品牌介绍；`dist/graphics/cohesion-signal.svg` 是可选的波形和轨迹素材，用于内容封面、专题主视觉和媒体状态示例。两者均以固定 Logo 资产色绘制，属于装饰，不替代主色、链接或功能语义色。浅色与深色配对需分别检查背景和前景；减少动效偏好下保持静态即可。
 

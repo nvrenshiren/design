@@ -20,7 +20,7 @@ function useEditorialTokens(mode = 'light') {
 
 export function EditorialTypeSpecimen({ mode = 'light' }) {
   return <section className="ds-editorial-type tw:overflow-hidden tw:rounded-[14px] tw:[border:1px_solid_var(--editorial-line)] tw:bg-[var(--editorial-surface)]" style={useEditorialTokens(mode)} aria-label="编辑式内容排版示例">
-    <div className="tw:flex tw:items-center tw:justify-between tw:gap-4 tw:p-[15px_22px] tw:[border-bottom:1px_solid_var(--editorial-line)] tw:text-[var(--editorial-muted)] tw:[font-size:10px] tw:[letter-spacing:.1em] tw:at-most-480:px-4"><span>COHESION / FIELD NOTES</span><span className="tw:tabular-nums">ISSUE 04 · 2026</span></div>
+    <div className="tw:flex tw:items-center tw:justify-between tw:gap-4 tw:p-[15px_22px] tw:[border-bottom:1px_solid_var(--editorial-line)] tw:text-[var(--editorial-muted)] tw:[font-size:10px] tw:[letter-spacing:.1em] tw:at-most-480:px-4"><span>whzhuke / FIELD NOTES</span><span className="tw:tabular-nums">ISSUE 04 · 2026</span></div>
     <div className="tw:grid tw:[grid-template-columns:1fr_1fr] tw:min-h-[320px] tw:at-most-767:[grid-template-columns:1fr]">
       <article className="tw:flex tw:flex-col tw:justify-center tw:p-[32px_38px] tw:at-most-767:p-6">
         <span className="tw:text-[var(--editorial-cyan)] tw:[font-size:10px] tw:[letter-spacing:.13em] tw:font-semibold">观察 · 内容与技术</span>

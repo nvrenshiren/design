@@ -1,4 +1,4 @@
-# COHESION 设计系统一致性审计
+# whzhuke 设计系统一致性审计
 
 日期：2026-11-03。范围覆盖项目内 16 份 Markdown（含本报告）、主题源与生成快照、shadcn 基础源码、Transitions 目录、Tailwind 样式来源，以及运行中的本地预览。历史日期报告继续保留各自原始验证范围。
 
@@ -75,7 +75,7 @@ git diff --check    passed
 重新检查全部 17 份 Markdown、133 个本地链接、主题入口、派生 Token 和集成页后，确认本地链接均有目标，DESIGN.md 的 44 个摘要色值与主题／Token 源逐项一致；Ant Design 为 536 个 Token × 4 模式，shadcn 为每模式 41 个语义／圆角角色。发现并修复以下当前文档和入口问题：
 
 - 工程接入页把 Ant Design 写成 6.6.6，运行依赖和主题配置实际是 6.6.8。展示值现由主题配置的 `foundation.version` 读取；React 展示值改由当前运行实例读取。
-- 接入页与浏览器校验脚本把 COHESION 品牌主题快照变量命名为 `shadcnPreset`，容易与官方 Neutral 原始预设混淆。现改名为 `shadcnThemeSnapshot`。
+- 接入页与浏览器校验脚本把 whzhuke 品牌主题快照变量命名为 `shadcnPreset`，容易与官方 Neutral 原始预设混淆。现改名为 `shadcnThemeSnapshot`。
 - `platforms.md` 和 `dist/README.md` 曾将官方 Neutral 预设误指向品牌快照。现分别明确 `theme/shadcn-preset.json` 是官方原值，`theme/shadcn-tokens.json` 是品牌主题生成物。
 - 历史摘要曾把 `.impeccable/review/` 的本地报告路径写成仿佛可从仓库取得。该目录中的报告没有纳入版本控制；README 和 DESIGN 已明确此边界，并保留 `docs/` 中有版本记录的摘要与截图。
 
@@ -88,3 +88,7 @@ git diff --check    passed
 本次复核检查源码、构建与生成脚本、所有 Markdown 和本地文档链接。README 与 DESIGN 中重复的历史测试计数和本机临时报告路径已移除，`PRODUCT.md` 从需求时间线改为当前能力与约束；Canvas 与品牌图形重复说明已合并。V1.1 审计、初版重设计、早期 shadcn 补齐／品牌修正和重复的组件审计报告已删除；与之对应的 11 张不再引用的旧截图，以及无引用、无生成入口的 `vendor/transitions-manifest.json` 也已清理。Tailwind 迁移、Transitions 实现与动效参数、Pro 细化和最近一致性审计仍保留为后续维护所需资料。
 
 本轮未修改运行时代码、主题配置或依赖。只读检查通过：`pnpm check`、`pnpm check:styles`、27 个 Node 脚本语法检查、10 个 package 脚本入口检查、108 个 Markdown 本地链接检查（缺失 0）及 `git diff --check`。本轮未运行浏览器回归套件，也没有将历史浏览器回归数扩写成当前验证结论。
+
+## 品牌标识更新（2026-11-15）
+
+逐科官方英文标识统一为小写 `whzhuke`，并同步至设计系统入口、规范、产品简介、跨端与分发说明、预览文案及主题快照。Logo 图形与 `#42A136`、`#B1C640`、`#17A4BD` 三色未变。现有 `COHESION` 文件名、API、CSS 类名和持久化键作为内部技术兼容标识保留，不作为用户可见品牌名。

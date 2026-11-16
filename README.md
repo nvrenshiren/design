@@ -1,8 +1,10 @@
-# COHESION 逐科设计系统
+# whzhuke 逐科设计系统
 
-版本 **2.0.0**。COHESION 是逐科后续产品的共同设计语言与实施参考，覆盖管理后台、C 端产品、服务体验及商业页面。当前预览与 Token 验证基线锁定 **Ant Design 6.6.8**，并以 **shadcn/ui new-york / neutral** 为基础展示真实组件、品牌主题、页面组合和动效，提供可追溯的接入资源。
+版本 **2.0.0**。whzhuke 是逐科的英文标识。本设计系统为逐科产品提供共同的设计语言与实施参考，覆盖管理后台、C 端产品、服务体验及商业页面。当前预览与 Token 验证基线锁定 **Ant Design 6.6.8**，并以 **shadcn/ui new-york / neutral** 为基础展示真实组件、品牌主题、页面组合和动效，提供可追溯的接入资源。
 
-系统沿用成熟组件库已经定义好的排版、尺寸、间距、圆角、层级和交互，在正式主题配置中维护品牌、状态和可读性定制。逐科自有产品共享 COHESION 的识别、语义和体验质量标准；客户品牌商业项目复用选型、组件组合、状态与动效方法，同时保留客户自己的品牌资产。布局、密度、内容与装饰强度围绕任务调整，产品选定组件体系后在内部保持一致。
+系统沿用成熟组件库已经定义好的排版、尺寸、间距、圆角、层级和交互，在正式主题配置中维护品牌、状态和可读性定制。逐科自有产品共享 whzhuke 的识别、语义和体验质量标准；客户品牌商业项目复用选型、组件组合、状态与动效方法，同时保留客户自己的品牌资产。布局、密度、内容与装饰强度围绕任务调整，产品选定组件体系后在内部保持一致。
+
+**品牌命名：**逐科的英文标识统一使用小写 `whzhuke`。现有 `COHESION` 只保留在文件名、API、CSS 类名等内部技术标识中，不作为公司英文名或用户可见品牌名。
 
 ## 用于哪些项目
 
@@ -12,7 +14,7 @@
 | C 端产品、服务体验 | 建立信任并让用户顺利完成关键路径 | shadcn/ui 定制组合；复杂服务流程也可评估 Ant Design | 内容节奏、明确主路径、移动触控、及时反馈与支持入口 |
 | 商业展示、客户项目 | 传达定位、提供可信证据并引导转化 | 按产品栈、定制程度、复杂度与维护能力选择一种体系 | 品牌叙事、产品/服务说明、客户素材和清楚的行动入口 |
 
-**新项目接入顺序：**先确认品牌归属与平台范围，再确认用户、任务和信息密度；随后选择组件基础，将品牌映射到正式语义 Token，组合场景模式，最后核对浅深主题、响应式、键盘/触控、状态和减少动效。逐科自有产品应用 COHESION 品牌；客户项目默认继承设计方法，不直接套用逐科 Logo 与品牌色，除非项目约定明确要求使用 COHESION 品牌。
+**新项目接入顺序：**先确认品牌归属与平台范围，再确认用户、任务和信息密度；随后选择组件基础，将品牌映射到正式语义 Token，组合场景模式，最后核对浅深主题、响应式、键盘/触控、状态和减少动效。逐科自有产品应用 whzhuke 品牌；客户项目默认继承设计方法，不直接套用逐科 Logo 与品牌色，除非项目约定明确要求使用 whzhuke 品牌。
 
 ## 内容与使用方式
 
@@ -23,7 +25,7 @@
 | 字体与排版 | 正文、标题、辅助信息、数字和长内容的层级 |
 | 布局与层级 | 间距、密度、圆角、表面与信息分组 |
 | Ant Design 组件 | 操作、输入、导航、反馈和数据展示 |
-| shadcn/ui | 基于 Neutral 的 COHESION 浅深主题、真实源码组件、资料偏好产品组合与 43 项 Transitions 扩展 |
+| shadcn/ui | 基于 Neutral 的 whzhuke 浅深主题、真实源码组件、资料偏好产品组合与 43 项 Transitions 扩展 |
 | 场景模式 | 内容发现、内容管理、账号设置、移动服务与商业展示的可操作组合示例；项目类型导览见概览 |
 | 动效 | 官方时长与缓动、组件过渡、27 类原有参考、完整品牌预设 |
 | 工程接入 | 主题配置、Token 文件与分发资源 |
@@ -71,7 +73,7 @@ Logo 色不直接充当正文、链接和操作状态色。深色种子也不是
 
 ## shadcn/ui 官方基础与品牌主题
 
-入口为 `#shadcn`，包含“预设与 token”“组件与状态”“产品组合”“Transitions 动效”四个页签。采用官方 `@shadcn` registry、`new-york` 样式、`neutral` 基础与 Radix 交互，组件由 CLI `4.22.0` 加入源码。用户确认两套体系应表达同一品牌，因此当前页面使用 **COHESION 品牌主题**；官方 Neutral 原值单独保留用于溯源和对照。
+入口为 `#shadcn`，包含“预设与 token”“组件与状态”“产品组合”“Transitions 动效”四个页签。采用官方 `@shadcn` registry、`new-york` 样式、`neutral` 基础与 Radix 交互，组件由 CLI `4.22.0` 加入源码。用户确认两套体系应表达同一品牌，因此当前页面使用 **whzhuke 品牌主题**；官方 Neutral 原值单独保留用于溯源和对照。
 
 CLI `4.22.0` 是 2026-10-19 获取当前组件源码时的快照记录，不是运行时依赖或“最新版”声明；下面的固定版本命令用于重建相同来源。新项目采用其他 CLI 版本时，应检查 registry 输出与本地适配差异，再决定是否同步组件源码。
 
@@ -101,7 +103,7 @@ pnpm dlx shadcn@4.22.0 add @shadcn/button @shadcn/card @shadcn/dialog
 
 ### Transitions 交互扩展
 
-[打开 Transitions 动效](http://127.0.0.1:8766/#shadcn?tab=transitions&item=card-resize)。本地目录对应 [Transitions.dev 的 43 项公开演示](https://transitions.dev/detail.html?t=card-resize)，包括 32 项 Free 和 11 项 Pro 公开演示的自主实现；这些是 COHESION 扩展，不是 shadcn/ui 官方新增组件或上游 Pro 源码。按“布局与导航、浮层与通知、输入与操作、反馈与智能状态、数字与文本、视觉与交互”六类组织，可搜索、选择、重放、暂停及通过 `item` 深链定位。
+[打开 Transitions 动效](http://127.0.0.1:8766/#shadcn?tab=transitions&item=card-resize)。本地目录对应 [Transitions.dev 的 43 项公开演示](https://transitions.dev/detail.html?t=card-resize)，包括 32 项 Free 和 11 项 Pro 公开演示的自主实现；这些是 whzhuke 扩展，不是 shadcn/ui 官方新增组件或上游 Pro 源码。按“布局与导航、浮层与通知、输入与操作、反馈与智能状态、数字与文本、视觉与交互”六类组织，可搜索、选择、重放、暂停及通过 `item` 深链定位。
 
 按照用户确认的实现顺序，42 项使用 CSS3 过渡／关键帧；拖放落位使用 CSS3，并由 [Anime.js 4.5.0](https://animejs.com/documentation) 以公开观测的 500ms 弹性曲线直接归位，目标内的图像以 400ms 淡入。React 负责状态和事件；交互结果不依赖动画是否运行。全部 43 项直接组合于 shadcn 主题作用域，无 iframe，复用语义颜色、默认尺寸、Radix 浮层与焦点规则；Sonner 2.0.8 的样式及主题也保留在同一作用域。
 
@@ -246,7 +248,7 @@ theme/cohesion-motion.mjs             页面、浮层、选项与卡片的产品
 theme/tailwind-cohesion-motion.mjs    产品级动效规则的 Tailwind 插件
 theme/shadcn-preset.json              shadcn 官方 Neutral 原值与来源
 theme/create-shadcn-theme.mjs         共享品牌到 shadcn 语义角色的映射
-theme/shadcn-tokens.json              shadcn COHESION 品牌主题生成快照
+theme/shadcn-tokens.json              shadcn whzhuke 品牌主题生成快照
 preview/shadcn/                      shadcn 源码、主题作用域与生成 CSS
 preview/shadcn/transitions/          43 项交互扩展、工具类与结构化动效配置
 preview/shadcn.css                   仅注入 ShadowRoot 的 Tailwind 入口

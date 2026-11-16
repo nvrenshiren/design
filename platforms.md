@@ -1,10 +1,10 @@
-# COHESION 跨端适配
+# whzhuke 逐科跨端适配
 
-本文件描述同一设计语言在不同平台上的适配目标。当前已实现 Web 预览、Ant Design 与 shadcn/ui 主题、CSS／JSON Token；原生 APP 与小程序的组件、资源转换器和平台运行时需要由接入项目实现。
+本文件描述逐科（whzhuke）设计语言在不同平台上的适配目标。当前已实现 Web 预览、Ant Design 与 shadcn/ui 主题、CSS／JSON Token；原生 APP 与小程序的组件、资源转换器和平台运行时需要由接入项目实现。
 
 ## 共同基础与平台责任
 
-正式配置来自 `theme/cohesion-theme.json`，由 `theme/create-theme.mjs` 组合 Ant Design 的默认、深色与紧凑算法，并应用必要的可读性修正。shadcn/ui 官方 Neutral 原始预设保存在 `theme/shadcn-preset.json`；COHESION 品牌映射后的浅深主题快照保存在 `theme/shadcn-tokens.json`。两套 Web 体系分别提供组件与语义主题，产品按需选定；跨端共享品牌、语义角色与信息层级，不将 Web DOM 或完整组件样式直接视为原生实现。
+逐科的英文标识固定为小写 `whzhuke`。正式配置来自 `theme/cohesion-theme.json`，由 `theme/create-theme.mjs` 组合 Ant Design 的默认、深色与紧凑算法，并应用必要的可读性修正。shadcn/ui 官方 Neutral 原始预设保存在 `theme/shadcn-preset.json`；whzhuke 品牌映射后的浅深主题快照保存在 `theme/shadcn-tokens.json`。两套 Web 体系分别提供组件与语义主题，产品按需选定；跨端共享品牌、语义角色与信息层级，不将 Web DOM 或完整组件样式直接视为原生实现。
 
 | 共享内容 | 由接入平台落实的内容 |
 | --- | --- |

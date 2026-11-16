@@ -1,6 +1,6 @@
-# COHESION 2.0 · 主题与参考资源
+# whzhuke 逐科设计系统 · 主题与参考资源
 
-这是一套可复制的主题、Token 与品牌动效参考资源。此目录的主题配置按仓库锁定的 **Ant Design 6.6.8** 基线生成，需要由应用安装并通过 `ConfigProvider` 接入；此目录没有独立打包出一套替代 Ant Design 的完整组件库。
+逐科（whzhuke）设计系统提供可复制的主题、Token 与品牌动效参考资源。此目录的主题配置按仓库锁定的 **Ant Design 6.6.8** 基线生成，需要由应用安装并通过 `ConfigProvider` 接入；此目录没有独立打包出一套替代 Ant Design 的完整组件库。
 
 正式配置为源仓库的 `theme/cohesion-theme.json`，主题工厂为 `theme/create-theme.mjs`。Token CSS／JSON 通过 `node scripts/generate-antd-tokens.mjs` 生成，`--check` 校验派生结果与镜像；请从正式来源修改，不直接编辑生成文件。
 
@@ -8,11 +8,11 @@
 
 浅色内容页可通过重点封面、编辑式标题节奏与少量辅助色形成表达变化；图片本身的色彩优先保留。`graphics/cohesion-signal.svg` 提供静态波形和轨迹图形，适合专题封面、品牌介绍与媒体状态演示。它是装饰素材，适配时提供纯色回退；不承担操作或状态语义，也不需要自动循环动画。用色与场景边界见源仓库 `DESIGN.md` 的 Media Content 与 Signal Graphic 规则。
 
-shadcn/ui 的真实源码在源仓库 `preview/shadcn/`。官方 Neutral 原始预设位于 `theme/shadcn-preset.json`，COHESION 品牌主题快照位于 `theme/shadcn-tokens.json`；它通过官方 CLI 接入目标产品，未在本目录重复打包。完整说明见源仓库 README。
+shadcn/ui 的真实源码在源仓库 `preview/shadcn/`。官方 Neutral 原始预设位于 `theme/shadcn-preset.json`，whzhuke 品牌主题快照位于 `theme/shadcn-tokens.json`；它通过官方 CLI 接入目标产品，未在本目录重复打包。完整说明见源仓库 README。
 
 ## 产品类型与品牌边界
 
-资源可作为管理后台、C 端产品、服务体验与商业展示项目的设计参考。后台优先评估 Ant Design 的数据与任务组件；定制型 C 端页面可评估 shadcn/ui；商业页面按既有技术栈、复杂度和维护能力选择主要组件体系，并在一个产品内保持一致。逐科自有产品沿用 COHESION 识别；客户品牌项目复用语义映射、状态、交互与动效方法，默认保留客户自己的 Logo、品牌色、字体和内容。完整的项目选型、场景组合和跨端适配原则见源仓库 [README](../README.md)、[DESIGN](../DESIGN.md) 与 [跨端适配](../platforms.md)。
+资源可作为管理后台、C 端产品、服务体验与商业展示项目的设计参考。后台优先评估 Ant Design 的数据与任务组件；定制型 C 端页面可评估 shadcn/ui；商业页面按既有技术栈、复杂度和维护能力选择主要组件体系，并在一个产品内保持一致。逐科自有产品沿用 whzhuke 识别；客户品牌项目复用语义映射、状态、交互与动效方法，默认保留客户自己的 Logo、品牌色、字体和内容。完整的项目选型、场景组合和跨端适配原则见源仓库 [README](../README.md)、[DESIGN](../DESIGN.md) 与 [跨端适配](../platforms.md)。
 
 ## 目录
 

@@ -222,7 +222,7 @@ function TokenSample({ mode, announce }) {
             <Badge variant="secondary">
               {mode === "dark" ? "Dark" : "Light"}
             </Badge>
-            <span className="sc-muted sc:text-muted-foreground sc:[font-size:13px] sc:leading-[1.65]">COHESION · New York</span>
+            <span className="sc-muted sc:text-muted-foreground sc:[font-size:13px] sc:leading-[1.65]">whzhuke · New York</span>
           </div>
           <CardTitle>同一组语义，完整的浅深预设</CardTitle>
           <CardDescription>
@@ -668,7 +668,7 @@ function InputExample({ announce }) {
               <FieldLabel htmlFor="sc-space-id">空间标识</FieldLabel>
               <Input
                 id="sc-space-id"
-                value="cohesion-demo"
+                value="whzhuke-demo"
                 aria-describedby="sc-space-id-help"
                 disabled
               />
@@ -818,7 +818,7 @@ function ComponentView() {
                       const url = URL.createObjectURL(blob);
                       const anchor = document.createElement("a");
                       anchor.href = url;
-                      anchor.download = "cohesion-shadcn-demo.json";
+                      anchor.download = "whzhuke-shadcn-demo.json";
                       anchor.click();
                       setTimeout(() => URL.revokeObjectURL(url), 1000);
                       announce("演示配置已导出");
@@ -1145,7 +1145,7 @@ function PatternView() {
           aria-label="内容与媒体产品组合示例"
         >
           <div className="sc:flex sc:flex-col sc:justify-center sc:p-[28px_32px] sc:at-most-767:p-6">
-            <span className="sc:text-[#A5E9C3] sc:[font-size:10px] sc:[letter-spacing:.12em] sc:font-semibold">COHESION / FIELD NOTES</span>
+            <span className="sc:text-[#A5E9C3] sc:[font-size:10px] sc:[letter-spacing:.12em] sc:font-semibold">whzhuke / FIELD NOTES</span>
             <h3 className="sc:mt-3 sc:mb-2 sc:max-w-[14ch] sc:text-[28px] sc:leading-[1.2] sc:tracking-[-.035em] sc:font-semibold">让内容与品牌发生连接。</h3>
             <p className="sc:mb-5 sc:max-w-[48ch] sc:text-[13px] sc:leading-[1.8] sc:text-white/75">
               内容方向以主题、封面与阅读线索建立节奏；操作、表单和状态仍由 shadcn/ui 的语义组件负责。
@@ -1437,7 +1437,7 @@ export default function ShadcnView({
       >
         <div className="sc-showcase sc:min-w-0 sc:pt-1 sc:[&_:where(h2)]:[font-size:22px] sc:[&_:where(h2)]:leading-[1.4] sc:[&_:where(h2)]:font-semibold sc:[&_:where(h2)]:m-[0_0_8px] sc:[&_:where(h3)]:[font-size:16px] sc:[&_:where(h3)]:leading-[1.5] sc:[&_:where(h3)]:font-semibold sc:[&_:where(h3)]:m-[0_0_12px] sc:[&_:where(p)]:m-0 sc:[&_[data-slot='field-description']]:m-0! sc:[&_.sc-section-intro_p]:text-muted-foreground sc:[&_.sc-section-intro_p]:leading-[1.75] sc:[&_.sc-section-intro_p]:max-w-[76ch] sc:at-most-767:[&_h2]:[font-size:20px]">
           <div className="sc-inline sc:flex sc:items-center sc:gap-[10px] sc:min-w-0 sc-wrap sc:flex-wrap sc-mode-note sc:mb-5">
-            <Badge variant="outline">New York / COHESION</Badge>
+            <Badge variant="outline">New York / whzhuke</Badge>
             <Badge variant="secondary">
               {mode === "dark" ? "深色主题" : "浅色主题"}
             </Badge>

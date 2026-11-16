@@ -134,7 +134,7 @@ async function main() {
     console.error(error.code === 'EADDRINUSE' ? `Port ${port} is already in use. Pass --port to use another port.` : error.message);
     process.exitCode = 1;
   });
-  server.listen(port, host, () => console.log(`COHESION preview: http://${host}:${port}`));
+  server.listen(port, host, () => console.log(`whzhuke preview: http://${host}:${port}`));
   for (const signal of ['SIGINT', 'SIGTERM']) process.once(signal, () => server.close());
 }
 

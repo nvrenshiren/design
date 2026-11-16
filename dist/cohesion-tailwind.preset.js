@@ -1,5 +1,5 @@
 /**
- * COHESION Tailwind v3 preset. Load tokens/cohesion-tokens.css before using it.
+ * whzhuke Tailwind v3 preset. Load tokens/cohesion-tokens.css before using it.
  * Node: presets: [require('./cohesion-tailwind.preset.js')]
  * Browser preview: window.cohesionTailwindPreset
  * Optional compatibility bridge for Tailwind v3; the component baseline is antd.

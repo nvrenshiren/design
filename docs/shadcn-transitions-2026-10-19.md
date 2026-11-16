@@ -4,9 +4,9 @@
 
 ## 需求与来源
 
-用户要求浏览 [Transitions.dev / Card resize](https://transitions.dev/detail.html?t=card-resize)，将其 Transitions 目录的交互实现并归入 shadcn/ui；范围明确包括 Pro 公开演示的自主实现。随后确认动画优先使用 CSS3，需要脚本动画时优先使用 [Anime.js](https://animejs.com/documentation)。Logo 图形与三色、现有共享 COHESION 品牌主题保持不变。
+用户要求浏览 [Transitions.dev / Card resize](https://transitions.dev/detail.html?t=card-resize)，将其 Transitions 目录的交互实现并归入 shadcn/ui；范围明确包括 Pro 公开演示的自主实现。随后确认动画优先使用 CSS3，需要脚本动画时优先使用 [Anime.js](https://animejs.com/documentation)。Logo 图形与三色、现有共享 whzhuke 品牌主题保持不变。
 
-本轮清点公开目录共 43 项：32 项 Free、11 项 Pro 公开演示。实现根据可见行为自主编写 React、CSS 和局部 Anime.js 补间，不复制上游 transition recipe，不访问或复制付费私有源码。公开行为参考为 **Transitions.dev by Jakub Antalik**；本项目新增代码称为 COHESION 的 shadcn 交互扩展，不称官方 shadcn 组件、官方 Pro 产品或上游源码移植。来源清单保存在本地 `.impeccable/review/transitions-source-inventory.json`。
+本轮清点公开目录共 43 项：32 项 Free、11 项 Pro 公开演示。实现根据可见行为自主编写 React、CSS 和局部 Anime.js 补间，不复制上游 transition recipe，不访问或复制付费私有源码。公开行为参考为 **Transitions.dev by Jakub Antalik**；本项目新增代码称为 whzhuke 的 shadcn 交互扩展，不称官方 shadcn 组件、官方 Pro 产品或上游源码移植。来源清单保存在本地 `.impeccable/review/transitions-source-inventory.json`。
 
 上游 [Transitions.dev License](https://github.com/Jakubantalik/transitions.dev/blob/main/LICENSE) 与 shadcn/ui 的 MIT 许可分别适用其对应资源，不相互替代。本轮不把整套上游库或其私有素材重打包。既有 `vendor/` 和 `reference/` 的历史参考仍按各自来源维护，新增 43 项实现不加载它们。
 

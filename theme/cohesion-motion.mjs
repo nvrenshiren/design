@@ -1,5 +1,5 @@
 /**
- * Product-level motion recipes shared by the COHESION preview and Tailwind
+ * Product-level motion recipes shared by the whzhuke preview and Tailwind
  * plugin. Keep these small, purposeful transitions separate from the
  * experimental transition gallery.
  */

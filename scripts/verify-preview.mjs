@@ -230,7 +230,7 @@ async function shadcnChecks(page) {
           const style = getComputedStyle(element);
           return Object.fromEntries(names.map(role => [role, style.getPropertyValue(`--${role}`).trim()]));
         }, roles);
-        for (const role of roles) assert.equal(canonicalCSS(actualTokens[role]), canonicalCSS(shadcnThemeSnapshot[mode][role]), `shadcn ${role} diverged from its COHESION theme`);
+        for (const role of roles) assert.equal(canonicalCSS(actualTokens[role]), canonicalCSS(shadcnThemeSnapshot[mode][role]), `shadcn ${role} diverged from its whzhuke theme`);
         const geometry = await noOverflow(page, `shadcn ${mode}/${width}/tokens`);
         if ([375, 1440].includes(width)) await shot(page, `shadcn-${mode}-${width === 1440 ? 'desktop' : 'mobile'}.png`);
         const panels = [{ tab: 'tokens', ...geometry }];

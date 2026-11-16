@@ -103,7 +103,7 @@ function InputExamples() {
           <Form.Item label="空间名称" name="name" extra="2–24 个字符，可在创建后修改。" rules={[{ required: true, whitespace: true, message: '请填写空间名称' }, { min: 2, max: 24, message: '请输入 2–24 个字符' }]}><Input placeholder="例如：品牌内容空间" maxLength={24} showCount /></Form.Item>
           <Form.Item label="业务类型" name="type" rules={[{ required: true, message: '请选择业务类型' }]}><Select options={[{ value: 'content', label: '内容与媒体' }, { value: 'tool', label: '效率工具' }, { value: 'service', label: '生活服务' }]} /></Form.Item>
           <Form.Item label="联系邮箱" name="email" extra="用于接收空间管理通知。" rules={[{ required: true, message: '请填写联系邮箱' }, { type: 'email', message: '请填写完整的邮箱，例如 team@example.com' }]}><Input type="email" placeholder="team@example.com" /></Form.Item>
-          <Form.Item label="只读信息" extra="只读用于展示，禁用用于暂不可编辑。"><Input value="cohesion.example / workspace" readOnly aria-label="只读空间地址" /></Form.Item>
+          <Form.Item label="只读信息" extra="只读用于展示，禁用用于暂不可编辑。"><Input value="whzhuke.example / workspace" readOnly aria-label="只读空间地址" /></Form.Item>
         </div>
         <Button type="primary" htmlType="submit">验证信息</Button>
       </Form>
@@ -223,7 +223,7 @@ function ContentExamples() {
       <div className="tw:grid tw:[grid-template-columns:1.05fr_.95fr] tw:gap-5 tw:items-stretch tw:at-most-767:[grid-template-columns:1fr]">
         <article className="tw:relative tw:min-h-[280px] tw:overflow-hidden tw:rounded-[12px] tw:text-white tw:[background:linear-gradient(120deg,#102923,#123A35_58%,#104351)]">
           <img className="tw:absolute tw:inset-0 tw:h-full tw:w-full tw:object-cover tw:opacity-[.9]" src="/dist/graphics/cohesion-signal.svg" alt="青蓝与青柠色构成的逐科声音信号封面" />
-          <div className="tw:absolute tw:inset-x-0 tw:bottom-0 tw:p-6 tw:[background:linear-gradient(transparent,rgba(4,20,20,.86))]"><span className="tw:text-[#9AE4C1] tw:[font-size:10px] tw:[letter-spacing:.12em] tw:font-semibold">FIELD NOTES / 声音专题</span><h3 className="tw:max-w-[18ch] tw:m-[9px_0] tw:[font-size:23px] tw:leading-[1.3] tw:font-semibold">从一段声音，找到内容的节奏</h3><div className="tw:flex tw:items-center tw:justify-between tw:gap-3 tw:text-[rgba(255,255,255,.72)] tw:[font-size:11px]"><span>COHESION 编辑部 · 08 分钟</span><Button type="text" className="tw:text-white! tw:min-h-11" icon={<PlayCircleOutlined />} aria-label="播放声音专题演示" onClick={() => message.info('正在播放内容体验演示')} /></div></div>
+          <div className="tw:absolute tw:inset-x-0 tw:bottom-0 tw:p-6 tw:[background:linear-gradient(transparent,rgba(4,20,20,.86))]"><span className="tw:text-[#9AE4C1] tw:[font-size:10px] tw:[letter-spacing:.12em] tw:font-semibold">FIELD NOTES / 声音专题</span><h3 className="tw:max-w-[18ch] tw:m-[9px_0] tw:[font-size:23px] tw:leading-[1.3] tw:font-semibold">从一段声音，找到内容的节奏</h3><div className="tw:flex tw:items-center tw:justify-between tw:gap-3 tw:text-[rgba(255,255,255,.72)] tw:[font-size:11px]"><span>whzhuke 编辑部 · 08 分钟</span><Button type="text" className="tw:text-white! tw:min-h-11" icon={<PlayCircleOutlined />} aria-label="播放声音专题演示" onClick={() => message.info('正在播放内容体验演示')} /></div></div>
         </article>
         <div className="tw:flex tw:flex-col tw:gap-4">
           <article className="tw:flex tw:flex-1 tw:min-h-[128px] tw:overflow-hidden tw:rounded-[12px] tw:[border:1px_solid_var(--ds-example-border)] tw:bg-[var(--ds-example-bg)]">

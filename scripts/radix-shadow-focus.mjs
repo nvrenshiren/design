@@ -14,7 +14,7 @@ const sources = {
 
 const helperName = 'cohesionDeepActiveElement';
 const helper = `
-// COHESION preview: resolve the focused node through open shadow boundaries.
+// whzhuke preview: resolve the focused node through open shadow boundaries.
 function ${helperName}(ownerDocument = document) {
   let activeElement = ownerDocument.activeElement;
   while (activeElement?.shadowRoot?.activeElement) {
