@@ -16,6 +16,10 @@ try {
     page.on('pageerror', error => report.browserErrors.push(error.message));
     await page.goto(`http://127.0.0.1:${server.address().port}/#shadcn?tab=transitions&item=image-open-tilt`);
     await page.locator('[data-transitions-gallery]').waitFor();
+    // Measure after the page entrance. Its fractional translateY can otherwise
+    // produce subpixel rounding noise in DOMRect.height while resizing.
+    await page.locator('.cohesion-motion-page').evaluate(element =>
+      Promise.all(element.getAnimations().map(animation => animation.finished)));
     for (const width of [360, 375, 440, 480, 500, 501, 700, 767, 768, 900, 901, 1023, 1024, 1199, 1200, 1250, 1251, 1440]) {
       await page.setViewportSize({ width, height: 1800 });
       const actual = await page.evaluate(() => {

@@ -1,3 +1,4 @@
+import { PageHeading } from './PageHeading.jsx';
 import React, { useEffect, useRef, useState } from "react";
 import {
   ArrowDownToLine,
@@ -1423,13 +1424,7 @@ export default function ShadcnView({
   };
   return (
     <section className="ds-view" data-shadcn-view>
-      <header className="ds-page-heading tw:max-w-[760px] tw:[&_h1]:m-[0_0_12px] tw:[&_>_p]:m-0 tw:mb-7 tw:[&_h1]:[font-size:var(--ant-token-font-size-heading1,_38px)] tw:[&_h1]:[font-weight:var(--ds-strong)] tw:[&_h1]:leading-[1.23] tw:[&_h1]:mb-4 tw:[&_h1]:[letter-spacing:-.025em] tw:[&_>_p]:text-[var(--ds-muted)] tw:[&_>_p]:max-w-[70ch] tw:[&_>_p]:[font-size:15px] tw:[&_>_p]:leading-[1.8] tw:[&_>_p]:mb-0 tw:at-most-767:[&_h1]:[font-size:30px] tw:at-most-767:[&_>_p]:text-sm">
-        <h1>shadcn/ui</h1>
-        <p>
-          以真实 shadcn/ui 组件承载逐科品牌主题，与 Ant Design 共享品牌语义。
-          按产品场景选用生态，保留各自的组件比例和交互。
-        </p>
-      </header>
+      <PageHeading title="shadcn/ui" description="查看逐科主题变量，试用 Radix 组件、产品组合和 43 项交互动效。组件保留自身尺寸。" />
       <ShadcnScope
         mode={mode}
         stopped={stopped}

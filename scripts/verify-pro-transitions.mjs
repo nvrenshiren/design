@@ -173,6 +173,9 @@ try {
       await select('confetti-burst'); const button = stage().getByRole('button', { name: '庆祝完成', exact: true }); await button.click();
       const first = await stage().locator('.sc-tr-pro-confetti-piece').first().evaluate(element => getComputedStyle(element).animationName);
       await gallery().getByRole('button', { name: '重放交互', exact: true }).click();
+      // Replay is handled by a React effect. Wait for the second commit
+      // before comparing computed animation names on the new particle tree.
+      await stage().getByText('已完成第 2 次庆祝', { exact: true }).waitFor();
       const next = await stage().locator('.sc-tr-pro-confetti-piece').first().evaluate(element => getComputedStyle(element).animationName);
       assert.notEqual(first, next); assert.equal(await stage().locator('.sc-tr-pro-confetti-papers').count(), 1);
       await page.emulateMedia({ reducedMotion: 'reduce' }); await noMotion(stage());

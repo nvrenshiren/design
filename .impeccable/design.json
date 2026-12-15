@@ -1,14 +1,14 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-10-18T18:40:30.700Z",
-  "title": "Design System: COHESION 逐科",
+  "generatedAt": "2026-12-15T07:45:05.726Z",
+  "title": "Design System: whzhuke 逐科",
   "extensions": {
     "provenance": {
       "source": "theme/cohesion-theme.json",
       "factory": "theme/create-theme.mjs",
       "snapshot": "tokens/tokens.json",
       "generator": "scripts/generate-antd-tokens.mjs",
-      "foundation": "antd@6.6.6",
+      "foundation": "antd@6.6.8",
       "defaultExtractionMode": "light",
       "defaultExtractionDensity": "comfortable",
       "modeSnapshotPaths": {
@@ -48,9 +48,9 @@
         "brandSource": "theme/cohesion-theme.json",
         "factory": "theme/create-shadcn-theme.mjs",
         "snapshot": "theme/shadcn-tokens.json",
-        "theme": "COHESION",
+        "theme": "whzhuke",
         "foundationVariablesPerMode": 32,
-        "themeBoundary": "官方 Neutral 原值独立保留；当前页面使用共享 COHESION 品牌角色的派生主题。",
+        "themeBoundary": "官方 Neutral 原值独立保留；当前页面使用共享 whzhuke 品牌角色的派生主题。",
         "officialSourceComponentCount": 27,
         "addedPrimitives": [
           "Accordion",
@@ -68,14 +68,14 @@
         "displayName": "主操作绿",
         "sourceToken": "modes.light.tokens.colorPrimary",
         "tonalRamp": [
-          "#0b5735",
-          "#297a51",
-          "#167c4b",
-          "#2d8558",
-          "#4b966d",
-          "#6ca383",
-          "#ecefed",
-          "#e9f0ec"
+          "#00523d",
+          "#137858",
+          "#007957",
+          "#158561",
+          "#2f916f",
+          "#4c9e7f",
+          "#E2F6EE",
+          "#D3F2E5"
         ],
         "tonalRampSourceTokens": [
           "modes.light.tokens.colorPrimaryActive",
@@ -87,7 +87,7 @@
           "modes.light.tokens.colorPrimaryBg",
           "modes.light.tokens.colorPrimaryBgHover"
         ],
-        "purpose": "复用现有派生语义值，按亮度排列；不合成第二套基础色阶。"
+        "purpose": "复用现有派生语义值，按语义角色排列；不合成第二套基础色阶。"
       },
       "dark-primary": {
         "role": "primary",
@@ -668,7 +668,7 @@
           "Confetti 38-88 片预计算 CSS 轨迹铺满舞台，按真实按钮/底面分别碰撞，包含双面翻转、空气阻力与 3-4 秒驻留淡出。"
         ],
         "engine": "CSS3 transitions/keyframes; React 负责状态、测量、中断快照与单次轨迹预计算，无 JavaScript 逐帧插值或新增依赖。",
-        "adaptationBoundary": "保留自有 COHESION 图形、语义颜色和 shadcn/Radix 的焦点/Escape；曲面、持续变化的 Canvas 噪声与随机纸片路径均为自主 CSS 近似。",
+        "adaptationBoundary": "保留自有 whzhuke 图形、语义颜色和 shadcn/Radix 的焦点/Escape；曲面、持续变化的 Canvas 噪声与随机纸片路径均为自主 CSS 近似。",
         "performanceBoundary": "仅当前宿主的 Chromium 单次观测：Smoke 修正后约 12ms CSS 启动差；Confetti 最终桌面动态 CSS 367944bytes、强制样式解析 13.1ms。不得外推真实手机、所有设备或 60fps。",
         "regressionCommands": [
           "pnpm test:pro",
@@ -1125,7 +1125,7 @@
       "refersTo": "button-primary",
       "description": "Ant Design 默认尺寸主按钮的静态外观；生产行为由真实 Button 提供。",
       "html": "<button type=\"button\" class=\"ds-spec-button ds-spec-primary\">保存更改</button>",
-      "css": ".ds-spec-button{font-family:var(--ant-token-font-family, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, 'Noto Sans', sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji');font-size:var(--ant-token-font-size, 14px);line-height:var(--ant-token-line-height, 1.5714285714285714);display:inline-flex;align-items:center;justify-content:center;height:var(--ant-token-control-height, 32px);box-sizing:border-box;padding:0 calc(var(--ant-token-padding-content-horizontal, 16px) - var(--ant-token-line-width, 1px));border:1px solid transparent;border-radius:var(--ant-token-border-radius, 6px);font-weight:400;white-space:nowrap;cursor:pointer;transition:background-color var(--ant-token-motion-duration-mid, 0.2s),border-color var(--ant-token-motion-duration-mid, 0.2s),color var(--ant-token-motion-duration-mid, 0.2s);}.ds-spec-button:focus-visible{outline:2px solid var(--ant-token-color-primary, #167c4b);outline-offset:3px;}.ds-spec-primary{background:var(--ant-token-color-primary, #167c4b);color:var(--ant-token-color-bg-container, #ffffff);box-shadow:0 2px 0 var(--ant-token-control-outline, rgba(17,55,30,0.08));}.ds-spec-primary:hover{background:var(--ant-token-color-primary-hover, #2d8558);}.ds-spec-primary:active{background:var(--ant-token-color-primary-active, #0b5735);}@media(prefers-reduced-motion:reduce){.ds-spec-button,.ds-spec-input{transition:none}}:host-context([data-motion=\"reduced\"]) .ds-spec-button,:host-context([data-motion=\"reduced\"]) .ds-spec-input{transition:none}"
+      "css": ".ds-spec-button{font-family:var(--ant-token-font-family, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, 'Noto Sans', sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji');font-size:var(--ant-token-font-size, 14px);line-height:var(--ant-token-line-height, 1.5714285714285714);display:inline-flex;align-items:center;justify-content:center;height:var(--ant-token-control-height, 32px);box-sizing:border-box;padding:0 calc(var(--ant-token-padding-content-horizontal, 16px) - var(--ant-token-line-width, 1px));border:1px solid transparent;border-radius:var(--ant-token-border-radius, 6px);font-weight:500;white-space:nowrap;cursor:pointer;transition:background-color var(--ant-token-motion-duration-mid, 0.2s),border-color var(--ant-token-motion-duration-mid, 0.2s),color var(--ant-token-motion-duration-mid, 0.2s);}.ds-spec-button:focus-visible{outline:2px solid var(--ant-token-color-primary, #007957);outline-offset:3px;}.ds-spec-primary{background:var(--ant-token-color-primary, #007957);color:var(--ant-token-color-bg-container, #FFFFFF);box-shadow:none;}.ds-spec-primary:hover{background:var(--ant-token-color-primary-hover, #158561);}.ds-spec-primary:active{background:var(--ant-token-color-primary-active, #00523d);}@media(prefers-reduced-motion:reduce){.ds-spec-button,.ds-spec-input{transition:none}}:host-context([data-motion=\"reduced\"]) .ds-spec-button,:host-context([data-motion=\"reduced\"]) .ds-spec-input{transition:none}"
     },
     {
       "name": "默认按钮",
@@ -1133,7 +1133,7 @@
       "refersTo": "button-default",
       "description": "默认尺寸次要操作标本；保留官方 hover、active 与可见焦点外观。",
       "html": "<button type=\"button\" class=\"ds-spec-button ds-spec-default\">次要操作</button>",
-      "css": ".ds-spec-button{font-family:var(--ant-token-font-family, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, 'Noto Sans', sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji');font-size:var(--ant-token-font-size, 14px);line-height:var(--ant-token-line-height, 1.5714285714285714);display:inline-flex;align-items:center;justify-content:center;height:var(--ant-token-control-height, 32px);box-sizing:border-box;padding:0 calc(var(--ant-token-padding-content-horizontal, 16px) - var(--ant-token-line-width, 1px));border:1px solid transparent;border-radius:var(--ant-token-border-radius, 6px);font-weight:400;white-space:nowrap;cursor:pointer;transition:background-color var(--ant-token-motion-duration-mid, 0.2s),border-color var(--ant-token-motion-duration-mid, 0.2s),color var(--ant-token-motion-duration-mid, 0.2s);}.ds-spec-button:focus-visible{outline:2px solid var(--ant-token-color-primary, #167c4b);outline-offset:3px;}.ds-spec-default{background:var(--ant-token-color-bg-container, #ffffff);color:var(--ant-token-color-text, rgba(0,0,0,0.88));border-color:var(--ant-token-color-border, #d9d9d9);box-shadow:0 2px 0 var(--ant-token-control-tmp-outline, rgba(0,0,0,0.02));}.ds-spec-default:hover{color:var(--ant-token-color-primary-hover, #2d8558);border-color:var(--ant-token-color-primary-hover, #2d8558);}.ds-spec-default:active{color:var(--ant-token-color-primary-active, #0b5735);border-color:var(--ant-token-color-primary-active, #0b5735);}@media(prefers-reduced-motion:reduce){.ds-spec-button,.ds-spec-input{transition:none}}:host-context([data-motion=\"reduced\"]) .ds-spec-button,:host-context([data-motion=\"reduced\"]) .ds-spec-input{transition:none}"
+      "css": ".ds-spec-button{font-family:var(--ant-token-font-family, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, 'Noto Sans', sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji');font-size:var(--ant-token-font-size, 14px);line-height:var(--ant-token-line-height, 1.5714285714285714);display:inline-flex;align-items:center;justify-content:center;height:var(--ant-token-control-height, 32px);box-sizing:border-box;padding:0 calc(var(--ant-token-padding-content-horizontal, 16px) - var(--ant-token-line-width, 1px));border:1px solid transparent;border-radius:var(--ant-token-border-radius, 6px);font-weight:500;white-space:nowrap;cursor:pointer;transition:background-color var(--ant-token-motion-duration-mid, 0.2s),border-color var(--ant-token-motion-duration-mid, 0.2s),color var(--ant-token-motion-duration-mid, 0.2s);}.ds-spec-button:focus-visible{outline:2px solid var(--ant-token-color-primary, #007957);outline-offset:3px;}.ds-spec-default{background:var(--ant-token-color-bg-container, #FFFFFF);color:var(--ant-token-color-text, #13232B);border-color:var(--ant-token-color-border, #CDD6DC);box-shadow:none;}.ds-spec-default:hover{color:var(--ant-token-color-primary-hover, #158561);border-color:var(--ant-token-color-primary-hover, #158561);}.ds-spec-default:active{color:var(--ant-token-color-primary-active, #00523d);border-color:var(--ant-token-color-primary-active, #00523d);}@media(prefers-reduced-motion:reduce){.ds-spec-button,.ds-spec-input{transition:none}}:host-context([data-motion=\"reduced\"]) .ds-spec-button,:host-context([data-motion=\"reduced\"]) .ds-spec-input{transition:none}"
     },
     {
       "name": "默认输入",
@@ -1141,7 +1141,7 @@
       "refersTo": "input-default",
       "description": "默认输入的标签、占位符与边界静态标本；没有业务校验或提交逻辑。",
       "html": "<label class=\"ds-spec-field\">名称<input class=\"ds-spec-input\" type=\"text\" placeholder=\"请输入名称\" /></label>",
-      "css": ".ds-spec-field{font-family:var(--ant-token-font-family, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, 'Noto Sans', sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji');font-size:var(--ant-token-font-size, 14px);line-height:var(--ant-token-line-height, 1.5714285714285714);display:flex;flex-direction:column;gap:var(--ant-token-padding-xs, 8px);max-width:280px;color:var(--ant-token-color-text, rgba(0,0,0,0.88));}.ds-spec-input{font-family:var(--ant-token-font-family, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, 'Noto Sans', sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji');font-size:var(--ant-token-font-size, 14px);line-height:var(--ant-token-line-height, 1.5714285714285714);height:var(--ant-token-control-height, 32px);box-sizing:border-box;padding:max(0px, calc((var(--ant-token-control-height, 32px) - var(--ant-token-font-size, 14px) * var(--ant-token-line-height, 1.5714285714285714)) / 2 - var(--ant-token-line-width, 1px))) calc(var(--ant-token-padding-sm, 12px) - var(--ant-token-line-width, 1px));border:1px solid var(--ant-token-color-border, #d9d9d9);border-radius:var(--ant-token-border-radius, 6px);color:var(--ant-token-color-text, rgba(0,0,0,0.88));background:var(--ant-token-color-bg-container, #ffffff);transition:border-color var(--ant-token-motion-duration-mid, 0.2s),box-shadow var(--ant-token-motion-duration-mid, 0.2s);}.ds-spec-input::placeholder{color:var(--ant-token-color-text-placeholder, rgba(0,0,0,0.541));}.ds-spec-input:hover{border-color:var(--ant-token-color-primary-hover, #2d8558);}.ds-spec-input:focus{border-color:var(--ant-token-color-primary, #167c4b);box-shadow:0 0 0 2px var(--ant-token-control-outline, rgba(17,55,30,0.08));}.ds-spec-input:focus-visible{outline:2px solid var(--ant-token-color-primary, #167c4b);outline-offset:3px;}@media(prefers-reduced-motion:reduce){.ds-spec-button,.ds-spec-input{transition:none}}:host-context([data-motion=\"reduced\"]) .ds-spec-button,:host-context([data-motion=\"reduced\"]) .ds-spec-input{transition:none}"
+      "css": ".ds-spec-field{font-family:var(--ant-token-font-family, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, 'Noto Sans', sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji');font-size:var(--ant-token-font-size, 14px);line-height:var(--ant-token-line-height, 1.5714285714285714);display:flex;flex-direction:column;gap:var(--ant-token-padding-xs, 8px);max-width:280px;color:var(--ant-token-color-text, #13232B);}.ds-spec-input{font-family:var(--ant-token-font-family, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, 'Noto Sans', sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji');font-size:var(--ant-token-font-size, 14px);line-height:var(--ant-token-line-height, 1.5714285714285714);height:var(--ant-token-control-height, 32px);box-sizing:border-box;padding:max(0px, calc((var(--ant-token-control-height, 32px) - var(--ant-token-font-size, 14px) * var(--ant-token-line-height, 1.5714285714285714)) / 2 - var(--ant-token-line-width, 1px))) calc(var(--ant-token-padding-sm, 12px) - var(--ant-token-line-width, 1px));border:1px solid var(--ant-token-color-border, #CDD6DC);border-radius:var(--ant-token-border-radius, 6px);color:var(--ant-token-color-text, #13232B);background:var(--ant-token-color-bg-container, #FFFFFF);transition:border-color var(--ant-token-motion-duration-mid, 0.2s),box-shadow var(--ant-token-motion-duration-mid, 0.2s);}.ds-spec-input::placeholder{color:var(--ant-token-color-text-placeholder, rgba(0,0,0,0.54));}.ds-spec-input:hover{border-color:var(--ant-token-color-primary-hover, #158561);}.ds-spec-input:focus{border-color:var(--ant-token-color-primary, #007957);box-shadow:0 0 0 2px var(--ant-token-control-outline, rgba(13,180,113,0.12));}.ds-spec-input:focus-visible{outline:2px solid var(--ant-token-color-primary, #007957);outline-offset:3px;}@media(prefers-reduced-motion:reduce){.ds-spec-button,.ds-spec-input{transition:none}}:host-context([data-motion=\"reduced\"]) .ds-spec-button,:host-context([data-motion=\"reduced\"]) .ds-spec-input{transition:none}"
     },
     {
       "name": "文档导航",
@@ -1149,7 +1149,7 @@
       "refersTo": "navigation-current",
       "description": "当前文档导航的静态状态对照；此标本不提供路由行为。",
       "html": "<nav class=\"ds-spec-nav\" aria-label=\"文档导航静态标本\"><span class=\"ds-spec-nav-item\" aria-current=\"page\">组件</span><span class=\"ds-spec-nav-item\">场景模式</span></nav>",
-      "css": ".ds-spec-nav{font-family:var(--ant-token-font-family, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, 'Noto Sans', sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji');font-size:var(--ant-token-font-size, 14px);line-height:var(--ant-token-line-height, 1.5714285714285714);display:flex;flex-direction:column;gap:3px;max-width:228px;}.ds-spec-nav-item{display:flex;align-items:center;gap:12px;min-height:40px;padding:10px 15px;border-radius:var(--ant-token-border-radius, 6px);color:var(--ant-token-color-text-secondary, rgba(0,0,0,0.65));}.ds-spec-nav-item[aria-current=\"page\"]{background:var(--ant-token-color-primary-bg, #ecefed);color:var(--ant-token-color-primary, #167c4b);font-weight:500;}"
+      "css": ".ds-spec-nav{font-family:var(--ant-token-font-family, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, 'Noto Sans', sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji');font-size:var(--ant-token-font-size, 14px);line-height:var(--ant-token-line-height, 1.5714285714285714);display:flex;flex-direction:column;gap:3px;max-width:228px;}.ds-spec-nav-item{display:flex;align-items:center;gap:12px;min-height:40px;padding:10px 15px;border-radius:var(--ant-token-border-radius, 6px);color:var(--ant-token-color-text-secondary, #546570);}.ds-spec-nav-item[aria-current=\"page\"]{background:var(--ant-token-color-primary-bg, #E2F6EE);color:var(--ant-token-color-primary, #007957);font-weight:500;}"
     },
     {
       "name": "普通标签",
@@ -1157,23 +1157,23 @@
       "refersTo": "tag-default",
       "description": "非交互分类标签的静态标本，不模拟筛选或点击。",
       "html": "<span class=\"ds-spec-tag\">产品更新</span>",
-      "css": ".ds-spec-tag{font-family:var(--ant-token-font-family, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, 'Noto Sans', sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji');font-size:var(--ant-token-font-size-sm, 12px);line-height:calc(var(--ant-token-font-size-sm, 12px) * var(--ant-token-line-height-sm, 1.6666666666666667));display:inline-block;padding:0 7px;border:1px solid var(--ant-token-color-border, #d9d9d9);border-radius:var(--ant-token-border-radius-sm, 4px);background:linear-gradient(var(--ant-token-color-fill-tertiary, rgba(0,0,0,0.04)),var(--ant-token-color-fill-tertiary, rgba(0,0,0,0.04))),var(--ant-token-color-bg-container, #ffffff);color:var(--ant-token-color-text, rgba(0,0,0,0.88));white-space:nowrap;}"
+      "css": ".ds-spec-tag{font-family:var(--ant-token-font-family, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, 'Noto Sans', sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji');font-size:var(--ant-token-font-size-sm, 12px);line-height:calc(var(--ant-token-font-size-sm, 12px) * var(--ant-token-line-height-sm, 1.6666666666666667));display:inline-block;padding:0 7px;border:1px solid var(--ant-token-color-border, #CDD6DC);border-radius:var(--ant-token-border-radius-sm, 4px);background:linear-gradient(var(--ant-token-color-fill-tertiary, rgba(0,0,0,0.04)),var(--ant-token-color-fill-tertiary, rgba(0,0,0,0.04))),var(--ant-token-color-bg-container, #FFFFFF);color:var(--ant-token-color-text, #13232B);white-space:nowrap;}"
     },
     {
       "name": "文档内容容器",
       "kind": "card",
       "refersTo": "surface-panel",
       "description": "当前文档内容容器的静态标本；不额外添加 hover 或点击行为。",
-      "html": "<article class=\"ds-spec-panel\"><h3 class=\"ds-spec-panel-title\">共享设计基础</h3><p class=\"ds-spec-panel-copy\">内容、工具与服务按任务组合相同规则。</p></article>",
-      "css": ".ds-spec-panel{font-family:var(--ant-token-font-family, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, 'Noto Sans', sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji');font-size:var(--ant-token-font-size, 14px);line-height:var(--ant-token-line-height, 1.5714285714285714);max-width:320px;padding:var(--ant-token-padding-lg, 24px);border:1px solid var(--ant-token-color-border-secondary, #f0f0f0);border-radius:var(--ant-token-border-radius-lg, 8px);background:var(--ant-token-color-bg-container, #ffffff);color:var(--ant-token-color-text, rgba(0,0,0,0.88));}.ds-spec-panel-title{margin:0 0 var(--ant-token-padding-xs, 8px);font-size:var(--ant-token-font-size-lg, 16px);line-height:1.5;font-weight:var(--ant-token-font-weight-strong, 600);}.ds-spec-panel-copy{margin:0;color:var(--ant-token-color-text-secondary, rgba(0,0,0,0.65));}"
+      "html": "<article class=\"ds-spec-panel\"><h3 class=\"ds-spec-panel-title\">共享设计基础</h3><p class=\"ds-spec-panel-copy\">管理后台、C 端与商业展示按任务组合相同规则。</p></article>",
+      "css": ".ds-spec-panel{font-family:var(--ant-token-font-family, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, 'Noto Sans', sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji');font-size:var(--ant-token-font-size, 14px);line-height:var(--ant-token-line-height, 1.5714285714285714);max-width:320px;padding:var(--ant-token-padding-lg, 24px);border:1px solid var(--ant-token-color-border-secondary, #E2E8EC);border-radius:var(--ant-token-border-radius-lg, 8px);background:var(--ant-token-color-bg-container, #FFFFFF);color:var(--ant-token-color-text, #13232B);}.ds-spec-panel-title{margin:0 0 var(--ant-token-padding-xs, 8px);font-size:var(--ant-token-font-size-lg, 16px);line-height:1.5;font-weight:var(--ant-token-font-weight-strong, 600);}.ds-spec-panel-copy{margin:0;color:var(--ant-token-color-text-secondary, #546570);}"
     },
     {
       "name": "shadcn 主按钮",
       "kind": "button",
       "refersTo": "shadcn-button-primary",
-      "description": "COHESION 品牌默认按钮的静态标本；保留官方比例，使用独立实体三态与实色焦点。",
+      "description": "whzhuke 品牌默认按钮的静态标本；保留官方比例，使用独立实体三态与实色焦点。",
       "html": "<button type=\"button\" class=\"ds-sc-primary\">保存设置</button>",
-      "css": ".ds-sc-primary{display:inline-flex;align-items:center;justify-content:center;gap:8px;box-sizing:border-box;flex-shrink:0;white-space:nowrap;font-family:-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', 'Noto Sans', Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';font-size:14px;line-height:20px;font-weight:500;height:36px;padding:8px 16px;border-radius:calc(var(--radius,0.625rem) - 2px);outline:none;transition:all 150ms cubic-bezier(0.4,0,0.2,1);border:0 solid transparent;background:var(--primary,#167c4b);color:var(--primary-foreground,#fff);}.ds-sc-primary:hover{background:var(--primary-hover,#2d8558);}.ds-sc-primary:focus-visible{border-color:var(--ring,#167c4b);box-shadow:0 0 0 2px var(--background,#ffffff),0 0 0 5px var(--ring,#167c4b);}.ds-sc-primary:disabled{pointer-events:none;opacity:.5;}@media(prefers-reduced-motion:reduce){.ds-sc-primary{transition-duration:0s;}}.ds-sc-primary:active{background:var(--primary-active,#0b5735);}"
+      "css": ".ds-sc-primary{display:inline-flex;align-items:center;justify-content:center;gap:8px;box-sizing:border-box;flex-shrink:0;white-space:nowrap;font-family:-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', 'Noto Sans', Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';font-size:14px;line-height:20px;font-weight:500;height:36px;padding:8px 16px;border-radius:calc(var(--radius,0.625rem) - 2px);outline:none;transition:all 150ms cubic-bezier(0.4,0,0.2,1);border:0 solid transparent;background:var(--primary,#007957);color:var(--primary-foreground,#fff);}.ds-sc-primary:hover{background:var(--primary-hover,#158561);}.ds-sc-primary:focus-visible{border-color:var(--ring,#007957);box-shadow:0 0 0 2px var(--background,#FFFFFF),0 0 0 5px var(--ring,#007957);}.ds-sc-primary:disabled{pointer-events:none;opacity:.5;}@media(prefers-reduced-motion:reduce){.ds-sc-primary{transition-duration:0s;}}.ds-sc-primary:active{background:var(--primary-active,#00523d);}"
     },
     {
       "name": "shadcn 描边按钮",
@@ -1181,7 +1181,7 @@
       "refersTo": "shadcn-button-outline",
       "description": "浅色 outline variant 的静态标本；使用官方轻边框、微阴影与 accent 悬停。",
       "html": "<button type=\"button\" class=\"ds-sc-outline\">取消</button>",
-      "css": ".ds-sc-outline{display:inline-flex;align-items:center;justify-content:center;gap:8px;box-sizing:border-box;flex-shrink:0;white-space:nowrap;font-family:-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', 'Noto Sans', Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';font-size:14px;line-height:20px;font-weight:500;height:36px;padding:8px 16px;border-radius:calc(var(--radius,0.625rem) - 2px);outline:none;transition:all 150ms cubic-bezier(0.4,0,0.2,1);border:1px solid var(--border,oklch(0.922 0 0));background:var(--background,#ffffff);color:var(--foreground,oklch(0.145 0 0));box-shadow:0 1px 2px 0 rgb(0 0 0 / .05);}.ds-sc-outline:hover{background:var(--accent,#ecefed);color:var(--accent-foreground,#167c4b);}.ds-sc-outline:focus-visible{border-color:var(--ring,#167c4b);box-shadow:0 0 0 2px var(--background,#ffffff),0 0 0 5px var(--ring,#167c4b),0 1px 2px 0 rgb(0 0 0 / .05);}.ds-sc-outline:disabled{pointer-events:none;opacity:.5;}@media(prefers-reduced-motion:reduce){.ds-sc-outline{transition-duration:0s;}}"
+      "css": ".ds-sc-outline{display:inline-flex;align-items:center;justify-content:center;gap:8px;box-sizing:border-box;flex-shrink:0;white-space:nowrap;font-family:-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', 'Noto Sans', Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';font-size:14px;line-height:20px;font-weight:500;height:36px;padding:8px 16px;border-radius:calc(var(--radius,0.625rem) - 2px);outline:none;transition:all 150ms cubic-bezier(0.4,0,0.2,1);border:1px solid var(--border,#E2E8EC);background:var(--background,#FFFFFF);color:var(--foreground,#13232B);box-shadow:0 1px 2px 0 rgb(0 0 0 / .05);}.ds-sc-outline:hover{background:var(--accent,#E2F6EE);color:var(--accent-foreground,#007957);}.ds-sc-outline:focus-visible{border-color:var(--ring,#007957);box-shadow:0 0 0 2px var(--background,#FFFFFF),0 0 0 5px var(--ring,#007957),0 1px 2px 0 rgb(0 0 0 / .05);}.ds-sc-outline:disabled{pointer-events:none;opacity:.5;}@media(prefers-reduced-motion:reduce){.ds-sc-outline{transition-duration:0s;}}"
     },
     {
       "name": "shadcn 输入",
@@ -1189,24 +1189,26 @@
       "refersTo": "shadcn-input",
       "description": "浅色 Label 与 Input 静态标本；含源码焦点、无效与禁用外观，没有校验或保存逻辑。",
       "html": "<div class=\"ds-sc-field\"><label class=\"ds-sc-label\" for=\"ds-sc-project\">项目名称</label><input class=\"ds-sc-input\" id=\"ds-sc-project\" placeholder=\"输入项目名称\" /></div>",
-      "css": ".ds-sc-field{display:grid;gap:8px;max-width:320px;font-family:-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', 'Noto Sans', Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';color:var(--foreground,oklch(0.145 0 0));}.ds-sc-label{display:flex;align-items:center;gap:8px;font-size:14px;font-weight:500;line-height:1;user-select:none;}.ds-sc-input{box-sizing:border-box;min-width:0;width:100%;height:36px;padding:4px 12px;border:1px solid var(--input,oklch(0.922 0 0));border-radius:calc(var(--radius,0.625rem) - 2px);background:transparent;color:var(--foreground,oklch(0.145 0 0));font-family:inherit;font-size:16px;line-height:24px;box-shadow:0 1px 2px 0 rgb(0 0 0 / .05);outline:none;transition:color 150ms cubic-bezier(0.4,0,0.2,1),box-shadow 150ms cubic-bezier(0.4,0,0.2,1);}.ds-sc-input::placeholder{color:var(--muted-foreground,oklch(0.556 0 0));}.ds-sc-input::selection{background:var(--primary,#167c4b);color:var(--primary-foreground,#fff);}.ds-sc-input:focus-visible{border-color:var(--ring,#167c4b);box-shadow:0 0 0 2px var(--background,#ffffff),0 0 0 5px var(--ring,#167c4b),0 1px 2px 0 rgb(0 0 0 / .05);}.ds-sc-input[aria-invalid=\"true\"]{border-color:var(--destructive,#ca3d3f);--ds-sc-invalid-ring:color-mix(in oklab,var(--destructive,#ca3d3f) 20%,transparent);}.ds-sc-input[aria-invalid=\"true\"]:focus-visible{box-shadow:0 0 0 3px var(--ds-sc-invalid-ring),0 1px 2px 0 rgb(0 0 0 / .05);}.ds-sc-input:disabled{pointer-events:none;cursor:not-allowed;opacity:.5;}@media(min-width:48rem){.ds-sc-input{font-size:14px;line-height:20px;}}@media(prefers-reduced-motion:reduce){.ds-sc-input{transition-duration:0s;}}"
+      "css": ".ds-sc-field{display:grid;gap:8px;max-width:320px;font-family:-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', 'Noto Sans', Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';color:var(--foreground,#13232B);}.ds-sc-label{display:flex;align-items:center;gap:8px;font-size:14px;font-weight:500;line-height:1;user-select:none;}.ds-sc-input{box-sizing:border-box;min-width:0;width:100%;height:36px;padding:4px 12px;border:1px solid var(--input,#CDD6DC);border-radius:calc(var(--radius,0.625rem) - 2px);background:transparent;color:var(--foreground,#13232B);font-family:inherit;font-size:16px;line-height:24px;box-shadow:0 1px 2px 0 rgb(0 0 0 / .05);outline:none;transition:color 150ms cubic-bezier(0.4,0,0.2,1),box-shadow 150ms cubic-bezier(0.4,0,0.2,1);}.ds-sc-input::placeholder{color:var(--muted-foreground,#546570);}.ds-sc-input::selection{background:var(--primary,#007957);color:var(--primary-foreground,#fff);}.ds-sc-input:focus-visible{border-color:var(--ring,#007957);box-shadow:0 0 0 2px var(--background,#FFFFFF),0 0 0 5px var(--ring,#007957),0 1px 2px 0 rgb(0 0 0 / .05);}.ds-sc-input[aria-invalid=\"true\"]{border-color:var(--destructive,#ca3d3f);--ds-sc-invalid-ring:color-mix(in oklab,var(--destructive,#ca3d3f) 20%,transparent);}.ds-sc-input[aria-invalid=\"true\"]:focus-visible{box-shadow:0 0 0 3px var(--ds-sc-invalid-ring),0 1px 2px 0 rgb(0 0 0 / .05);}.ds-sc-input:disabled{pointer-events:none;cursor:not-allowed;opacity:.5;}@media(min-width:48rem){.ds-sc-input{font-size:14px;line-height:20px;}}@media(prefers-reduced-motion:reduce){.ds-sc-input{transition-duration:0s;}}"
     },
     {
       "name": "shadcn 卡片",
       "kind": "card",
       "refersTo": "shadcn-card",
       "description": "官方 Card、CardHeader 与 CardContent 的静态组合；不额外添加悬停或点击行为。",
-      "html": "<article class=\"ds-sc-card\"><header class=\"ds-sc-card-header\"><h3 class=\"ds-sc-card-title\">工作区偏好</h3><p class=\"ds-sc-card-description\">演示数据 · COHESION 品牌主题</p></header><div class=\"ds-sc-card-content\">按任务组合组件与状态。</div></article>",
-      "css": ".ds-sc-card{display:flex;flex-direction:column;gap:24px;max-width:320px;padding:24px 0;border:1px solid var(--border,oklch(0.922 0 0));border-radius:calc(var(--radius,0.625rem) + 4px);background:var(--card,#ffffff);color:var(--card-foreground,oklch(0.145 0 0));box-shadow:0 1px 3px 0 rgb(0 0 0 / .1),0 1px 2px -1px rgb(0 0 0 / .1);font-family:-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', 'Noto Sans', Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';font-size:16px;line-height:24px;}.ds-sc-card-header{display:grid;gap:8px;padding:0 24px;}.ds-sc-card-title{margin:0;font-size:16px;font-weight:600;line-height:1;}.ds-sc-card-description{margin:0;font-size:14px;line-height:20px;color:var(--muted-foreground,oklch(0.556 0 0));}.ds-sc-card-content{padding:0 24px;}"
+      "html": "<article class=\"ds-sc-card\"><header class=\"ds-sc-card-header\"><h3 class=\"ds-sc-card-title\">工作区偏好</h3><p class=\"ds-sc-card-description\">演示数据 · whzhuke 品牌主题</p></header><div class=\"ds-sc-card-content\">按任务组合组件与状态。</div></article>",
+      "css": ".ds-sc-card{display:flex;flex-direction:column;gap:24px;max-width:320px;padding:24px 0;border:1px solid var(--border,#E2E8EC);border-radius:calc(var(--radius,0.625rem) + 4px);background:var(--card,#FFFFFF);color:var(--card-foreground,#13232B);box-shadow:0 1px 3px 0 rgb(0 0 0 / .1),0 1px 2px -1px rgb(0 0 0 / .1);font-family:-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', 'Noto Sans', Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';font-size:16px;line-height:24px;}.ds-sc-card-header{display:grid;gap:8px;padding:0 24px;}.ds-sc-card-title{margin:0;font-size:16px;font-weight:600;line-height:1;}.ds-sc-card-description{margin:0;font-size:14px;line-height:20px;color:var(--muted-foreground,#546570);}.ds-sc-card-content{padding:0 24px;}"
     }
   ],
   "narrative": {
-    "northStar": "专业、现代、多业务通用",
-    "overview": "COHESION 逐科面向内容、工具与服务共用一套清晰、熟悉的界面语言。基础组件保持成熟产品 UI 的比例和操作预期；品牌保留原有 Logo 与固定三色，Ant Design 与 shadcn/ui 的主操作、选中、焦点和相关状态共同读取 COHESION 品牌语义。各业务按任务组织信息和布局。\n\n两套实现分别采用真实 Ant Design 6.6.6 的 defaultAlgorithm、darkAlgorithm、compactAlgorithm，以及 shadcn/ui 的 new-york / neutral / Radix 源码组件与 Tailwind 4.3.3。各自字体、间距、圆角、控件高度、阴影和交互保留官方基础；品牌角色通过正式主题工厂统一派生，shadcn 的官方 Neutral 原值单独保留。系统字体是已确认的基础选择。",
+    "northStar": "以信号连接复杂体验",
+    "overview": "whzhuke 逐科面向管理后台、C 端与商业展示共用一套清晰、熟悉的界面语言。基础组件保持成熟产品 UI 的比例和操作预期；品牌保留原有 Logo 与固定三色，Ant Design 与 shadcn/ui 的主操作、选中、焦点和相关状态共同读取 whzhuke 品牌语义。各业务按任务组织信息和布局。视觉以「精确连接」为方向，通过真实信号关系、清晰排版和克制材质体现逐科辨识度；高级感来自比例、留白和可信内容，科技感不依赖泛化装饰。\n\n两套实现分别采用真实 Ant Design 6.6.8 的 defaultAlgorithm、darkAlgorithm、compactAlgorithm，以及 shadcn/ui 的 new-york / neutral / Radix 源码组件与 Tailwind 4.3.3。各自字体、间距、圆角、控件高度、阴影和交互保留官方基础；品牌角色通过正式主题工厂统一派生，shadcn 的官方 Neutral 原值单独保留。系统字体是已确认的基础选择。",
     "keyCharacteristics": [
       "双体系可见：Ant Design 与 shadcn/ui 分别提供真实组件、预设与接入入口。",
       "可追溯基础：两套体系共享品牌来源，运行时主题、CSS 与摘要可追溯到配置、工厂和官方源码。",
-      "多业务共用：内容、工具与服务共享规则，按任务组合页面。",
+      "多业务共用：管理后台、C 端与商业展示共享规则，按任务组合页面。",
+      "精确连接：通过信号路径、清晰排版和真实交互状态表达品牌身份。",
+      "高级克制：用留白、内容裁切和局部材质提升完成度，不依赖全屏装饰。",
       "可控反馈：状态同时使用文字与视觉反馈，动效可暂停。"
     ],
     "rules": [

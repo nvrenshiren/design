@@ -2,29 +2,29 @@
 name: "whzhuke 逐科设计系统"
 description: "以成熟 Web 组件基础映射共享 whzhuke 品牌，为管理后台、C 端产品、商业页面与服务体验提供可复用的设计规范。"
 colors:
-  primary: "#167c4b"
-  primary-hover: "#2d8558"
-  primary-active: "#0b5735"
-  primary-bg: "#ecefed"
-  primary-border: "#6ca383"
-  text: "rgba(0,0,0,0.88)"
-  text-secondary: "rgba(0,0,0,0.65)"
-  text-tertiary: "rgba(0,0,0,0.541)"
-  placeholder: "rgba(0,0,0,0.541)"
-  layout: "#f5f5f5"
-  container: "#ffffff"
-  elevated: "#ffffff"
-  border: "#d9d9d9"
-  divider: "#f0f0f0"
-  success-text: "#368011"
-  warning-text: "#96670c"
+  primary: "#007957"
+  primary-hover: "#158561"
+  primary-active: "#00523d"
+  primary-bg: "#E2F6EE"
+  primary-border: "#4c9e7f"
+  text: "#13232B"
+  text-secondary: "#546570"
+  text-tertiary: "rgba(0,0,0,0.54)"
+  placeholder: "rgba(0,0,0,0.54)"
+  layout: "#F6F8FA"
+  container: "#FFFFFF"
+  elevated: "#FFFFFF"
+  border: "#CDD6DC"
+  divider: "#E2E8EC"
+  success-text: "#378211"
+  warning-text: "#98690c"
   error-text: "#ca3d3f"
   info-text: "#1369e2"
-  dark-primary: "#519f77"
-  dark-text: "rgba(255,255,255,0.85)"
-  dark-layout: "#000000"
-  dark-container: "#141414"
-  dark-elevated: "#1f1f1f"
+  dark-primary: "#4fbc95"
+  dark-text: "#EDF5F7"
+  dark-layout: "#091114"
+  dark-container: "#101B20"
+  dark-elevated: "#19282E"
   logo-green: "#42A136"
   logo-lime: "#B1C640"
   logo-cyan: "#17A4BD"
@@ -32,21 +32,21 @@ colors:
   product-cyan-wash: "#E6F7F8"
   product-lime-ink: "#5D7418"
   product-lime-wash: "#F2F7D9"
-  shadcn-background: "#ffffff"
-  shadcn-foreground: "oklch(0.145 0 0)"
-  shadcn-primary: "#167c4b"
+  shadcn-background: "#FFFFFF"
+  shadcn-foreground: "#13232B"
+  shadcn-primary: "#007957"
   shadcn-primary-foreground: "#fff"
-  shadcn-border: "oklch(0.922 0 0)"
-  shadcn-ring: "#167c4b"
-  shadcn-dark-primary: "#519f77"
-  shadcn-dark-primary-foreground: "#141414"
-  shadcn-primary-hover: "#2d8558"
-  shadcn-primary-active: "#0b5735"
-  shadcn-accent: "#ecefed"
-  shadcn-accent-foreground: "#167c4b"
-  shadcn-link: "#167c4b"
-  shadcn-link-hover: "#3e7c5a"
-  shadcn-link-active: "#0b5735"
+  shadcn-border: "#E2E8EC"
+  shadcn-ring: "#007957"
+  shadcn-dark-primary: "#4fbc95"
+  shadcn-dark-primary-foreground: "#101B20"
+  shadcn-primary-hover: "#158561"
+  shadcn-primary-active: "#00523d"
+  shadcn-accent: "#E2F6EE"
+  shadcn-accent-foreground: "#007957"
+  shadcn-link: "#007957"
+  shadcn-link-hover: "#2a8062"
+  shadcn-link-active: "#00523d"
   shadcn-destructive: "#ca3d3f"
   shadcn-destructive-solid: "#d54042"
   shadcn-destructive-foreground: "#fff"
@@ -61,11 +61,11 @@ typography:
 rounded: {"sm": "4px", "default": "6px", "lg": "8px", "shadcn-base": "10px", "shadcn-control": "8px", "shadcn-card": "14px"}
 spacing: {"paddingXXS": "4px", "paddingXS": "8px", "paddingSM": "12px", "padding": "16px", "paddingLG": "24px", "paddingXL": "32px", "marginXXL": "48px"}
 components:
-  button-primary: {"backgroundColor": "{colors.primary}", "textColor": "{colors.container}", "typography": "{typography.body}", "rounded": "{rounded.default}", "padding": "0 15px", "height": "32px"}
+  button-primary: {"backgroundColor": "{colors.primary}", "textColor": "{colors.container}", "typography": "{typography.body}", "fontWeight": 500, "rounded": "{rounded.default}", "padding": "0 15px", "height": "32px"}
   button-primary-hover: {"backgroundColor": "{colors.primary-hover}"}
   button-primary-active: {"backgroundColor": "{colors.primary-active}"}
   button-primary-dark: {"backgroundColor": "{colors.dark-primary}", "textColor": "{colors.dark-container}", "rounded": "{rounded.default}", "height": "32px"}
-  button-default: {"backgroundColor": "{colors.container}", "textColor": "{colors.text}", "typography": "{typography.body}", "rounded": "{rounded.default}", "padding": "0 15px", "height": "32px"}
+  button-default: {"backgroundColor": "{colors.container}", "textColor": "{colors.text}", "typography": "{typography.body}", "fontWeight": 500, "rounded": "{rounded.default}", "padding": "0 15px", "height": "32px"}
   input-default: {"backgroundColor": "{colors.container}", "textColor": "{colors.text}", "typography": "{typography.body}", "rounded": "{rounded.default}", "padding": "4px 11px", "height": "32px"}
   tag-default: {"backgroundColor": "{colors.layout}", "textColor": "{colors.text}", "typography": "{typography.label}", "rounded": "{rounded.sm}", "padding": "0 7px"}
   surface-panel: {"backgroundColor": "{colors.container}", "textColor": "{colors.text}", "rounded": "{rounded.lg}", "padding": "{spacing.paddingLG}"}
@@ -82,18 +82,70 @@ components:
 
 ## Overview
 
-**Creative North Star: "专业、现代、有辨识度"**
+**Creative North Star:「以信号连接复杂体验」**
 
-whzhuke 逐科以鲜明而克制的品牌气质连接管理工具、C 端体验与商业页面。通过固定的 Logo 资产、语义主题、层次清晰的页面氛围、精确的信息排布和一致的交互反馈形成识别；成熟组件保留用户熟悉的比例和操作预期。各业务围绕自己的任务组织内容和布局，不复制同一套页面。
+逐科的视觉气质是「精确连接」：用鲜明的品牌识别、清楚的内容秩序和有目的的科技细节，把复杂信息整理成容易理解的体验。高级感来自比例、留白、文字细节与可信内容；科技感来自可读的数据关系、信号路径和真实状态；辨识度来自逐科自己的构图与图形语汇。不能只靠绿色主色、泛化光晕或常见 SaaS 卡片来代表品牌。
 
-两套实现使用仓库锁定并验证的 Ant Design 6.6.8 与 Tailwind 4.3.3；Ant Design 使用 defaultAlgorithm、darkAlgorithm、compactAlgorithm，shadcn/ui 使用 new-york / neutral / Radix 源码组件。各自字体、间距、圆角、控件高度、阴影和交互保留官方基础；品牌角色通过正式主题工厂统一派生，shadcn 的官方 Neutral 原值单独保留。系统字体是已确认的基础选择。
+### 逐科视觉语言
+
+以下规则用于建立品牌表达，不取代组件库的可用性与交互约定。Ant Design 和 shadcn/ui 的基础比例保持各自原样；品牌主要体现在页面构图、标题节奏、图像和数据表达、选中反馈及局部图形中。
+
+| 维度 | 逐科表达 | 避免 |
+| --- | --- | --- |
+| 品牌识别 | 保留 Logo 原形与三色；用一条清晰的主操作绿贯穿功能界面，青色或柠檬色只在一个内容主题中承担辅助角色 | 每块同时出现三种 Logo 色；把品牌色平均铺满卡片、状态和按钮 |
+| 科技语汇 | 从 Logo 的折线关系发展出信号路径、节点、频率刻度和精确标注；只有在解释连接、变化或数据关系时才出现 | 泛化电路板、装饰性网格、无含义的 LIVE 标签和虚构数据指标 |
+| 高级质感 | 先建立清晰主次和留白，再用克制边界、准确裁切、细腻对齐和局部暗色材质完善层次 | 用全页光晕、厚重阴影、玻璃卡片或大量渐变制造“高级感” |
+| 字体与排版 | 产品控件沿用正式字体与组件比例；标题通过字重、行长、断句和留白形成识别。品牌展示页可以采用项目提供且授权明确的展示字体 | 仅靠标题渐变、超大字、全大写英文标签或过度字距营造科技感 |
+| 构图 | 以任务和内容决定分栏；重点内容可以偏置、跨栏或获得更大的媒体区域，辅助信息回到稳定网格 | 把每种内容都放进相同大小的圆角卡片，或让背景纹理贯穿并干扰所有页面 |
+
+#### 品牌图形的使用
+
+- Logo 三色用于品牌识别，不组成每个页面都必须重复的彩色装饰。主操作始终读取语义主色；成功、警告、错误与信息保留各自的功能色。
+- `cohesion-signal.svg` 用于内容主视觉、媒体状态或有含义的数据展示；`cohesion-field.svg` 用于一处重点区域、品牌介绍或空状态。它们不作为整站的常驻壁纸。
+- 一个首屏只设一个品牌焦点：标题、媒体主视觉或数据图形选择其一为主，其余元素降低对比度。图形不压住正文和控件。
+- 不为了显得科技而生成不存在的产品数据、连接状态或性能指标。演示内容应明确标记为示例，并与场景任务相关。
+
+#### 三类产品的表达强度
+
+- **管理后台与工具：**安静、精确、可扫描。品牌重点放在导航当前态、主操作、数据图形和状态反馈；减少大面积装饰和重复卡片。
+- **C 端产品与服务：**让内容素材和关键旅程成为主角。每屏最多突出一种辅助色；封面、作者、时间、进度和下一步共同形成真实的阅读或服务节奏。
+- **商业展示与客户项目：**明确定位和可信证据。允许更强的展示排版、暗色舞台和品牌图形；优先呈现真实成果、客户素材与行动入口。客户品牌项目保留客户自己的品牌资产。
+
+场景示例采用能看出主次的页面构图：内容发现以一则主故事带出相关内容，精选卡片保留不等权的媒体面积；商业展示沿「价值主张 → 产品证据 → 行动入口」推进，产品示意优先展示具体任务如何连接，不用虚构百分比装饰界面。筛选内容时保留层级关系，单项结果自然铺开。
+
+#### 视觉评审
+
+新页面或重要改版在真实截图上逐项评 1–4 分；低于 3 分的项目需要修改后再交付。评审说明必须指出页面中的具体证据，不以“我觉得更好看”作为理由。
+
+1. **逐科辨识：**隐藏 Logo 后，仍能从克制的绿/青/柠檬配色关系、信号图形或标题构图中识别至少两项逐科线索。
+2. **层级与节奏：**一眼能找到页面目的和首要动作；主次由内容重要性决定，不靠所有元素同时加色、加粗、加框。
+3. **精致完成度：**标题断行、边缘对齐、内容宽度、图片裁切、表面边界和控件状态在桌面与窄屏都经过检查。
+4. **真实科技感：**科技细节解释真实内容或状态；移除装饰后信息仍完整，且没有伪造数据和无意义标签。
+5. **克制与高级感：**每个高对比装饰都能说明用途；删除任一纹理、阴影或渐变后若不损失理解，应考虑删去。
+
+评审顺序：先确认任务与真实内容，再看灰阶构图和信息层级，然后看字体与色彩，最后检查图形、表面和动效。至少查看桌面与窄屏真实截图，并覆盖主要状态；仅阅读 JSX、CSS 或 Token 不能作为视觉验收。
+
+两套实现使用仓库锁定并验证的 Ant Design 6.6.8 与 Tailwind 4.3.3；Ant Design 使用 defaultAlgorithm、darkAlgorithm、compactAlgorithm，shadcn/ui 使用 new-york / neutral / Radix 源码组件。各自字体、圆角、控件高度和交互保留官方基础；品牌角色通过正式主题工厂统一派生，shadcn 的官方 Neutral 原值单独保留。系统字体是已确认的基础选择。
+
+#### 2026-12-15 预览评审
+
+本轮按上面的四分制自评。观察范围为 Chromium 的 1440px 明暗概览、320–390px 窄屏、768px 与 1024px 布局、1250px 隐藏标志的灰阶概览，以及品牌、色彩、场景和动效页面。
+
+| 项目 | 分数 | 观察 |
+| --- | --- | --- |
+| 逐科辨识 | 3 | 去掉页头标志，仍能看到三道斜线与连续起伏的信号波形。跨产品识别效果尚需在具体项目确认。 |
+| 层级与节奏 | 4 | 灰阶下实心场景入口、轮廓组件入口与下方的三项基础规范依然分明。 |
+| 精致完成度 | 3 | 手机端波形移到操作下方，三个基础入口改为横排图文。尚未实测原生设备字体缩放。 |
+| 真实科技感 | 3 | 封面波形只用于品牌识别。数据示例支持切换指标、展示单项数值并在缺失时停止汇总。 |
+| 克制与高级感 | 4 | 只有封面大面积使用高对比图形，文档、表格和导航用低饱和表面与细边界组织。 |
 
 **Key Characteristics:**
 
 - 双体系可见：Ant Design 与 shadcn/ui 分别提供真实组件、预设与接入入口。
 - 可追溯基础：两套体系共享品牌来源，运行时主题、CSS 与摘要可追溯到配置、工厂和官方源码。
 - 多业务共用：后台、C 端与商业项目继承共同规则，按任务组合页面。
-- 品牌鲜明而克制：用固定识别、主题氛围、表面层级和交互细节形成整体气质，不让装饰压过任务。
+- 精确连接：用真实信号关系、内容节奏和明确层级表达品牌，不依赖泛化科技装饰。
+- 高级而克制：通过比例、留白、素材质量与局部材质形成完成度，装饰服务内容。
 - 可控反馈：状态同时使用文字与视觉反馈，动效可暂停。
 
 ## Scope, Brand, and Product Families
@@ -121,6 +173,23 @@ whzhuke 的统一感来自稳定的品牌资产与使用规则，也来自克制
 
 两套基础都可以服务多种产品类型。项目应在接入时选择一种主要组件体系，并在一个产品内保持一致；只有明确的技术、体验或迁移理由才跨体系组合。不要把“后台用 Ant Design、C 端用 shadcn/ui”变成硬性边界，也不要把 whzhuke 误解为所有产品必须采用相同页面模板。
 
+### 按任务评审产品
+
+预览的「场景指南」按任务组织，产品可以组合多个场景。例如小程序预约可同时参考移动服务、资料与偏好、订单确认。每次评审先说明对象、任务与成功条件，再核对下表中的关键状态。原生与小程序另查 [跨端适配](platforms.md)。
+
+| 场景 | 先解决的问题 | 重点验收 |
+| --- | --- | --- |
+| [内容发现](http://127.0.0.1:8766/#patterns?tab=media) | 哪一篇值得读 | 分类切换后保留收藏，阅读返回后可继续浏览 |
+| [内容管理](http://127.0.0.1:8766/#patterns?tab=content) | 正在操作哪几条记录 | 选择范围可见，详情修改后列表同步，无结果能重置 |
+| [数据分析](http://127.0.0.1:8766/#patterns?tab=data) | 指标和周期能否比较 | 每项有数值与单位，缺失值不计作零，汇总说明范围 |
+| [资料与偏好](http://127.0.0.1:8766/#patterns?tab=settings) | 修改是否已经生效 | 区分未保存、提交中和已保存，错误定位到字段 |
+| [移动服务](http://127.0.0.1:8766/#patterns?tab=mobile) | 预约后如何查询和取消 | 单手可点，时间与服务明确，结果保留查询入口 |
+| [订单确认](http://127.0.0.1:8766/#patterns?tab=checkout) | 确认前能否核对费用 | 单价与数量联动，库存不足给出修正方式，提交避免重复 |
+| [智能助手](http://127.0.0.1:8766/#patterns?tab=assistant) | 用户如何控制生成结果 | 可停止、重试与人工核对，保留原文，采用前不覆盖已有内容 |
+| [商业展示](http://127.0.0.1:8766/#patterns?tab=commercial) | 用户凭什么相信产品价值 | 主张有证据，预约入口易找，失败时保留已填信息 |
+
+表中列出接入产品的验收目标。演示覆盖主要路径与部分异常，数据均为本地示例，不连接订单、模型或预约服务。
+
 ### 新项目使用路径
 
 1. 确认品牌归属：逐科自有产品应用 whzhuke 品牌；客户项目默认继承方法和组件质量规则，并映射客户自己的品牌。
@@ -145,19 +214,19 @@ whzhuke 的统一感来自稳定的品牌资产与使用规则，也来自克制
 
 ### Primary
 
-Ant Design 主绿色用于操作、链接、选中态与焦点。浅色使用 `primary` 及其状态，深色使用 `dark-primary` 及该模式派生状态。浅色种子为 `#167C4B`，深色种子为 `#5CB889`；深色最终主色见头部 `dark-primary`。种子经过官方算法与可读性修正，不能当作组件最终值。
+Ant Design 主绿色用于操作、链接、选中态与焦点。浅色使用 `primary` 及其状态，深色使用 `dark-primary` 及该模式派生状态。浅色种子为 `#007957`，深色种子为 `#59DAAC`；深色最终主色见头部 `dark-primary`。种子经过官方算法与可读性修正，不能当作组件最终值。
 
 `colorPrimaryBg`／`Border` 负责选中背景和边界，`colorPrimaryText*` 负责主色文字，`colorLink*` 负责链接。成功、警告、错误、信息各自使用 `colorSuccess*`、`colorWarning*`、`colorError*`、`colorInfo*`，并配合图标和明确文案；头部仅摘录其文字色。
 
-shadcn 的 `primary`／`primary-foreground` 读取共享品牌主按钮配对，hover／active 使用独立、不透明状态色；链接读取 `link` 三态，避免以主按钮透明度近似文字状态。`accent`／`accent-foreground`、`ring` 和侧栏对应角色读取同一品牌派生结果；`secondary`、`muted` 保留官方中性基础。`destructive` 用于可读的错误文字和边界，`destructive-solid`／`destructive-foreground` 及 hover／active 专供实体危险操作；两类配对分别维护。图表首色跟随品牌主色，其他图表角色来自共享官方色族。官方 Neutral 原值仅作为基础与对照，不作为当前品牌成品。
+shadcn 的 `primary`／`primary-foreground` 读取共享品牌主按钮配对，hover／active 使用独立、不透明状态色；链接读取 `link` 三态，避免以主按钮透明度近似文字状态。`accent`／`accent-foreground`、`ring` 和侧栏对应角色读取同一品牌派生结果；`secondary`、`muted` 按模式读取品牌表面。`destructive` 用于可读的错误文字和边界，`destructive-solid`／`destructive-foreground` 及 hover／active 专供实体危险操作；两类配对分别维护。图表首色跟随品牌主色，其他图表角色来自共享官方色族。官方 Neutral 原值仅作为基础与对照，不作为当前品牌成品。
 
 ### Neutral
 
-Ant Design 容器、画布、浮层分别读取 `colorBgContainer`、`colorBgLayout`、`colorBgElevated`；主要、辅助、次级文字读取 `colorText`、`colorTextSecondary`、`colorTextTertiary`。RGBA 值保留原格式，与实际背景一起判断。控件边界和内容分隔分别读取 `colorBorder` 与 `colorBorderSecondary`。shadcn 对应使用 `background`、`card`、`popover` 及各自 `*-foreground`，边框、输入边界与焦点分别使用 `border`、`input`、`ring`；深色透明边界必须与实际表面一起判断。
+Ant Design 容器、画布、浮层分别读取 `colorBgContainer`、`colorBgLayout`、`colorBgElevated`；主要、辅助、次级文字读取 `colorText`、`colorTextSecondary`、`colorTextTertiary`。RGBA 值保留原格式，与实际背景一起判断。控件边界和内容分隔分别读取 `colorBorder` 与 `colorBorderSecondary`。shadcn 对应使用 `background`、`card`、`popover` 及各自 `*-foreground`，边框、输入边界与焦点分别使用 `border`、`input`、`ring`；深色输入边界和内容分隔按实际表面区分。
 
 ### Brand assets and modes
 
-`logo-green`、`logo-lime`、`logo-cyan` 固定为现有 Logo 三色，不直接充当界面语义。浅色 C 端、内容与品牌展示可使用 `brand.productAccents.light` 的青色和柠檬色色阶：深色前景配浅色表面，用来丰富封面、类别提示和品牌图形；不表示状态或替代主操作绿。后台、数据密集区保持绿与中性层级；深色继续使用现有配色。设计系统外壳直接展示仓库根目录的 PNG 品牌资产：浅色背景用 `原色.png`，深色背景用 `白色.png`；`灰色.png` 留作满足对比度要求的单色品牌场景。
+`logo-green`、`logo-lime`、`logo-cyan` 固定为现有 Logo 三色，不直接充当界面语义。浅色 C 端、内容与品牌展示可使用 `brand.productAccents.light` 的青色和柠檬色色阶：深色前景配浅色表面，用来丰富封面、类别提示和品牌图形；不表示状态或替代主操作绿。后台、数据密集区保持绿与中性层级；深色继续使用现有配色。预览的 `Logo.jsx` 按原始比例显示浅色 `原色.png` 与深色 `白色.png` 的图形区，配小写 whzhuke 活字。旧 PNG 含历史英文名，接入产品请只用图形区域。
 
 Ant Design 模式：
 
@@ -168,9 +237,9 @@ Ant Design 模式：
 | `compact` | `defaultAlgorithm` → `compactAlgorithm` | 浅色／紧凑 |
 | `darkCompact` | `darkAlgorithm` → `compactAlgorithm` | 深色／紧凑 |
 
-各模式最后运行 `cohesionAccessibilityAlgorithm`，只修正未达阈值的可读文字、链接、占位符、主按钮／危险按钮与主色填充配对；占位符别名由工厂集中配置。生成器检查 408 个配对，正文阈值（4.5:1）、焦点阈值（3:1），禁用与装饰内容排除在正文阈值之外。这是限定配对检查，不是完整 WCAG 认证。
+各模式在官方算法后运行 `cohesionSurfaceAlgorithm`，映射明暗文字、画布、容器、浮层、边界与选中背景。最后运行 `cohesionAccessibilityAlgorithm`，只修正未达阈值的可读文字、链接、占位符、主按钮／危险按钮与主色填充配对；占位符别名由工厂集中配置。生成器检查 408 个配对，正文阈值（4.5:1）、焦点阈值（3:1），禁用与装饰内容排除在正文阈值之外。这是限定配对检查，不是完整 WCAG 认证。
 
-深色主按钮的 `Button.primaryColor` 使用官方深色容器色（`#141414`），接入时必须保留组件配置。概览固定浅深样例通过 `ConfigProvider` 的 `inherit: false` 建立完整独立主题，同时显式传入 `compact`／`stopped` 并保留局部 `App` 消息上下文；否则父级深色按钮文字会泄漏到浅色样例。仅调整局部 token 的普通子主题仍可按需继承。CSS 消费者在同一作用域设置 `data-theme` 与 `data-density`，读取 `--ant-token-*`；旧别名仅作兼容。
+深色主按钮的 `Button.primaryColor` 使用品牌深色容器色（`#101B20`），接入时必须保留组件配置。概览固定浅深样例通过 `ConfigProvider` 的 `inherit: false` 建立完整独立主题，同时显式传入 `compact`／`stopped` 并保留局部 `App` 消息上下文；否则父级深色按钮文字会泄漏到浅色样例。仅调整局部 token 的普通子主题仍可按需继承。CSS 消费者在同一作用域设置 `data-theme` 与 `data-density`，读取 `--ant-token-*`；旧别名仅作兼容。
 
 shadcn 仅有 `light`／`dark` 主题，通过局部 `data-shadcn-theme` 切换，完整变量由同一工厂生成 JSON 与 CSS。Ant Design 的四模式与 408 配对检查不等同于 shadcn 的运行时验证。
 
@@ -198,7 +267,7 @@ shadcn 沿用 Tailwind 间距与源码默认尺寸：Button 和 Input 默认高�
 
 ## Elevation & Depth
 
-常态内容层级依靠表面、留白与分隔线；Ant Design 菜单、提示、Modal 和 Drawer 使用官方浮层背景与组件阴影，深色同样由算法派生。`boxShadow`、`boxShadowSecondary`、`boxShadowTertiary` 的精确值保存在快照和 sidecar 扩展。
+常态内容层级依靠表面、留白与分隔线；Ant Design 菜单、提示、Modal 和 Drawer 使用品牌浮层背景与官方组件阴影。`boxShadow`、`boxShadowSecondary`、`boxShadowTertiary` 的精确值保存在快照和 sidecar 扩展。
 
 shadcn 使用源码中的细边框、Card 轻阴影、Input／outline Button 的微阴影和 Dialog 浮层阴影；数值来自 Tailwind 官方主题，局部主题通过表面与前景变量配对。不把 Ant Design 阴影覆盖到 shadcn 组件。
 
@@ -206,7 +275,9 @@ shadcn 使用源码中的细边框、Card 轻阴影、Input／outline Button 的
 
 ## Canvas & Brand Atmosphere
 
-页面画布使用 `colorBgLayout`，卡片、导航和浮层使用各自的容器 Token。浅色画布叠加可辨认但低对比的绿、青、柠檬色光晕与细网格，建立背景层次；深色模式保留原有构图与强度。画布装饰值集中在 `theme/cohesion-theme.json` 的 `canvasAtmosphere`，不混入组件状态 Token。装饰纹理不承载状态、分组或可点击语义，内容表面保持清晰、可读。
+页面画布使用 `colorBgLayout`，卡片、导航和浮层使用各自的容器 Token。明暗表面通过 `surfaces` 集中配置，`canvasAtmosphere` 仅保留给已接入的可选装饰。文档主画布使用纯色，后台和长文避免铺设图形。
+
+品牌封面使用 `brand.cover` 的专用深底、正文、辅助文字和高亮按钮配对。用 `dist/graphics/cohesion-wave.mjs` 的静态波形延续标志折线的起伏。宽屏将波形放在标题右侧，窄屏置于操作区下方。图形只用于品牌或专题展示，业务按钮仍读取对应组件库的主色。
 
 **The Visual Signature Rule.** 科技感与高级感来自明确的排版层级、精细的材质和有目的的动态反馈，不靠全屏霓虹、过多玻璃面或重复发光边框。whzhuke 绿承担主要操作与交互；浅色 C 端和内容页面可用青色、柠檬色的成对前景与浅表面，以及局部品牌渐变，建立更鲜明的内容节奏。后台、数据密集区和长文维持安静层级；所有产品主题都让成功、警告、错误、信息各自保留语义。首页可使用更鲜明的标题、紧凑的技术标签、局部渐变和有序数字。玻璃材质仅用于固定导航等薄层，面板和长文保持不透明、对比清楚。卡片只在需要表达可操作性或分组时形成独立表面，避免将每段内容都装入卡片。此规则参考 [Apple Human Interface Guidelines · Materials](https://developer.apple.com/design/human-interface-guidelines/materials)：材料用于区分前景导航与背景内容，避免在正文层滥用透明材质。
 
@@ -234,7 +305,7 @@ shadcn 基础 `radius` 为（0.625rem）；默认根字号下为（10px），But
 
 shadcn/ui 的 27 个真实基础源码组件位于 `preview/shadcn/components/ui`，通过官方 CLI 获取，保留 variants；本地适配包括 `sc:` 前缀、React 18 的 Button／Input／Textarea `forwardRef`、Field／Card 前缀选择器和作用域 Portal。新增 Accordion、Collapsible、Avatar、InputGroup、Progress、Sonner 供交互扩展组合；Sonner（2.0.8）的主题从当前作用域读取，样式也注入相同 ShadowRoot。该预览是可查阅与接入的参考，现有 `dist` 主要分发 Ant Design 主题与历史参考，并非双体系生产组件包。shadcn 源码保留上游 MIT 声明；项目自身许可证尚未确定。
 
-- **Buttons：** 主按钮突出当前任务，默认按钮承接次要操作。默认按钮的横向内边距由 `paddingContentHorizontal - lineWidth` 推导，垂直内边距为 0；hover／active 读取对应状态，loading／disabled 使用真实组件，深色保留工厂中的文字配对。
+- **Buttons：** Ant Design 默认与主按钮移除底部投影，标签字重 500，Tabs 水平间隔 28px。主按钮突出当前任务，默认按钮承接次要操作。默认按钮的横向内边距由 `paddingContentHorizontal - lineWidth` 推导，垂直内边距为 0；hover／active 读取对应状态，loading／disabled 使用真实组件，深色保留工厂中的文字配对。
 - **Inputs / Fields：** 默认输入采用容器、边界与可读占位符；hover 使用主色悬停边界，focus 使用主色边界与 `controlOutline`。校验和错误就近说明，占位符不替代标签；头部尺寸摘要来自官方输入组件 token。
 - **Tags / Containers：** 普通 Tag 展示分类与元信息，不自动具备筛选行为；语义 Tag 用文字说明状态。`surface-panel` 对应文档静态内容容器，不要求每个内容区使用卡片。
 - **Navigation / Overlays：** 默认项使用辅助文字，当前项采用主色与浅填充，并标记 `aria-current`。Modal／Drawer 关闭后恢复焦点；共享 `useFocusReturn` 同时处理状态边沿和关闭回调，进入动画中按 Escape 仍归还有效触发器；移动导航选路后聚焦主要内容。

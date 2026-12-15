@@ -1,3 +1,4 @@
+import { PageHeading } from './PageHeading.jsx';
 import React, { useEffect, useRef, useState } from 'react';
 import {
   Alert, Button, Card, Collapse, Descriptions, Divider, Drawer, Flex, Modal,
@@ -143,13 +144,7 @@ export default function MotionView({ theme = 'light', paused = false }) {
 
   return (
     <div className="ds-view ds-motion-view">
-      <header className="ds-page-header tw:mb-9 tw:[&_h1]:[font-size:var(--ant-token-font-size-heading1,_38px)] tw:[&_h1]:[font-weight:var(--ds-strong)] tw:[&_h1]:leading-[1.23] tw:[&_h1]:mb-4 tw:[&_h1]:[letter-spacing:-.025em] tw:[&_>_p]:text-[var(--ds-muted)] tw:[&_>_p]:max-w-[70ch] tw:[&_>_p]:[font-size:15px] tw:[&_>_p]:leading-[1.8] tw:[&_>_p]:mb-0 tw:at-most-767:[&_h1]:[font-size:30px] tw:at-most-767:[&_>_p]:text-sm">
-        <div>
-          <Title level={1}>动效</Title>
-          <Paragraph>让变化有迹可循。延续 Ant Design 的时长与缓动预设，用轻快的反馈连接每一次操作。</Paragraph>
-        </div>
-        <Tag color={enabled ? 'processing' : 'default'}>{enabled ? '标准动效' : '减少动效'}</Tag>
-      </header>
+      <PageHeading title="交互动效" description="对照时长和缓动曲线，试用组件反馈与品牌动效。暂停后可检查静态结果。"><Tag color={enabled ? 'processing' : 'default'}>{enabled ? '标准动效' : '减少动效'}</Tag></PageHeading>
 
       <section className="ds-section tw:mt-12 tw:at-most-767:mt-10" aria-labelledby="motion-duration-heading">
         <div className="ds-section-header tw:mb-6 tw:[&_h2]:[font-size:var(--ant-token-font-size-heading3,_24px)] tw:[&_h2]:leading-[1.4] tw:[&_h2]:[font-weight:var(--ds-strong)] tw:[&_h2]:[letter-spacing:-.015em] tw:[&_h2]:mb-[10px] tw:[&_>_p]:max-w-[72ch] tw:[&_>_p]:text-[var(--ds-muted)] tw:[&_>_p]:leading-[1.8] tw:[&_>_p]:mb-0 tw:at-most-767:[&_h2]:[font-size:22px]">

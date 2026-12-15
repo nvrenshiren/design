@@ -1,3 +1,4 @@
+import { PageHeading } from './PageHeading.jsx';
 import React, { useEffect, useRef, useState } from 'react';
 import { cn } from 'cn';
 import {
@@ -258,7 +259,7 @@ export default function ComponentsView({ category, onCategoryChange, mode = 'lig
     if (categories.some(item => item.key === key)) setActiveCategory(key);
   }, [category]);
   return <div className="ds-components-view tw:text-[var(--ds-example-text)] tw:min-w-0 tw:motion-reduce:[&_*]:[scroll-behavior:auto]!" style={useSurfaceTokens(mode)}>
-    <header className="ds-page-heading tw:max-w-[760px] tw:[&_h1]:m-[0_0_12px] tw:[&_>_p]:m-0 tw:mb-9 tw:[&_h1]:[font-size:var(--ant-token-font-size-heading1,_38px)] tw:[&_h1]:[font-weight:var(--ds-strong)] tw:[&_h1]:leading-[1.23] tw:[&_h1]:mb-4 tw:[&_h1]:[letter-spacing:-.025em] tw:[&_>_p]:text-[var(--ds-muted)] tw:[&_>_p]:max-w-[70ch] tw:[&_>_p]:[font-size:15px] tw:[&_>_p]:leading-[1.8] tw:[&_>_p]:mb-0 tw:at-most-767:[&_h1]:[font-size:30px] tw:at-most-767:[&_>_p]:[font-size:14px]"><h1>Ant Design 组件</h1><p>沿用 Ant Design 的成熟交互与状态，用一致的主题预设支撑内容、工具与服务。</p></header>
+    <PageHeading title="Ant Design 组件" description="在内容、表单和数据等任务中试用组件。切换密度和主题，检查操作反馈与信息层级。" />
     <Tabs activeKey={activeCategory} onChange={key => { setActiveCategory(key); onCategoryChange?.(key); }} items={categories} className="ds-category-tabs tw:min-w-0" classNames={{ header: "tw:mb-7" }} />
   </div>;
 }

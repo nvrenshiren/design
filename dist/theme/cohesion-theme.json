@@ -6,13 +6,17 @@
     "version": "6.6.8",
     "documentation": "https://ant.design/docs/react/customize-theme/",
     "algorithms": ["defaultAlgorithm", "darkAlgorithm", "compactAlgorithm"],
-    "description": "Ant Design 官方预设是基础。字号、间距、圆角、控件高度、阴影、字体与动效沿用当前锁定版本；不另建平行数值体系。"
+    "description": "Ant Design 官方预设是基础。字号、间距、圆角、控件高度、字体与动效沿用锁定版本。surfaces 映射文字与表面，components 统一按钮视觉和页签间距。"
   },
   "brand": {
     "logo": {
       "green": "#42A136",
       "lime": "#B1C640",
       "cyan": "#17A4BD"
+    },
+    "cover": {
+      "background": "#071A20", "text": "#FFFFFF", "secondary": "#C3D3D7", "accent": "#91E5C3",
+      "button": "#62EFB2", "buttonHover": "#94FFD2", "buttonActive": "#4BD499", "buttonText": "#06261E"
     },
     "productAccents": {
       "light": {
@@ -23,35 +27,52 @@
     },
     "description": "三个 Logo 资产色固定；Logo 颜色不承担正文、链接、操作或功能状态。"
   },
-  "canvasAtmosphere": {
+  "surfaces": {
     "light": {
-      "grid": "rgba(22,124,75,0.04)",
-      "cyan": "rgba(23,164,189,0.12)",
-      "lime": "rgba(177,198,64,0.105)",
-      "green": "rgba(66,161,54,0.065)"
+      "colorText": "#13232B", "colorTextSecondary": "#546570",
+      "colorBgLayout": "#F6F8FA", "colorBgContainer": "#FFFFFF", "colorBgElevated": "#FFFFFF",
+      "colorBorder": "#CDD6DC", "colorBorderSecondary": "#E2E8EC",
+      "colorPrimaryBg": "#E2F6EE", "colorPrimaryBgHover": "#D3F2E5"
     },
     "dark": {
-      "grid": "rgba(92,184,137,0.035)",
-      "cyan": "rgba(23,164,189,0.06)",
-      "lime": "rgba(177,198,64,0.035)",
-      "green": "rgba(66,161,54,0.035)"
+      "colorText": "#EDF5F7", "colorTextSecondary": "#A8BAC3",
+      "colorBgLayout": "#091114", "colorBgContainer": "#101B20", "colorBgElevated": "#19282E",
+      "colorBorder": "#40545D", "colorBorderSecondary": "#283B43",
+      "colorPrimaryBg": "#103A32", "colorPrimaryBgHover": "#12493B"
+    }
+  },
+  "canvasAtmosphere": {
+    "light": {
+      "grid": "rgba(22,124,75,0.018)",
+      "cyan": "rgba(23,164,189,0.055)",
+      "lime": "rgba(177,198,64,0.04)",
+      "green": "rgba(66,161,54,0.03)"
+    },
+    "dark": {
+      "grid": "rgba(92,184,137,0.016)",
+      "cyan": "rgba(23,164,189,0.035)",
+      "lime": "rgba(177,198,64,0.02)",
+      "green": "rgba(66,161,54,0.02)"
     }
   },
   "token": {
-    "colorPrimary": "#167C4B",
-    "colorLink": "#167C4B"
+    "colorPrimary": "#007957",
+    "colorLink": "#007957"
   },
   "modeToken": {
     "light": {},
-    "dark": { "colorPrimary": "#5CB889", "colorLink": "#5CB889" }
+    "dark": { "colorPrimary": "#59DAAC", "colorLink": "#59DAAC" }
   },
-  "components": {},
+  "components": {
+    "Button": { "primaryShadow": "none", "defaultShadow": "none", "fontWeight": 500 },
+    "Tabs": { "horizontalItemGutter": 28 }
+  },
   "accessibility": {
     "minimumTextContrast": 4.5,
     "minimumFocusContrast": 3,
     "disabledExcluded": true,
     "algorithm": "cohesionAccessibilityAlgorithm",
-    "description": "在官方算法之后，只对未达标的可读正文、占位符、链接、主色文本、主按钮悬停、危险实心按钮与主色浅填充作最小对比度修正。暗色品牌种子更明亮，Button.primaryColor 使用官方暗容器色保证按钮文字清晰。修正值由同一算法推导并导出，不手写第二套色阶。禁用内容与装饰性色不按正文阈值判错。",
+    "description": "在官方算法之后，只对未达标的可读正文、占位符、链接、主色文本、主按钮悬停、危险实心按钮与主色浅填充作最小对比度修正。暗色品牌种子更明亮，Button.primaryColor 使用主题暗容器色保证按钮文字清晰。修正值由同一算法推导并导出，不手写第二套色阶。禁用内容与装饰性色不按正文阈值判错。",
     "textTokens": [
       "colorTextTertiary",
       "colorPrimaryText", "colorPrimaryTextHover", "colorPrimaryTextActive",

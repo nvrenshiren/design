@@ -4,11 +4,17 @@
 
 正式配置为源仓库的 `theme/cohesion-theme.json`，主题工厂为 `theme/create-theme.mjs`。Token CSS／JSON 通过 `node scripts/generate-antd-tokens.mjs` 生成，`--check` 校验派生结果与镜像；请从正式来源修改，不直接编辑生成文件。
 
-配置中的 `brand.productAccents.light` 为 C 端、内容和品牌展示提供青色与柠檬色的可读前景和浅表面组合；用于内容强调与品牌图形，不承担功能状态。管理端和深色模式继续使用原有的主色与语义状态。
+配置中的 `brand.productAccents.light` 为 C 端、内容和品牌展示提供青色与柠檬色的可读前景和浅表面组合；用于内容强调与品牌图形，不承担功能状态。管理端和深色模式使用对应的品牌主色与语义状态。
 
 浅色内容页可通过重点封面、编辑式标题节奏与少量辅助色形成表达变化；图片本身的色彩优先保留。`graphics/cohesion-signal.svg` 提供静态波形和轨迹图形，适合专题封面、品牌介绍与媒体状态演示。它是装饰素材，适配时提供纯色回退；不承担操作或状态语义，也不需要自动循环动画。用色与场景边界见源仓库 `DESIGN.md` 的 Media Content 与 Signal Graphic 规则。
 
 shadcn/ui 的真实源码在源仓库 `preview/shadcn/`。官方 Neutral 原始预设位于 `theme/shadcn-preset.json`，whzhuke 品牌主题快照位于 `theme/shadcn-tokens.json`；它通过官方 CLI 接入目标产品，未在本目录重复打包。完整说明见源仓库 README。
+
+### 品牌封面
+
+`graphics/cohesion-wave.mjs` 提供独立的 `drawBrandWave(canvas)`。建议设置画布内置宽高 1600 × 840，挂载后调用一次。画布透明，叠放在 `brand.cover.background` 上。标题和操作放在独立 HTML 层，禁用画布的指针交互并标注 `aria-hidden="true"`。窄屏将波形移到文字下方。封面按钮三态按 `brand.cover` 配对，常规组件保持主题主色。
+
+`surfaces` 记录文字、背景、选中填充与边界。升级时请一起替换配置和工厂。JSON 每个模式的 `surfaceAdjustments` 记录表面变更，`accessibilityAdjustments` 单独记录可读性修正。
 
 ## 产品类型与品牌边界
 

@@ -1,11 +1,14 @@
+import { scenarios } from '../scenarios.mjs';
+import { AnalyticsExample, CheckoutExample, AssistantExample } from './TaskExamples.jsx';
+import { PageHeading } from './PageHeading.jsx';
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import {
   Alert, App, Avatar, Badge, Button, Checkbox, Descriptions, Drawer, Empty,
-  Form, Input, Modal, Progress, Radio, Segmented, Select, Space, Switch, Table, Tabs, Tag, theme,
+  Form, Input, Modal, Radio, Segmented, Select, Space, Switch, Table, Tag, theme,
 } from 'antd';
 import {
   ArrowRightOutlined, BellOutlined, CalendarOutlined, CheckCircleOutlined,
-  CustomerServiceOutlined, FileTextOutlined, PlayCircleOutlined,
+  CustomerServiceOutlined, FileTextOutlined,
   HomeOutlined, PlusOutlined, SearchOutlined, SettingOutlined, UserOutlined,
 } from '@ant-design/icons';
 import { themeSource } from '../../../theme/create-theme.mjs';
@@ -46,14 +49,22 @@ const statusMeta = {
   archived: { color: 'default', label: '已归档' },
 };
 
+function StoryCoverArt({ category }) {
+  if (category === '影像') return <svg className="tw:absolute tw:inset-0 tw:h-full tw:w-full tw:opacity-[.88]" viewBox="0 0 420 240" fill="none" aria-hidden="true"><rect x="118" y="42" width="186" height="140" rx="12" stroke="#8EE2B5" strokeOpacity=".78" strokeWidth="2" /><rect x="150" y="68" width="186" height="140" rx="12" fill="rgba(9,31,31,.24)" stroke="#35B9C4" strokeOpacity=".72" strokeWidth="2" /><circle cx="200" cy="118" r="23" stroke="#B8D64D" strokeWidth="2" /><path d="m166 180 44-44 30 29 25-24 36 39" stroke="#8EE2B5" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" /></svg>;
+  if (category === '专题') return <svg className="tw:absolute tw:inset-0 tw:h-full tw:w-full tw:opacity-[.88]" viewBox="0 0 420 240" fill="none" aria-hidden="true"><circle cx="220" cy="118" r="72" stroke="#8EE2B5" strokeOpacity=".3" /><circle cx="220" cy="118" r="46" stroke="#35B9C4" strokeOpacity=".58" /><path d="M52 160h84l34-54h90l34 40h74" stroke="#B8D64D" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" /><circle cx="136" cy="160" r="5" fill="#8EE2B5" /><circle cx="260" cy="106" r="5" fill="#35B9C4" /><circle cx="328" cy="146" r="5" fill="#B8D64D" /></svg>;
+  return <svg className="tw:absolute tw:inset-0 tw:h-full tw:w-full tw:opacity-[.9]" viewBox="0 0 420 240" fill="none" aria-hidden="true"><path d="M20 122h38c21 0 20-55 43-55s23 108 47 108 24-83 47-83 24 51 48 51 24-76 48-76 21 55 44 55h35" stroke="#8EE2B5" strokeWidth="2.5" strokeLinecap="round" /><path d="M20 145h66c18 0 19-27 37-27s20 47 39 47 22-37 42-37 24 26 42 26 25-50 45-50 21 31 42 31h49" stroke="#35B9C4" strokeOpacity=".62" strokeWidth="1.5" strokeLinecap="round" /><circle cx="101" cy="67" r="5" fill="#B8D64D" /><circle cx="290" cy="67" r="5" fill="#8EE2B5" /></svg>;
+}
+
 function EditorialPattern() {
   const { message } = App.useApp();
   const [category, setCategory] = useState('全部');
-  const [savedStory, setSavedStory] = useState(null);
+  const [saved, setSaved] = useState([]);
+  const [reading, setReading] = useState(null);
+  const topics = useRef(null);
   const stories = [
-    { category: '声音', title: '从一段声音，找到内容的节奏', description: '用音频、图像与文字建立更有记忆点的内容体验。', length: '08 分钟', accent: 'cyan' },
-    { category: '影像', title: '让品牌故事进入日常', description: '一组短片，记录产品如何连接真实的人。', length: '04 分钟', accent: 'lime' },
-    { category: '专题', title: '设计如何让复杂变得清楚', description: '从信息结构到界面细节，拆解一次完整的体验。', length: '12 分钟', accent: 'green' },
+    { category: '声音', author: '逐科编辑部', title: '清晨的第一班车', description: '清晨五点半，站台上最先响起的是车门打开的提示音。', body: '我们把同一条线路的录音按站点排开。第一站是发动机的低鸣，第三站多了豆浆机的声音。到了第五站，学生和上班族的脚步声已经盖过了报站声。', length: '08 分钟', accent: 'cyan' },
+    { category: '影像', author: '品牌观察', title: '让品牌故事进入日常', description: '一组短片，记录产品如何连接真实的人。', body: '从街角店铺的招牌到一张电子回执，同一种标志在不同距离下需要不同的留白。把镜头移到使用者的位置，才能判断标志是否足够清晰。', length: '04 分钟', accent: 'lime' },
+    { category: '专题', author: '设计手记', title: '设计如何让复杂变得清楚', description: '从信息结构到界面细节，拆解一次完整的体验。', body: '在确认预约时，读者最想核对的是服务、日期和时段。把这三项放在提交按钮上方，修改时保持原有输入，完成后再给出日历入口。', length: '12 分钟', accent: 'green' },
   ];
   const filtered = category === '全部' ? stories : stories.filter(item => item.category === category);
   return <>
@@ -62,9 +73,9 @@ function EditorialPattern() {
         <div className="tw:flex tw:flex-col tw:justify-center tw:p-[44px_48px] tw:at-most-767:p-[32px_28px_24px] tw:at-most-480:p-6">
           <div className="tw:flex tw:items-center tw:gap-3 tw:text-[rgba(255,255,255,.7)] tw:[font-size:10px] tw:[letter-spacing:.13em] tw:font-semibold"><span className="tw:inline-flex tw:gap-[3px]" aria-hidden="true"><i className="tw:h-[3px] tw:w-4 tw:rounded-full tw:bg-[#42A136]" /><i className="tw:h-[3px] tw:w-4 tw:rounded-full tw:bg-[#B1C640]" /><i className="tw:h-[3px] tw:w-4 tw:rounded-full tw:bg-[#17A4BD]" /></span>whzhuke / FIELD NOTES <span className="tw:ml-auto tw:tabular-nums">01 — 03</span></div>
           <span className="tw:mt-12 tw:text-[#8DE6B9] tw:[font-size:11px] tw:[letter-spacing:.12em] tw:at-most-1100:mt-8">内容发现 · 编辑精选</span>
-          <h2 className="tw:max-w-[16ch] tw:m-[12px_0_14px] tw:[font-size:clamp(32px,4vw,52px)] tw:leading-[1.12] tw:[letter-spacing:-.045em] tw:font-semibold">让好内容，<br />拥有自己的节奏。</h2>
-          <p className="tw:max-w-[48ch] tw:m-0 tw:text-[rgba(255,255,255,.74)] tw:[font-size:14px] tw:leading-[1.85]">用声音、影像与观点连接品牌和用户。内容不是被塞进卡片，而是有层次地被发现、阅读和分享。</p>
-          <div className="tw:flex tw:flex-wrap tw:items-center tw:gap-3 tw:mt-8"><Button size="large" className="tw:min-h-11" icon={<PlayCircleOutlined />} onClick={() => message.info('正在播放内容体验演示')}>收听本期</Button><Button size="large" type="text" className="tw:min-h-11 tw:text-white! tw:[&:hover]:bg-[rgba(255,255,255,.1)]!" onClick={() => message.info('这里可以连接内容目录或专题页')}>浏览专题 <ArrowRightOutlined /></Button></div>
+          <h2 className="tw:max-w-[16ch] tw:m-[12px_0_14px] tw:[font-size:clamp(32px,4vw,52px)] tw:leading-[1.12] tw:[letter-spacing:-.045em] tw:font-semibold">城市声音档案<br />清晨的第一班车</h2>
+          <p className="tw:max-w-[48ch] tw:m-0 tw:text-[rgba(255,255,255,.74)] tw:[font-size:14px] tw:leading-[1.85]">从车门提示音到沿街的早餐摊，跟随一段清晨录音，听见城市苏醒的过程。</p>
+          <div className="tw:flex tw:flex-wrap tw:items-center tw:gap-3 tw:mt-8"><Button size="large" className="tw:min-h-11" icon={<FileTextOutlined aria-hidden="true" />} onClick={() => setReading(stories[0])}>阅读本期</Button><Button size="large" type="text" className="tw:min-h-11 tw:text-white! tw:[&:hover]:bg-[rgba(255,255,255,.1)]!" onClick={() => { topics.current?.scrollIntoView(); topics.current?.focus({ preventScroll: true }); }}>浏览专题 <ArrowRightOutlined /></Button></div>
           <div className="tw:flex tw:flex-wrap tw:gap-x-6 tw:gap-y-2 tw:mt-9 tw:pt-5 tw:[border-top:1px_solid_rgba(255,255,255,.16)] tw:text-[rgba(255,255,255,.66)] tw:[font-size:11px]"><span>每周更新</span><span>声音 · 影像 · 专题</span><span>适配 Web 与移动端</span></div>
         </div>
         <figure className="tw:relative tw:m-0 tw:min-h-[390px] tw:overflow-hidden tw:bg-[#0C2928] tw:at-most-1100:min-h-[280px]">
@@ -72,18 +83,31 @@ function EditorialPattern() {
           <figcaption className="tw:absolute tw:inset-x-0 tw:bottom-0 tw:flex tw:items-end tw:justify-between tw:gap-4 tw:p-6 tw:text-[10px] tw:text-[rgba(255,255,255,.68)] tw:[letter-spacing:.08em] tw:[background:linear-gradient(transparent,rgba(4,20,20,.78))]"><span>FIELD NOTES / SIGNAL STUDY</span><span>whzhuke · 2026</span></figcaption>
         </figure>
       </section>
-      <section className="tw:p-[32px_36px_36px] tw:at-most-700:p-5">
-        <div className="tw:flex tw:items-end tw:justify-between tw:gap-5 tw:mb-6 tw:at-most-700:items-start tw:at-most-700:flex-col"><div><span className="tw:text-[var(--ds-product-cyan)] tw:[font-size:10px] tw:[letter-spacing:.12em] tw:font-semibold">CURATED / 03 STORIES</span><h3 className="tw:m-[8px_0_5px] tw:[font-size:21px] tw:font-semibold">本周精选</h3><p className="tw:m-0 tw:text-[var(--ds-example-muted)] tw:[font-size:13px]">以类别、封面、作者和阅读时长建立清晰的内容入口。</p></div><Segmented className="tw:[&_.ant-segmented-item-label]:min-h-11 tw:[&_.ant-segmented-item-label]:inline-flex tw:[&_.ant-segmented-item-label]:items-center" aria-label="筛选内容类别" value={category} onChange={setCategory} options={['全部', '声音', '影像', '专题']} /></div>
-        <div className="tw:grid tw:[grid-template-columns:repeat(3,minmax(0,1fr))] tw:gap-4 tw:at-most-900:[grid-template-columns:repeat(2,minmax(0,1fr))] tw:at-most-500:[grid-template-columns:1fr]">{filtered.map((item, index) => <article className="tw:min-w-0 tw:overflow-hidden tw:rounded-[12px] tw:[border:1px_solid_var(--ds-example-border)] tw:bg-[var(--ds-example-bg)]" key={item.title}>
-          <div className={`tw:relative tw:flex tw:min-h-[150px] tw:items-end tw:overflow-hidden tw:p-5 ${item.accent === 'cyan' ? 'tw:[background:radial-gradient(ellipse_at_80%_15%,rgba(23,164,189,.52),transparent_42%),linear-gradient(135deg,#0F3C42,#102C36)]' : item.accent === 'lime' ? 'tw:[background:radial-gradient(ellipse_at_78%_20%,rgba(177,198,64,.54),transparent_42%),linear-gradient(135deg,#1D362A,#0D2830)]' : 'tw:[background:radial-gradient(ellipse_at_80%_15%,rgba(66,161,54,.54),transparent_42%),linear-gradient(135deg,#18372E,#12272D)]'}`}>
-            <span className="tw:absolute tw:right-5 tw:top-5 tw:flex tw:h-14 tw:items-end tw:gap-[4px]" aria-hidden="true">{[18, 34, 24, 48, 32, 56, 41, 23, 45, 30, 52].map((height, bar) => <i key={bar} className="tw:w-[3px] tw:rounded-full tw:bg-[linear-gradient(to_top,#B1C640,#17A4BD)] tw:opacity-[.78]" style={{ height }} />)}</span>
-            <span className="tw:relative tw:inline-flex tw:rounded-full tw:bg-[rgba(5,24,25,.52)] tw:px-3 tw:py-[6px] tw:text-white tw:[font-size:10px]">{item.category} · {item.length}</span>
-          </div>
-          <div className="tw:p-5"><div className="tw:flex tw:items-center tw:justify-between tw:gap-2"><span className="tw:text-[var(--ds-example-muted)] tw:[font-size:10px]">{index === 0 ? 'whzhuke 编辑部' : index === 1 ? '品牌观察' : '设计手记'}</span><Button type="text" size="small" className="tw:min-h-11" aria-pressed={savedStory === item.title} aria-label={savedStory === item.title ? '取消收藏精选内容' : '收藏精选内容'} onClick={() => { setSavedStory(current => current === item.title ? null : item.title); message.success(savedStory === item.title ? '已取消收藏' : '已加入收藏'); }}>{savedStory === item.title ? '已收藏' : '收藏'}</Button></div><h4 className="tw:m-[10px_0_7px] tw:[font-size:16px] tw:leading-[1.5] tw:font-semibold">{item.title}</h4><p className="tw:min-h-[42px] tw:m-0 tw:text-[var(--ds-example-muted)] tw:[font-size:12px] tw:leading-[1.75]">{item.description}</p><Button type="link" className="tw:min-h-11 tw:mt-3! tw:px-0!" onClick={() => message.info(`打开「${item.title}」演示内容`)}>阅读内容 <ArrowRightOutlined /></Button></div>
-        </article>)}</div>
+      <section ref={topics} tabIndex={-1} className="tw:p-[32px_36px_36px] tw:at-most-700:p-5">
+        <div className="tw:flex tw:items-end tw:justify-between tw:gap-5 tw:mb-6 tw:at-most-700:items-start tw:at-most-700:flex-col"><div><span className="tw:text-[var(--ds-product-cyan)] tw:[font-size:10px] tw:[letter-spacing:.12em] tw:font-semibold">CURATED / 03 STORIES</span><h3 className="tw:m-[8px_0_5px] tw:[font-size:21px] tw:font-semibold">本周精选</h3><p className="tw:m-0 tw:text-[var(--ds-example-muted)] tw:[font-size:13px]">本周从声音、影像和产品设计中各选一篇。</p></div><Segmented className="tw:[&_.ant-segmented-item-label]:min-h-11 tw:[&_.ant-segmented-item-label]:inline-flex tw:[&_.ant-segmented-item-label]:items-center" aria-label="筛选内容类别" value={category} onChange={setCategory} options={['全部', '声音', '影像', '专题']} /></div>
+        <div className="tw:grid tw:[grid-template-columns:minmax(0,1.16fr)_minmax(280px,.84fr)] tw:[grid-template-rows:repeat(2,minmax(0,1fr))] tw:gap-4 tw:at-most-900:[grid-template-columns:1fr] tw:at-most-900:[grid-template-rows:auto] tw:at-most-500:[grid-template-columns:1fr]">{filtered.map((item, index) => {
+          const featured = index === 0 && filtered.length > 1;
+          const singleStory = filtered.length === 1;
+          const coverTone = item.accent === 'cyan' ? 'tw:[background:radial-gradient(ellipse_at_80%_15%,rgba(23,164,189,.46),transparent_42%),linear-gradient(135deg,#0F3C42,#102C36)]' : item.accent === 'lime' ? 'tw:[background:radial-gradient(ellipse_at_78%_20%,rgba(177,198,64,.46),transparent_42%),linear-gradient(135deg,#1D362A,#0D2830)]' : 'tw:[background:radial-gradient(ellipse_at_80%_15%,rgba(66,161,54,.46),transparent_42%),linear-gradient(135deg,#18372E,#12272D)]';
+          return <article className={`tw:min-w-0 tw:overflow-hidden tw:rounded-[14px] tw:[border:1px_solid_var(--ds-example-border)] tw:bg-[var(--ds-example-bg)] ${featured ? 'tw:row-span-2 tw:at-most-900:row-span-1' : ''} ${singleStory ? 'tw:col-span-full' : ''} ${!featured && !singleStory ? 'tw:grid tw:[grid-template-columns:142px_minmax(0,1fr)] tw:at-most-500:[grid-template-columns:1fr]' : ''}`} key={item.title}>
+            <div className={`ds-story-cover tw:relative tw:flex tw:min-h-[160px] tw:items-end tw:overflow-hidden tw:p-5 ${featured ? 'tw:min-h-[320px]' : singleStory ? 'tw:min-h-[220px]' : 'tw:min-h-0 tw:p-0 tw:items-center tw:at-most-500:min-h-[145px] tw:at-most-500:p-5 tw:at-most-500:items-end'} ${coverTone}`}>
+              <StoryCoverArt category={item.category} />
+              <span className="tw:absolute tw:inset-x-0 tw:bottom-0 tw:h-1/2 tw:[background:linear-gradient(transparent,rgba(4,20,20,.64))]" aria-hidden="true" />
+              <span className="tw:relative tw:z-10 tw:inline-flex tw:rounded-full tw:bg-[rgba(5,24,25,.58)] tw:px-3 tw:py-[6px] tw:text-white tw:[font-size:10px]">{item.category} · {item.length}</span>
+            </div>
+            <div className={`${featured || singleStory ? 'tw:p-6' : 'tw:flex tw:flex-col tw:justify-center tw:p-4'}`}><div className="tw:flex tw:items-center tw:justify-between tw:gap-2"><span className="tw:text-[var(--ds-example-muted)] tw:[font-size:10px]">{item.author}</span><Button type="text" size="small" className="tw:min-h-11" aria-pressed={saved.includes(item.title)} aria-label={saved.includes(item.title) ? '取消收藏精选内容' : '收藏精选内容'} onClick={() => { setSaved(current => current.includes(item.title) ? current.filter(value => value !== item.title) : [...current, item.title]); message.success(saved.includes(item.title) ? '已取消收藏' : '已加入收藏'); }}>{saved.includes(item.title) ? '已收藏' : '收藏'}</Button></div><h4 className={`tw:m-[10px_0_7px] tw:leading-[1.45] tw:font-semibold ${featured || singleStory ? 'tw:[font-size:22px]' : 'tw:[font-size:15px]'}`}>{item.title}</h4><p className="tw:min-h-[42px] tw:m-0 tw:text-[var(--ds-example-muted)] tw:[font-size:12px] tw:leading-[1.75]">{item.description}</p><Button type="link" className="tw:min-h-11 tw:mt-3! tw:px-0!" onClick={() => setReading(item)}>阅读内容 <ArrowRightOutlined /></Button></div>
+          </article>;
+        })}</div>
         <p className="tw:m-[18px_0_0] tw:text-[var(--ds-example-muted)] tw:[font-size:11px]">内容、图像与作者信息均为演示素材；产品接入时使用真实授权素材并补齐来源信息。</p>
       </section>
     </div>
+    <Drawer title="专题节选 · 演示内容" open={!!reading} onClose={() => setReading(null)}>
+      {reading && <article className="tw:leading-8 tw:text-base">
+        <h2 className="tw:text-2xl tw:mb-3">{reading.title}</h2>
+        <p className="tw:text-sm tw:text-[var(--ds-muted)]">{reading.author}</p>
+        <p>{reading.description}</p><p>{reading.body}</p>
+      </article>}
+    </Drawer>
     <div className="ds-pattern-caption tw:flex tw:gap-6 tw:flex-wrap tw:items-start tw:m-[18px_0_0] tw:text-[var(--ds-example-muted)] tw:[font-size:13px] tw:leading-[1.8] tw:[&_strong]:font-medium tw:[&_strong]:text-[var(--ds-example-text)] tw:at-most-700:gap-2 tw:at-most-700:flex-col"><span><strong>适用于</strong> 内容平台、媒体产品、创作者社区与品牌专题。</span><span><strong>组合规则</strong> 用编辑节奏组织封面、分类、作者和主路径；色块只表达内容氛围，不承担操作状态。</span></div>
   </>;
 }
@@ -258,37 +282,40 @@ function CommercialPattern() {
   const [ctaOpen, setCtaOpen] = useState(false);
   const scrollTo = id => document.getElementById(id)?.scrollIntoView({ behavior: 'instant', block: 'start' });
   const features = [
-    { number: '01', title: '先讲清楚价值', text: '首屏用一句具体主张回答：产品帮助谁，解决什么问题。' },
-    { number: '02', title: '再建立可信度', text: '用真实功能、流程和项目证据支撑主张，避免空泛装饰。' },
-    { number: '03', title: '让下一步明确', text: '预约、试用或购买只保留清晰的主操作，并及时说明结果。' },
+    { eyebrow: '价值主张', title: '说清楚产品价值', text: '明确产品帮助谁，以及它解决哪一类真实问题。' },
+    { eyebrow: '产品证据', title: '让能力可以感知', text: '用实际界面、流程和案例建立信任。' },
+    { eyebrow: '行动入口', title: '让下一步自然发生', text: '围绕一个主要目标设置清楚的操作入口。' },
+  ];
+  const stages = [
+    { eyebrow: '起点', title: '明确目标', text: '需求、约束与预期先对齐。' },
+    { eyebrow: '协作', title: '同步进展', text: '责任、讨论与决策彼此可见。' },
+    { eyebrow: '落点', title: '确认交付', text: '成果与后续行动自然衔接。' },
   ];
   return <>
     <div className="ds-pattern-workspace tw:overflow-hidden tw:p-0 tw:[border:1px_solid_var(--ds-example-border)] tw:bg-[var(--ds-example-bg)] tw:rounded-[var(--ds-example-radius,12px)] tw:min-w-0">
       <div className="ds-commercial-nav tw:flex tw:items-center tw:justify-between tw:gap-4 tw:p-[18px_28px] tw:[border-bottom:1px_solid_var(--ds-example-border)] tw:at-most-700:px-5">
-        <div className="tw:flex tw:items-center tw:gap-3"><span className="tw:grid tw:size-9 tw:place-items-center tw:rounded-[10px] tw:text-white tw:[background:linear-gradient(140deg,#167C4B,#17A4BD)] tw:font-semibold">C</span><div className="tw:flex tw:flex-col"><strong className="tw:[font-size:13px] tw:tracking-[.04em]">CLIENT BRAND</strong><span className="tw:text-[var(--ds-example-muted)] tw:[font-size:10px]">品牌标识示意，可替换为客户资产</span></div></div>
+        <div className="tw:flex tw:items-center tw:gap-3"><span className="tw:grid tw:size-10 tw:place-items-center tw:rounded-[11px] tw:bg-[#102923]" aria-hidden="true"><svg className="tw:w-[25px] tw:h-[15px]" viewBox="0 0 30 18" fill="none"><path d="M1 14.5 8 4" stroke="#42A136" strokeWidth="2.4" strokeLinecap="round" /><path d="m8 4 6.5 10.5L21 4" stroke="#B1C640" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" /><path d="m21 4 8 10.5" stroke="#17A4BD" strokeWidth="2.4" strokeLinecap="round" /></svg></span><div className="tw:flex tw:flex-col"><strong className="tw:[font-size:13px] tw:tracking-[.04em]">CLIENT BRAND</strong><span className="tw:text-[var(--ds-example-muted)] tw:[font-size:10px]">客户项目 · 品牌示例</span></div></div>
         <nav className="tw:flex tw:items-center tw:gap-6 tw:text-[var(--ds-example-muted)] tw:[font-size:12px] tw:at-most-700:hidden" aria-label="商业展示页面示意导航"><button type="button" className="tw:border-0 tw:bg-transparent tw:p-0 tw:[font:inherit] tw:text-inherit tw:cursor-pointer tw:[&:hover]:text-[var(--ds-example-primary)] tw:[&:focus-visible]:[outline:2px_solid_var(--ds-example-primary)] tw:[&:focus-visible]:[outline-offset:3px]" onClick={() => scrollTo('commercial-value')}>产品价值</button><button type="button" className="tw:border-0 tw:bg-transparent tw:p-0 tw:[font:inherit] tw:text-inherit tw:cursor-pointer tw:[&:hover]:text-[var(--ds-example-primary)] tw:[&:focus-visible]:[outline:2px_solid_var(--ds-example-primary)] tw:[&:focus-visible]:[outline-offset:3px]" onClick={() => scrollTo('commercial-proof')}>如何工作</button><Button size="small" type="primary" onClick={() => setCtaOpen(true)}>预约交流</Button></nav>
         <Button className="tw:hidden tw:at-most-700:inline-flex" size="small" type="primary" onClick={() => setCtaOpen(true)}>预约交流</Button>
       </div>
-      <section id="commercial-value" className="ds-commercial-hero tw:grid tw:[grid-template-columns:1.04fr_.96fr] tw:gap-10 tw:items-center tw:p-[52px_42px] tw:[background:radial-gradient(ellipse_at_92%_0%,color-mix(in_srgb,var(--ds-product-cyan)_14%,transparent),transparent_40%),radial-gradient(ellipse_at_4%_100%,color-mix(in_srgb,var(--ds-product-lime)_17%,transparent),transparent_46%),linear-gradient(145deg,var(--ds-example-bg),var(--ds-example-subtle))] tw:at-most-1000:gap-7 tw:at-most-1000:p-8 tw:at-most-700:[grid-template-columns:1fr] tw:at-most-700:p-6">
+      <section id="commercial-value" className="ds-commercial-hero tw:grid tw:[grid-template-columns:.88fr_1.12fr] tw:gap-12 tw:items-center tw:p-[52px_42px] tw:[background:linear-gradient(145deg,var(--ds-example-bg),var(--ds-example-subtle))] tw:at-most-1000:gap-8 tw:at-most-1000:p-8 tw:at-most-700:[grid-template-columns:1fr] tw:at-most-700:p-6">
         <div className="tw:min-w-0">
-          <Tag color="processing">商业展示 · 页面组合示意</Tag>
-          <h2 className="tw:max-w-[13ch] tw:m-[22px_0_14px] tw:[font-size:clamp(30px,4vw,48px)] tw:leading-[1.12] tw:[letter-spacing:-.045em] tw:font-semibold">让复杂协作，回到清晰的下一步。</h2>
-          <p className="tw:max-w-[52ch] tw:m-0 tw:text-[var(--ds-example-muted)] tw:[font-size:14px] tw:leading-[1.85]">商业页面先讲清产品价值，再用真实功能和内容建立信任。逐科品牌项目沿用 whzhuke 识别；客户项目将客户品牌映射到相同的语义角色。</p>
-          <div className="tw:flex tw:items-center tw:gap-3 tw:flex-wrap tw:mt-7"><Button type="primary" size="large" onClick={() => setCtaOpen(true)}>预约产品演示 <ArrowRightOutlined /></Button><Button size="large" onClick={() => message.info('此处可连接功能介绍、案例说明或产品文档。')}>了解产品</Button></div>
-          <div className="tw:flex tw:items-center tw:gap-2 tw:mt-6 tw:text-[var(--ds-example-muted)] tw:[font-size:11px]"><CheckCircleOutlined className="tw:text-[var(--ds-example-primary)]" />主张、证据与转化入口保持同一条阅读路径</div>
+          <div className="tw:flex tw:items-center tw:gap-3 tw:text-[var(--ds-example-primary)] tw:[font-size:10px] tw:[letter-spacing:.12em] tw:font-semibold"><span className="tw:inline-flex tw:gap-[3px]" aria-hidden="true"><i className="tw:h-[3px] tw:w-4 tw:rounded-full tw:bg-[#42A136]" /><i className="tw:h-[3px] tw:w-4 tw:rounded-full tw:bg-[#B1C640]" /><i className="tw:h-[3px] tw:w-4 tw:rounded-full tw:bg-[#17A4BD]" /></span>PRODUCT STORY / BRAND EXPERIENCE</div>
+          <h2 className="tw:max-w-[13ch] tw:m-[22px_0_14px] tw:[font-size:clamp(34px,4.3vw,54px)] tw:leading-[1.08] tw:[letter-spacing:-.055em] tw:font-semibold">把协作的每一步，清楚连接起来。</h2>
+          <p className="tw:max-w-[52ch] tw:m-0 tw:text-[var(--ds-example-muted)] tw:[font-size:14px] tw:leading-[1.9]">从目标、团队到交付，让工作自然衔接。清楚表达产品价值，下一步才更容易发生。</p>
+          <div className="tw:flex tw:items-center tw:gap-3 tw:flex-wrap tw:mt-7"><Button type="primary" size="large" onClick={() => setCtaOpen(true)}>预约产品演示 <ArrowRightOutlined /></Button><Button size="large" onClick={() => scrollTo('commercial-proof')}>了解产品</Button></div>
+          <div className="tw:flex tw:items-center tw:gap-2 tw:mt-6 tw:text-[var(--ds-example-muted)] tw:[font-size:11px]"><CheckCircleOutlined className="tw:text-[var(--ds-example-primary)]" />目标、协作与交付在同一条体验路径中</div>
         </div>
-        <div className="ds-commercial-product tw:relative tw:isolate tw:min-h-[300px] tw:overflow-hidden tw:rounded-[16px] tw:p-5 tw:text-white tw:[background:linear-gradient(145deg,#102326,#15392F_58%,#143D48)] tw:[box-shadow:0_26px_60px_-38px_rgba(16,35,38,.65)] tw:at-most-700:min-h-[260px]">
-          <div className="tw:absolute tw:right-[-44px] tw:top-[-72px] tw:size-[220px] tw:rounded-full tw:[border:1px_solid_rgba(141,230,185,.18)] tw:[box-shadow:0_0_0_24px_rgba(141,230,185,.04),0_0_0_48px_rgba(141,230,185,.03)]" aria-hidden="true" />
-          <div className="tw:relative tw:z-1 tw:flex tw:items-center tw:justify-between tw:gap-3"><span className="tw:text-[rgba(255,255,255,.68)] tw:[font-size:10px] tw:[letter-spacing:.12em]">PRODUCT OVERVIEW / SAMPLE</span><Tag className="tw:m-0! tw:bg-[rgba(141,230,185,.12)]! tw:text-[#A4ECC6]! tw:border-[rgba(164,236,198,.3)]!">交互示意</Tag></div>
-          <div className="tw:relative tw:z-1 tw:mt-10 tw:rounded-[12px] tw:p-4 tw:[border:1px_solid_rgba(255,255,255,.12)] tw:bg-[rgba(255,255,255,.07)] tw:[backdrop-filter:blur(12px)]">
-            <div className="tw:flex tw:items-center tw:justify-between tw:gap-3 tw:mb-5"><div><span className="tw:block tw:text-[rgba(255,255,255,.62)] tw:[font-size:10px]">工作空间</span><strong className="tw:block tw:mt-1 tw:[font-size:15px]">每个项目，都有清楚进展</strong></div><Avatar.Group size="small"><Avatar>林</Avatar><Avatar>周</Avatar><Avatar>陈</Avatar></Avatar.Group></div>
-            {[['产品体验更新', 76], ['内容上线准备', 48], ['服务流程梳理', 92]].map(([label, percent]) => <div className="tw:mb-4 last:mb-0" key={label}><div className="tw:flex tw:justify-between tw:gap-3 tw:mb-[7px] tw:text-[11px]"><span className="tw:text-[rgba(255,255,255,.82)]">{label}</span><span className="tw:text-[rgba(255,255,255,.58)] tw:tabular-nums">{percent}%</span></div><Progress percent={percent} showInfo={false} size="small" strokeColor="#8DE6B9" trailColor="rgba(255,255,255,.14)" /></div>)}
-          </div>
-          <div className="tw:relative tw:z-1 tw:flex tw:justify-between tw:gap-3 tw:mt-4 tw:text-[10px] tw:text-[rgba(255,255,255,.6)]"><span>产品画面以真实能力为依据</span><span>示意数据</span></div>
+        <div className="ds-commercial-product tw:relative tw:isolate tw:overflow-hidden tw:rounded-[22px] tw:p-7 tw:text-white tw:[background:radial-gradient(ellipse_at_76%_12%,rgba(23,164,189,.16),transparent_40%),linear-gradient(145deg,#0D211C,#16352D_62%,#132B31)] tw:[box-shadow:0_30px_70px_-46px_rgba(16,35,38,.7)] tw:at-most-700:rounded-[18px] tw:at-most-700:p-5">
+          <svg className="tw:pointer-events-none tw:absolute tw:inset-0 tw:h-full tw:w-full tw:opacity-[.44]" viewBox="0 0 720 360" preserveAspectRatio="none" fill="none" aria-hidden="true"><path d="M40 184C120 184 122 94 208 94S294 258 382 258s88-148 174-148 82 74 124 74" stroke="#8EE2B5" strokeWidth="1.5" /><path d="M40 212h98c28 0 36-48 70-48s42 70 82 70 42-54 82-54" stroke="#35B9C4" strokeOpacity=".72" strokeWidth="1" /><circle cx="208" cy="94" r="5" fill="#B8D64D" /><circle cx="382" cy="258" r="5" fill="#8EE2B5" /><circle cx="556" cy="110" r="5" fill="#35B9C4" /></svg>
+          <div className="tw:relative tw:z-10 tw:flex tw:items-center tw:justify-between tw:gap-3"><span className="tw:text-[rgba(255,255,255,.68)] tw:[font-size:10px] tw:[letter-spacing:.13em]">WORKSPACE / CONNECTION MAP</span><Tag className="tw:m-0! tw:bg-[rgba(141,230,185,.12)]! tw:text-[#A4ECC6]! tw:border-[rgba(164,236,198,.3)]!">产品示意</Tag></div>
+          <div className="tw:relative tw:z-10 tw:mt-8 tw:mb-5"><span className="tw:block tw:text-[rgba(255,255,255,.62)] tw:[font-size:10px]">一条清晰的协作路径</span><strong className="tw:block tw:mt-1 tw:[font-size:18px] tw:tracking-[-.02em]">从目标到交付，信息彼此相连</strong></div>
+          <div className="tw:relative tw:z-10 tw:grid tw:[grid-template-columns:repeat(3,minmax(0,1fr))] tw:gap-3 tw:at-most-700:grid-cols-1">{stages.map(stage => <article key={stage.eyebrow} className="tw:min-w-0 tw:rounded-[14px] tw:p-4 tw:[border:1px_solid_rgba(255,255,255,.15)] tw:bg-[rgba(7,23,21,.62)] tw:[backdrop-filter:blur(8px)]"><div className="tw:flex tw:items-center tw:gap-2 tw:text-[#A7E8C4] tw:[font-size:10px] tw:[letter-spacing:.08em]"><i className="tw:inline-block tw:size-[7px] tw:rounded-full tw:bg-[#8EE2B5] tw:[box-shadow:0_0_0_4px_rgba(141,230,185,.1)]" aria-hidden="true" />{stage.eyebrow}</div><h3 className="tw:m-[16px_0_5px] tw:[font-size:16px] tw:font-semibold">{stage.title}</h3><p className="tw:m-0 tw:text-[rgba(255,255,255,.68)] tw:[font-size:11px] tw:leading-[1.7]">{stage.text}</p></article>)}</div>
+          <div className="tw:relative tw:z-10 tw:flex tw:items-center tw:justify-between tw:gap-3 tw:mt-6 tw:pt-4 tw:[border-top:1px_solid_rgba(255,255,255,.14)] tw:text-[rgba(255,255,255,.6)] tw:[font-size:10px]"><span>目标 · 协作 · 交付</span><span className="tw:flex tw:items-center tw:gap-2"><i className="tw:inline-block tw:size-[6px] tw:rounded-full tw:bg-[#8EE2B5]" aria-hidden="true" />体验连贯</span></div>
         </div>
       </section>
       <section id="commercial-proof" className="ds-commercial-values tw:grid tw:[grid-template-columns:repeat(3,minmax(0,1fr))] tw:gap-5 tw:p-[28px_32px_32px] tw:at-most-700:[grid-template-columns:1fr] tw:at-most-700:gap-0 tw:at-most-700:p-[8px_24px_20px]">
-        {features.map(item => <article key={item.number} className="tw:min-w-0 tw:p-[15px_12px] tw:[border-top:1px_solid_var(--ds-example-border)]"><span className="tw:text-[var(--ds-example-primary)] tw:[font-size:10px] tw:[letter-spacing:.1em]">{item.number} / PRINCIPLE</span><h3 className="tw:m-[10px_0_6px] tw:[font-size:14px] tw:font-semibold">{item.title}</h3><p className="tw:m-0 tw:text-[var(--ds-example-muted)] tw:[font-size:12px] tw:leading-[1.8]">{item.text}</p></article>)}
+        {features.map(item => <article key={item.eyebrow} className="tw:min-w-0 tw:p-[15px_12px] tw:[border-top:1px_solid_var(--ds-example-border)]"><span className="tw:text-[var(--ds-example-primary)] tw:[font-size:10px] tw:[letter-spacing:.1em]">{item.eyebrow}</span><h3 className="tw:m-[10px_0_6px] tw:[font-size:15px] tw:font-semibold">{item.title}</h3><p className="tw:m-0 tw:text-[var(--ds-example-muted)] tw:[font-size:12px] tw:leading-[1.8]">{item.text}</p></article>)}
       </section>
     </div>
     <div className="ds-pattern-caption tw:flex tw:gap-6 tw:flex-wrap tw:items-start tw:m-[18px_0_0] tw:text-[var(--ds-example-muted)] tw:[font-size:13px] tw:leading-[1.8] tw:[&_strong]:font-medium tw:[&_strong]:text-[var(--ds-example-text)] tw:at-most-700:gap-2 tw:at-most-700:flex-col"><span><strong>适用于</strong> 商业展示页、产品介绍、服务落地页与客户提案。</span><span><strong>组件基座</strong> 当前用 Ant Design 构成可操作示意；客户项目按自身技术栈选型。</span><span><strong>品牌边界</strong> 结构和体验规则可复用；客户项目替换为客户 Logo、品牌色、字体和真实内容。</span></div>
@@ -298,15 +325,36 @@ function CommercialPattern() {
   </>;
 }
 
-export default function PatternsView({ mode = 'light' }) {
-  return <div className="ds-patterns-view tw:text-[var(--ds-example-text)] tw:min-w-0 tw:motion-reduce:[&_*]:[scroll-behavior:auto]!" style={useSurfaceTokens(mode)}>
-    <header className="ds-page-heading tw:max-w-[760px] tw:[&_h1]:m-[0_0_12px] tw:[&_>_p]:m-0 tw:mb-9 tw:[&_h1]:[font-size:var(--ant-token-font-size-heading1,_38px)] tw:[&_h1]:[font-weight:var(--ds-strong)] tw:[&_h1]:leading-[1.23] tw:[&_h1]:mb-4 tw:[&_h1]:[letter-spacing:-.025em] tw:[&_>_p]:text-[var(--ds-muted)] tw:[&_>_p]:max-w-[70ch] tw:[&_>_p]:[font-size:15px] tw:[&_>_p]:leading-[1.8] tw:[&_>_p]:mb-0 tw:at-most-767:[&_h1]:[font-size:30px] tw:at-most-767:[&_>_p]:[font-size:14px]"><h1>场景模式</h1><p>把统一的组件和状态放进真实任务，验证它们如何共同工作。所有业务内容均为演示数据。</p></header>
-    <Tabs className="ds-category-tabs tw:min-w-0" classNames={{ header: "tw:mb-7" }} defaultActiveKey="media" items={[
-      { key: 'media', label: '内容发现', children: <EditorialPattern /> },
-      { key: 'content', label: '内容管理', children: <ContentPattern /> },
-      { key: 'settings', label: '资料与偏好', children: <SettingsPattern /> },
-      { key: 'mobile', label: '移动服务', children: <MobilePattern /> },
-      { key: 'commercial', label: '商业展示', children: <CommercialPattern /> },
-    ]} />
+const examples = {
+  content: ContentPattern, media: EditorialPattern, settings: SettingsPattern, commercial: CommercialPattern,
+  mobile: MobilePattern, data: AnalyticsExample, checkout: CheckoutExample, assistant: AssistantExample,
+};
+
+export default function PatternsView({ mode = 'light', tab }) {
+  const current = scenarios.find(item => item.id === tab) || scenarios[0];
+  const Demo = examples[current.id];
+  const standalone = ['data', 'checkout', 'assistant'].includes(current.id);
+  return <div className="ds-patterns-view tw:text-[var(--ds-example-text)] tw:min-w-0" style={useSurfaceTokens(mode)}>
+    <PageHeading title="场景指南" description="按产品任务选择布局、组件与反馈方式。下方示例使用演示数据，可切换主题和密度检查实际效果。" />
+    <nav aria-label="应用场景" className="tw:grid tw:grid-cols-4 tw:gap-2 tw:at-most-700:grid-cols-2 tw:mb-6">
+      {scenarios.map(({ id, title, icon: Icon }) =>
+        <a key={id} href={'#patterns?tab='+id} aria-current={current.id === id ? 'page' : undefined}
+          className="tw:flex tw:items-center tw:justify-center tw:gap-2 tw:px-2 tw:min-h-12 tw:rounded-lg tw:bg-[var(--ds-bg)] tw:text-[var(--ds-ink)] tw:[border:1px_solid_var(--ds-line)] tw:transition-colors tw:hover:border-[var(--ds-primary)] tw:aria-[current=page]:bg-[var(--ds-primary-bg)] tw:aria-[current=page]:text-[var(--ant-token-color-primary-text)] tw:aria-[current=page]:border-[var(--ds-primary)] tw:aria-[current=page]:font-semibold">
+          <Icon size={17} aria-hidden="true" />{title}
+        </a>)}
+    </nav>
+    <div className="tw:grid tw:grid-cols-3 tw:gap-8 tw:py-2 tw:at-most-1250:gap-5 tw:at-most-767:grid-cols-1 tw:at-most-767:gap-3">
+      {[['页面布局', current.layout], ['组件选择', current.controls], ['状态与适配', current.recovery]].map(([title, text]) =>
+        <div key={title}><h2 className="tw:text-base tw:font-semibold tw:mb-2 tw:at-most-767:mb-1">{title}</h2>
+          <p className="tw:leading-[1.85] tw:text-[var(--ds-muted)] tw:m-0">{text}</p>
+        </div>)}
+    </div>
+    <div className="tw:flex tw:flex-wrap tw:gap-3 tw:items-center tw:justify-between tw:mt-7 tw:mb-4">
+      <h2 className="tw:text-xl tw:font-semibold tw:m-0" aria-live="polite">{current.title}示例</h2>
+      <a className="tw:inline-flex tw:items-center tw:gap-2 tw:min-h-11" href={'#components?category='+current.example}>相关组件 <ArrowRightOutlined aria-hidden="true" /></a>
+    </div>
+    {standalone ? <div className="tw:bg-[var(--ds-bg)] tw:p-8 tw:rounded-xl tw:[border:1px_solid_var(--ds-line)] tw:at-most-767:p-5 tw:[&_h2]:flex tw:[&_h2]:items-center tw:[&_h2]:gap-3 tw:[&_h2]:m-0 tw:[&_h2]:text-lg tw:[&_h2]:font-semibold tw:[&_h2_svg]:text-[var(--ds-primary)]">
+      <Demo />
+    </div> : <Demo />}
   </div>;
 }

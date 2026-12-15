@@ -55,7 +55,7 @@ export function TransitionsGallery({ stopped = false }: { stopped?: boolean }) {
 
   React.useEffect(() => {
     if (!stage.current) return
-    const observer = new IntersectionObserver(([state]) => setOnscreen(state.isIntersecting), { rootMargin: "80px" })
+    const observer = new IntersectionObserver(([state]) => setOnscreen(state.isIntersecting))
     observer.observe(stage.current)
     return () => observer.disconnect()
   }, [])

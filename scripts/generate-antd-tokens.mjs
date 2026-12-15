@@ -2,7 +2,7 @@ import { readFile, writeFile, mkdir } from 'node:fs/promises';
 import { dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { theme, version as antdVersion } from 'antd';
-import { createCohesionTheme, getCohesionTokens, themeSource, contrastRatio } from '../theme/create-theme.mjs';
+import { createCohesionTheme, getCohesionTokens, themeSource, cohesionSurfaceAlgorithm, contrastRatio } from '../theme/create-theme.mjs';
 
 const root = new URL('../', import.meta.url);
 const checkOnly = process.argv.includes('--check');
@@ -69,8 +69,10 @@ for (const [name, definition] of Object.entries(themeSource.modes)) {
   if (options.compact) { algorithms.push(theme.compactAlgorithm); algorithmNames.push('compactAlgorithm'); }
   const seed = { ...themeSource.token, ...themeSource.modeToken[definition.theme] };
   const seededOfficial = theme.getDesignToken({ algorithm: algorithms, token: seed });
+  const branded = theme.getDesignToken({ algorithm: [...algorithms, cohesionSurfaceAlgorithm], token: seed });
   officialPreset[name] = theme.getDesignToken({ algorithm: algorithms });
-  modes[name] = { theme: definition.theme, density: definition.density, algorithms: [...algorithmNames, themeSource.accessibility.algorithm], seed, components: config.components, accessibilityAdjustments: Object.entries(tokens).filter(([key, value]) => value !== seededOfficial[key]).map(([token, value]) => ({ token, official: seededOfficial[token], value })), tokens };
+  modes[name] = { theme: definition.theme, density: definition.density, algorithms: [...algorithmNames, 'cohesionSurfaceAlgorithm', themeSource.accessibility.algorithm], seed, components: config.components, surfaceAdjustments: Object.entries(branded).filter(([key, value]) => value !== seededOfficial[key]).map(([token, value]) => ({ token, official: seededOfficial[token], value })),
+    accessibilityAdjustments: Object.entries(tokens).filter(([key, value]) => value !== branded[key]).map(([token, value]) => ({ token, official: seededOfficial[token], before: branded[token], value })), tokens };
   const antCss = Object.fromEntries(Object.entries(tokens).map(([key, value]) => [variable(key), cssValue(key, value)]));
   if (Object.keys(antCss).length !== Object.keys(tokens).length) throw new Error(`CSS token name collision in ${name}`);
   antCss['--ds-primary-foreground'] = definition.theme === 'dark' ? ref('colorBgContainer') : ref('colorTextLightSolid');

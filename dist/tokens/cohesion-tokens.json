@@ -30,13 +30,23 @@
         "darkAlgorithm",
         "compactAlgorithm"
       ],
-      "description": "Ant Design 官方预设是基础。字号、间距、圆角、控件高度、阴影、字体与动效沿用当前锁定版本；不另建平行数值体系。"
+      "description": "Ant Design 官方预设是基础。字号、间距、圆角、控件高度、字体与动效沿用锁定版本。surfaces 映射文字与表面，components 统一按钮视觉和页签间距。"
     },
     "brand": {
       "logo": {
         "green": "#42A136",
         "lime": "#B1C640",
         "cyan": "#17A4BD"
+      },
+      "cover": {
+        "background": "#071A20",
+        "text": "#FFFFFF",
+        "secondary": "#C3D3D7",
+        "accent": "#91E5C3",
+        "button": "#62EFB2",
+        "buttonHover": "#94FFD2",
+        "buttonActive": "#4BD499",
+        "buttonText": "#06261E"
       },
       "productAccents": {
         "light": {
@@ -53,38 +63,71 @@
       },
       "description": "三个 Logo 资产色固定；Logo 颜色不承担正文、链接、操作或功能状态。"
     },
-    "canvasAtmosphere": {
+    "surfaces": {
       "light": {
-        "grid": "rgba(22,124,75,0.04)",
-        "cyan": "rgba(23,164,189,0.12)",
-        "lime": "rgba(177,198,64,0.105)",
-        "green": "rgba(66,161,54,0.065)"
+        "colorText": "#13232B",
+        "colorTextSecondary": "#546570",
+        "colorBgLayout": "#F6F8FA",
+        "colorBgContainer": "#FFFFFF",
+        "colorBgElevated": "#FFFFFF",
+        "colorBorder": "#CDD6DC",
+        "colorBorderSecondary": "#E2E8EC",
+        "colorPrimaryBg": "#E2F6EE",
+        "colorPrimaryBgHover": "#D3F2E5"
       },
       "dark": {
-        "grid": "rgba(92,184,137,0.035)",
-        "cyan": "rgba(23,164,189,0.06)",
-        "lime": "rgba(177,198,64,0.035)",
-        "green": "rgba(66,161,54,0.035)"
+        "colorText": "#EDF5F7",
+        "colorTextSecondary": "#A8BAC3",
+        "colorBgLayout": "#091114",
+        "colorBgContainer": "#101B20",
+        "colorBgElevated": "#19282E",
+        "colorBorder": "#40545D",
+        "colorBorderSecondary": "#283B43",
+        "colorPrimaryBg": "#103A32",
+        "colorPrimaryBgHover": "#12493B"
+      }
+    },
+    "canvasAtmosphere": {
+      "light": {
+        "grid": "rgba(22,124,75,0.018)",
+        "cyan": "rgba(23,164,189,0.055)",
+        "lime": "rgba(177,198,64,0.04)",
+        "green": "rgba(66,161,54,0.03)"
+      },
+      "dark": {
+        "grid": "rgba(92,184,137,0.016)",
+        "cyan": "rgba(23,164,189,0.035)",
+        "lime": "rgba(177,198,64,0.02)",
+        "green": "rgba(66,161,54,0.02)"
       }
     },
     "token": {
-      "colorPrimary": "#167C4B",
-      "colorLink": "#167C4B"
+      "colorPrimary": "#007957",
+      "colorLink": "#007957"
     },
     "modeToken": {
       "light": {},
       "dark": {
-        "colorPrimary": "#5CB889",
-        "colorLink": "#5CB889"
+        "colorPrimary": "#59DAAC",
+        "colorLink": "#59DAAC"
       }
     },
-    "components": {},
+    "components": {
+      "Button": {
+        "primaryShadow": "none",
+        "defaultShadow": "none",
+        "fontWeight": 500
+      },
+      "Tabs": {
+        "horizontalItemGutter": 28
+      }
+    },
     "accessibility": {
       "minimumTextContrast": 4.5,
       "minimumFocusContrast": 3,
       "disabledExcluded": true,
       "algorithm": "cohesionAccessibilityAlgorithm",
-      "description": "在官方算法之后，只对未达标的可读正文、占位符、链接、主色文本、主按钮悬停、危险实心按钮与主色浅填充作最小对比度修正。暗色品牌种子更明亮，Button.primaryColor 使用官方暗容器色保证按钮文字清晰。修正值由同一算法推导并导出，不手写第二套色阶。禁用内容与装饰性色不按正文阈值判错。",
+      "description": "在官方算法之后，只对未达标的可读正文、占位符、链接、主色文本、主按钮悬停、危险实心按钮与主色浅填充作最小对比度修正。暗色品牌种子更明亮，Button.primaryColor 使用主题暗容器色保证按钮文字清晰。修正值由同一算法推导并导出，不手写第二套色阶。禁用内容与装饰性色不按正文阈值判错。",
       "textTokens": [
         "colorTextTertiary",
         "colorPrimaryText",
@@ -2298,148 +2341,236 @@
       "density": "comfortable",
       "algorithms": [
         "defaultAlgorithm",
+        "cohesionSurfaceAlgorithm",
         "cohesionAccessibilityAlgorithm"
       ],
       "seed": {
-        "colorPrimary": "#167C4B",
-        "colorLink": "#167C4B"
+        "colorPrimary": "#007957",
+        "colorLink": "#007957"
       },
-      "components": {},
+      "components": {
+        "Button": {
+          "primaryShadow": "none",
+          "defaultShadow": "none",
+          "fontWeight": 500
+        },
+        "Tabs": {
+          "horizontalItemGutter": 28
+        }
+      },
+      "surfaceAdjustments": [
+        {
+          "token": "colorText",
+          "official": "rgba(0,0,0,0.88)",
+          "value": "#13232B"
+        },
+        {
+          "token": "colorTextSecondary",
+          "official": "rgba(0,0,0,0.65)",
+          "value": "#546570"
+        },
+        {
+          "token": "colorBgLayout",
+          "official": "#f5f5f5",
+          "value": "#F6F8FA"
+        },
+        {
+          "token": "colorBgContainer",
+          "official": "#ffffff",
+          "value": "#FFFFFF"
+        },
+        {
+          "token": "colorBgElevated",
+          "official": "#ffffff",
+          "value": "#FFFFFF"
+        },
+        {
+          "token": "colorBorder",
+          "official": "#d9d9d9",
+          "value": "#CDD6DC"
+        },
+        {
+          "token": "colorBorderSecondary",
+          "official": "#f0f0f0",
+          "value": "#E2E8EC"
+        },
+        {
+          "token": "colorPrimaryBg",
+          "official": "#a5b8af",
+          "value": "#E2F6EE"
+        },
+        {
+          "token": "colorPrimaryBgHover",
+          "official": "#6dab91",
+          "value": "#D3F2E5"
+        },
+        {
+          "token": "colorBorderBg",
+          "official": "#ffffff",
+          "value": "#FFFFFF"
+        },
+        {
+          "token": "colorSplit",
+          "official": "rgba(5,5,5,0.06)",
+          "value": "rgba(13,63,97,0.12)"
+        },
+        {
+          "token": "colorTextHeading",
+          "official": "rgba(0,0,0,0.88)",
+          "value": "#13232B"
+        },
+        {
+          "token": "colorTextLabel",
+          "official": "rgba(0,0,0,0.65)",
+          "value": "#546570"
+        },
+        {
+          "token": "colorIconHover",
+          "official": "rgba(0,0,0,0.88)",
+          "value": "#13232B"
+        },
+        {
+          "token": "controlItemBgActive",
+          "official": "#a5b8af",
+          "value": "#E2F6EE"
+        },
+        {
+          "token": "controlItemBgActiveHover",
+          "official": "#6dab91",
+          "value": "#D3F2E5"
+        },
+        {
+          "token": "controlOutline",
+          "official": "rgba(5,58,33,0.36)",
+          "value": "rgba(13,180,113,0.12)"
+        }
+      ],
       "accessibilityAdjustments": [
         {
           "token": "colorError",
           "official": "#ff4d4f",
+          "before": "#ff4d4f",
           "value": "#d54042"
         },
         {
           "token": "colorTextPlaceholder",
           "official": "rgba(0,0,0,0.25)",
-          "value": "rgba(0,0,0,0.541)"
+          "before": "rgba(0,0,0,0.25)",
+          "value": "rgba(0,0,0,0.54)"
         },
         {
           "token": "colorTextTertiary",
           "official": "rgba(0,0,0,0.45)",
-          "value": "rgba(0,0,0,0.541)"
-        },
-        {
-          "token": "colorPrimaryBg",
-          "official": "#b1bdb5",
-          "value": "#ecefed"
-        },
-        {
-          "token": "colorPrimaryBgHover",
-          "official": "#90b09c",
-          "value": "#e9f0ec"
-        },
-        {
-          "token": "colorPrimaryHover",
-          "official": "#2f8a5b",
-          "value": "#2d8558"
+          "before": "rgba(0,0,0,0.45)",
+          "value": "rgba(0,0,0,0.54)"
         },
         {
           "token": "colorPrimaryTextHover",
-          "official": "#2f8a5b",
-          "value": "#297a51"
+          "official": "#158561",
+          "before": "#158561",
+          "value": "#137858"
         },
         {
           "token": "colorSuccessTextHover",
           "official": "#73d13d",
-          "value": "#457e25"
+          "before": "#73d13d",
+          "value": "#467f25"
         },
         {
           "token": "colorSuccessText",
           "official": "#52c41a",
-          "value": "#368011"
+          "before": "#52c41a",
+          "value": "#378211"
         },
         {
           "token": "colorSuccessTextActive",
           "official": "#389e0d",
-          "value": "#2e810b"
+          "before": "#389e0d",
+          "value": "#2f830b"
         },
         {
           "token": "colorErrorHover",
           "official": "#ff7875",
+          "before": "#ff7875",
           "value": "#bb5856"
         },
         {
           "token": "colorErrorTextHover",
           "official": "#ff7875",
+          "before": "#ff7875",
           "value": "#b15451"
         },
         {
           "token": "colorErrorText",
           "official": "#ff4d4f",
+          "before": "#ff4d4f",
           "value": "#ca3d3f"
         },
         {
           "token": "colorErrorTextActive",
           "official": "#d9363e",
+          "before": "#d9363e",
           "value": "#d0343c"
         },
         {
           "token": "colorWarningTextHover",
           "official": "#ffc53d",
-          "value": "#8b6c21"
+          "before": "#ffc53d",
+          "value": "#8e6d22"
         },
         {
           "token": "colorWarningText",
           "official": "#faad14",
-          "value": "#96670c"
+          "before": "#faad14",
+          "value": "#98690c"
         },
         {
           "token": "colorWarningTextActive",
           "official": "#d48806",
-          "value": "#9c6404"
+          "before": "#d48806",
+          "value": "#9e6604"
         },
         {
           "token": "colorInfoTextHover",
           "official": "#4096ff",
+          "before": "#4096ff",
           "value": "#306fbd"
         },
         {
           "token": "colorInfoText",
           "official": "#1677ff",
+          "before": "#1677ff",
           "value": "#1369e2"
         },
         {
           "token": "colorLinkHover",
-          "official": "#4b966d",
-          "value": "#3e7c5a"
+          "official": "#2f916f",
+          "before": "#2f916f",
+          "value": "#2a8062"
         },
         {
           "token": "colorTextDescription",
           "official": "rgba(0,0,0,0.45)",
-          "value": "rgba(0,0,0,0.541)"
+          "before": "rgba(0,0,0,0.45)",
+          "value": "rgba(0,0,0,0.54)"
         },
         {
           "token": "colorHighlight",
           "official": "#ff4d4f",
+          "before": "#ff4d4f",
           "value": "#d54042"
         },
         {
           "token": "colorIcon",
           "official": "rgba(0,0,0,0.45)",
-          "value": "rgba(0,0,0,0.541)"
+          "before": "rgba(0,0,0,0.45)",
+          "value": "rgba(0,0,0,0.54)"
         },
         {
           "token": "colorErrorAffix",
           "official": "#ff4d4f",
+          "before": "#ff4d4f",
           "value": "#d54042"
-        },
-        {
-          "token": "controlItemBgActive",
-          "official": "#b1bdb5",
-          "value": "#ecefed"
-        },
-        {
-          "token": "controlItemBgActiveHover",
-          "official": "#90b09c",
-          "value": "#e9f0ec"
-        },
-        {
-          "token": "controlOutline",
-          "official": "rgba(3,42,16,0.31)",
-          "value": "rgba(17,55,30,0.08)"
         }
       ],
       "tokens": {
@@ -2456,12 +2587,12 @@
         "geekblue": "#2F54EB",
         "gold": "#FAAD14",
         "lime": "#A0D911",
-        "colorPrimary": "#167c4b",
+        "colorPrimary": "#007957",
         "colorSuccess": "#52c41a",
         "colorWarning": "#faad14",
         "colorError": "#d54042",
         "colorInfo": "#1677ff",
-        "colorLink": "#167c4b",
+        "colorLink": "#007957",
         "colorTextBase": "#000",
         "colorBgBase": "#fff",
         "fontFamily": "-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial,\n'Noto Sans', sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol',\n'Noto Color Emoji'",
@@ -2490,7 +2621,7 @@
         "wireframe": false,
         "focusOutline": true,
         "motion": true,
-        "colorTextPlaceholder": "rgba(0,0,0,0.541)",
+        "colorTextPlaceholder": "rgba(0,0,0,0.54)",
         "blue-1": "#e6f4ff",
         "blue1": "#e6f4ff",
         "blue-2": "#bae0ff",
@@ -2752,9 +2883,9 @@
         "lime-10": "#254000",
         "lime10": "#254000",
         "colorShadow": "#000",
-        "colorText": "rgba(0,0,0,0.88)",
-        "colorTextSecondary": "rgba(0,0,0,0.65)",
-        "colorTextTertiary": "rgba(0,0,0,0.541)",
+        "colorText": "#13232B",
+        "colorTextSecondary": "#546570",
+        "colorTextTertiary": "rgba(0,0,0,0.54)",
         "colorTextQuaternary": "rgba(0,0,0,0.25)",
         "colorFill": "rgba(0,0,0,0.15)",
         "colorFillSecondary": "rgba(0,0,0,0.06)",
@@ -2763,32 +2894,32 @@
         "colorBgSolid": "rgb(0,0,0)",
         "colorBgSolidHover": "rgba(0,0,0,0.75)",
         "colorBgSolidActive": "rgba(0,0,0,0.95)",
-        "colorBgLayout": "#f5f5f5",
-        "colorBgContainer": "#ffffff",
-        "colorBgElevated": "#ffffff",
+        "colorBgLayout": "#F6F8FA",
+        "colorBgContainer": "#FFFFFF",
+        "colorBgElevated": "#FFFFFF",
         "colorBgSpotlight": "rgba(0,0,0,0.85)",
         "colorBgBlur": "transparent",
-        "colorBorder": "#d9d9d9",
+        "colorBorder": "#CDD6DC",
         "colorBorderDisabled": "#d9d9d9",
-        "colorBorderSecondary": "#f0f0f0",
-        "colorPrimaryBg": "#ecefed",
-        "colorPrimaryBgHover": "#e9f0ec",
-        "colorPrimaryBorder": "#6ca383",
-        "colorPrimaryBorderHover": "#4b966d",
-        "colorPrimaryHover": "#2d8558",
-        "colorPrimaryActive": "#0b5735",
-        "colorPrimaryTextHover": "#297a51",
-        "colorPrimaryText": "#167c4b",
-        "colorPrimaryTextActive": "#0b5735",
+        "colorBorderSecondary": "#E2E8EC",
+        "colorPrimaryBg": "#E2F6EE",
+        "colorPrimaryBgHover": "#D3F2E5",
+        "colorPrimaryBorder": "#4c9e7f",
+        "colorPrimaryBorderHover": "#2f916f",
+        "colorPrimaryHover": "#158561",
+        "colorPrimaryActive": "#00523d",
+        "colorPrimaryTextHover": "#137858",
+        "colorPrimaryText": "#007957",
+        "colorPrimaryTextActive": "#00523d",
         "colorSuccessBg": "#f6ffed",
         "colorSuccessBgHover": "#d9f7be",
         "colorSuccessBorder": "#b7eb8f",
         "colorSuccessBorderHover": "#95de64",
         "colorSuccessHover": "#95de64",
         "colorSuccessActive": "#389e0d",
-        "colorSuccessTextHover": "#457e25",
-        "colorSuccessText": "#368011",
-        "colorSuccessTextActive": "#2e810b",
+        "colorSuccessTextHover": "#467f25",
+        "colorSuccessText": "#378211",
+        "colorSuccessTextActive": "#2f830b",
         "colorErrorBg": "#fff2f0",
         "colorErrorBgHover": "#fff1f0",
         "colorErrorBgFilledHover": "#ffdfdc",
@@ -2806,9 +2937,9 @@
         "colorWarningBorderHover": "#ffd666",
         "colorWarningHover": "#ffd666",
         "colorWarningActive": "#d48806",
-        "colorWarningTextHover": "#8b6c21",
-        "colorWarningText": "#96670c",
-        "colorWarningTextActive": "#9c6404",
+        "colorWarningTextHover": "#8e6d22",
+        "colorWarningText": "#98690c",
+        "colorWarningTextActive": "#9e6604",
         "colorInfoBg": "#e6f4ff",
         "colorInfoBgHover": "#bae0ff",
         "colorInfoBorder": "#91caff",
@@ -2818,8 +2949,8 @@
         "colorInfoTextHover": "#306fbd",
         "colorInfoText": "#1369e2",
         "colorInfoTextActive": "#0958d9",
-        "colorLinkHover": "#3e7c5a",
-        "colorLinkActive": "#0b5735",
+        "colorLinkHover": "#2a8062",
+        "colorLinkActive": "#00523d",
         "blueHover": "#4096ff",
         "blueActive": "#0958d9",
         "purpleHover": "#9254de",
@@ -2891,18 +3022,18 @@
         "colorFillContentHover": "rgba(0,0,0,0.15)",
         "colorFillAlter": "rgba(0,0,0,0.02)",
         "colorBgContainerDisabled": "rgba(0,0,0,0.04)",
-        "colorBorderBg": "#ffffff",
-        "colorSplit": "rgba(5,5,5,0.06)",
+        "colorBorderBg": "#FFFFFF",
+        "colorSplit": "rgba(13,63,97,0.12)",
         "colorTextDisabled": "rgba(0,0,0,0.25)",
-        "colorTextHeading": "rgba(0,0,0,0.88)",
-        "colorTextLabel": "rgba(0,0,0,0.65)",
-        "colorTextDescription": "rgba(0,0,0,0.541)",
+        "colorTextHeading": "#13232B",
+        "colorTextLabel": "#546570",
+        "colorTextDescription": "rgba(0,0,0,0.54)",
         "colorTextLightSolid": "#fff",
         "colorHighlight": "#d54042",
         "colorBgTextHover": "rgba(0,0,0,0.06)",
         "colorBgTextActive": "rgba(0,0,0,0.15)",
-        "colorIcon": "rgba(0,0,0,0.541)",
-        "colorIconHover": "rgba(0,0,0,0.88)",
+        "colorIcon": "rgba(0,0,0,0.54)",
+        "colorIconHover": "#13232B",
         "colorErrorOutline": "rgba(255,38,5,0.06)",
         "colorWarningOutline": "rgba(255,215,5,0.1)",
         "colorErrorAffix": "#d54042",
@@ -2912,11 +3043,11 @@
         "controlOutlineWidth": 2,
         "controlInteractiveSize": 16,
         "controlItemBgHover": "rgba(0,0,0,0.04)",
-        "controlItemBgActive": "#ecefed",
-        "controlItemBgActiveHover": "#e9f0ec",
+        "controlItemBgActive": "#E2F6EE",
+        "controlItemBgActiveHover": "#D3F2E5",
         "controlItemBgActiveDisabled": "rgba(0,0,0,0.15)",
         "controlTmpOutline": "rgba(0,0,0,0.02)",
-        "controlOutline": "rgba(17,55,30,0.08)",
+        "controlOutline": "rgba(13,180,113,0.12)",
         "fontWeightStrong": 600,
         "opacityLoading": 0.65,
         "linkDecoration": "none",
@@ -2986,132 +3117,241 @@
       "density": "comfortable",
       "algorithms": [
         "darkAlgorithm",
+        "cohesionSurfaceAlgorithm",
         "cohesionAccessibilityAlgorithm"
       ],
       "seed": {
-        "colorPrimary": "#5CB889",
-        "colorLink": "#5CB889"
+        "colorPrimary": "#59DAAC",
+        "colorLink": "#59DAAC"
       },
       "components": {
         "Button": {
-          "primaryColor": "#141414"
+          "primaryShadow": "none",
+          "defaultShadow": "none",
+          "fontWeight": 500,
+          "primaryColor": "#101B20"
+        },
+        "Tabs": {
+          "horizontalItemGutter": 28
         }
       },
+      "surfaceAdjustments": [
+        {
+          "token": "colorText",
+          "official": "rgba(255,255,255,0.85)",
+          "value": "#EDF5F7"
+        },
+        {
+          "token": "colorTextSecondary",
+          "official": "rgba(255,255,255,0.65)",
+          "value": "#A8BAC3"
+        },
+        {
+          "token": "colorBgLayout",
+          "official": "#000000",
+          "value": "#091114"
+        },
+        {
+          "token": "colorBgContainer",
+          "official": "#141414",
+          "value": "#101B20"
+        },
+        {
+          "token": "colorBgElevated",
+          "official": "#1f1f1f",
+          "value": "#19282E"
+        },
+        {
+          "token": "colorBorder",
+          "official": "#424242",
+          "value": "#40545D"
+        },
+        {
+          "token": "colorBorderSecondary",
+          "official": "#303030",
+          "value": "#283B43"
+        },
+        {
+          "token": "colorPrimaryBg",
+          "official": "#294f42",
+          "value": "#103A32"
+        },
+        {
+          "token": "colorPrimaryBgHover",
+          "official": "#336d58",
+          "value": "#12493B"
+        },
+        {
+          "token": "colorBorderBg",
+          "official": "#141414",
+          "value": "#101B20"
+        },
+        {
+          "token": "colorSplit",
+          "official": "rgba(253,253,253,0.12)",
+          "value": "rgba(166,227,251,0.16)"
+        },
+        {
+          "token": "colorTextHeading",
+          "official": "rgba(255,255,255,0.85)",
+          "value": "#EDF5F7"
+        },
+        {
+          "token": "colorTextLabel",
+          "official": "rgba(255,255,255,0.65)",
+          "value": "#A8BAC3"
+        },
+        {
+          "token": "colorIconHover",
+          "official": "rgba(255,255,255,0.85)",
+          "value": "#EDF5F7"
+        },
+        {
+          "token": "colorErrorOutline",
+          "official": "rgba(238,38,56,0.11)",
+          "value": "rgba(128,7,0,0.25)"
+        },
+        {
+          "token": "colorWarningOutline",
+          "official": "rgba(173,107,0,0.15)",
+          "value": "rgba(73,40,0,0.47)"
+        },
+        {
+          "token": "controlItemBgActive",
+          "official": "#294f42",
+          "value": "#103A32"
+        },
+        {
+          "token": "controlItemBgActiveHover",
+          "official": "#336d58",
+          "value": "#12493B"
+        },
+        {
+          "token": "controlOutline",
+          "official": "rgba(101,247,197,0.26)",
+          "value": "rgba(16,248,161,0.14)"
+        }
+      ],
       "accessibilityAdjustments": [
         {
           "token": "colorError",
           "official": "#dc4446",
+          "before": "#dc4446",
           "value": "#d44143"
         },
         {
           "token": "colorTextPlaceholder",
           "official": "rgba(255,255,255,0.25)",
-          "value": "rgba(255,255,255,0.459)"
+          "before": "rgba(255,255,255,0.25)",
+          "value": "rgba(255,255,255,0.472)"
         },
         {
           "token": "colorTextTertiary",
           "official": "rgba(255,255,255,0.45)",
-          "value": "rgba(255,255,255,0.459)"
-        },
-        {
-          "token": "colorPrimaryBg",
-          "official": "#2a4537",
-          "value": "#1f2c25"
+          "before": "rgba(255,255,255,0.45)",
+          "value": "rgba(255,255,255,0.472)"
         },
         {
           "token": "colorPrimaryBgHover",
-          "official": "#345e49",
-          "value": "#1f2c26"
-        },
-        {
-          "token": "colorPrimaryActive",
-          "official": "#437f60",
-          "value": "#51896c"
+          "official": "#336d58",
+          "before": "#12493B",
+          "value": "#12473a"
         },
         {
           "token": "colorPrimaryTextActive",
-          "official": "#437f60",
-          "value": "#6a9a81"
+          "official": "#419577",
+          "before": "#419577",
+          "value": "#7bb6a0"
         },
         {
           "token": "colorSuccessTextActive",
           "official": "#3c8618",
-          "value": "#559636"
+          "before": "#3c8618",
+          "value": "#5f9b41"
         },
         {
           "token": "colorErrorHover",
           "official": "#e86e6b",
+          "before": "#e86e6b",
           "value": "#bb5856"
         },
         {
           "token": "colorErrorText",
           "official": "#dc4446",
-          "value": "#e0595a"
+          "before": "#dc4446",
+          "value": "#e26465"
         },
         {
           "token": "colorErrorTextActive",
           "official": "#ad393a",
-          "value": "#c36e6e"
+          "before": "#ad393a",
+          "value": "#c67676"
         },
         {
           "token": "colorWarningTextActive",
           "official": "#aa7714",
-          "value": "#b08124"
+          "before": "#aa7714",
+          "value": "#b3852c"
+        },
+        {
+          "token": "colorInfoTextHover",
+          "official": "#3c89e8",
+          "before": "#3c89e8",
+          "value": "#448ee9"
         },
         {
           "token": "colorInfoText",
           "official": "#1668dc",
-          "value": "#4486e3"
+          "before": "#1668dc",
+          "value": "#4e8de4"
         },
         {
           "token": "colorInfoTextActive",
           "official": "#1554ad",
-          "value": "#5c88c6"
+          "before": "#1554ad",
+          "value": "#648ec9"
         },
         {
           "token": "colorLinkHover",
-          "official": "#345e49",
-          "value": "#6f8d7e"
+          "official": "#336d58",
+          "before": "#336d58",
+          "value": "#6a9585"
         },
         {
           "token": "colorLinkActive",
-          "official": "#437f60",
-          "value": "#5d9176"
+          "official": "#419577",
+          "before": "#419577",
+          "value": "#4b9b7e"
         },
         {
           "token": "colorTextDescription",
           "official": "rgba(255,255,255,0.45)",
-          "value": "rgba(255,255,255,0.459)"
+          "before": "rgba(255,255,255,0.45)",
+          "value": "rgba(255,255,255,0.472)"
         },
         {
           "token": "colorHighlight",
           "official": "#dc4446",
+          "before": "#dc4446",
           "value": "#d44143"
         },
         {
           "token": "colorIcon",
           "official": "rgba(255,255,255,0.45)",
-          "value": "rgba(255,255,255,0.459)"
+          "before": "rgba(255,255,255,0.45)",
+          "value": "rgba(255,255,255,0.472)"
         },
         {
           "token": "colorErrorAffix",
           "official": "#dc4446",
+          "before": "#dc4446",
           "value": "#d44143"
         },
         {
-          "token": "controlItemBgActive",
-          "official": "#2a4537",
-          "value": "#1f2c25"
-        },
-        {
           "token": "controlItemBgActiveHover",
-          "official": "#345e49",
-          "value": "#1f2c26"
-        },
-        {
-          "token": "controlOutline",
-          "official": "rgba(125,253,187,0.21)",
-          "value": "rgba(120,238,175,0.11)"
+          "official": "#336d58",
+          "before": "#12493B",
+          "value": "#12473a"
         }
       ],
       "tokens": {
@@ -3128,12 +3368,12 @@
         "geekblue": "#2F54EB",
         "gold": "#FAAD14",
         "lime": "#A0D911",
-        "colorPrimary": "#519f77",
+        "colorPrimary": "#4fbc95",
         "colorSuccess": "#49aa19",
         "colorWarning": "#d89614",
         "colorError": "#d44143",
         "colorInfo": "#1668dc",
-        "colorLink": "#519f77",
+        "colorLink": "#4fbc95",
         "colorTextBase": "#fff",
         "colorBgBase": "#000",
         "fontFamily": "-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial,\n'Noto Sans', sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol',\n'Noto Color Emoji'",
@@ -3162,7 +3402,7 @@
         "wireframe": false,
         "focusOutline": true,
         "motion": true,
-        "colorTextPlaceholder": "rgba(255,255,255,0.459)",
+        "colorTextPlaceholder": "rgba(255,255,255,0.472)",
         "blue-1": "#111a2c",
         "blue1": "#111a2c",
         "blue-2": "#112545",
@@ -3424,9 +3664,9 @@
         "lime-10": "#f0fab5",
         "lime10": "#f0fab5",
         "colorShadow": "rgba(255, 255, 255, 0.2)",
-        "colorText": "rgba(255,255,255,0.85)",
-        "colorTextSecondary": "rgba(255,255,255,0.65)",
-        "colorTextTertiary": "rgba(255,255,255,0.459)",
+        "colorText": "#EDF5F7",
+        "colorTextSecondary": "#A8BAC3",
+        "colorTextTertiary": "rgba(255,255,255,0.472)",
         "colorTextQuaternary": "rgba(255,255,255,0.25)",
         "colorFill": "rgba(255,255,255,0.18)",
         "colorFillSecondary": "rgba(255,255,255,0.12)",
@@ -3435,23 +3675,23 @@
         "colorBgSolid": "rgba(255,255,255,0.95)",
         "colorBgSolidHover": "rgb(255,255,255)",
         "colorBgSolidActive": "rgba(255,255,255,0.9)",
-        "colorBgLayout": "#000000",
-        "colorBgContainer": "#141414",
-        "colorBgElevated": "#1f1f1f",
+        "colorBgLayout": "#091114",
+        "colorBgContainer": "#101B20",
+        "colorBgElevated": "#19282E",
         "colorBgSpotlight": "#424242",
         "colorBgBlur": "rgba(255,255,255,0.04)",
-        "colorBorder": "#424242",
+        "colorBorder": "#40545D",
         "colorBorderDisabled": "#424242",
-        "colorBorderSecondary": "#303030",
-        "colorPrimaryBg": "#1f2c25",
-        "colorPrimaryBgHover": "#1f2c26",
-        "colorPrimaryBorder": "#2a4537",
-        "colorPrimaryBorderHover": "#345e49",
-        "colorPrimaryHover": "#77b292",
-        "colorPrimaryActive": "#51896c",
-        "colorPrimaryTextHover": "#77b292",
-        "colorPrimaryText": "#519f77",
-        "colorPrimaryTextActive": "#6a9a81",
+        "colorBorderSecondary": "#283B43",
+        "colorPrimaryBg": "#103A32",
+        "colorPrimaryBgHover": "#12473a",
+        "colorPrimaryBorder": "#294f42",
+        "colorPrimaryBorderHover": "#336d58",
+        "colorPrimaryHover": "#78d1af",
+        "colorPrimaryActive": "#419577",
+        "colorPrimaryTextHover": "#78d1af",
+        "colorPrimaryText": "#4fbc95",
+        "colorPrimaryTextActive": "#7bb6a0",
         "colorSuccessBg": "#162312",
         "colorSuccessBgHover": "#1d3712",
         "colorSuccessBorder": "#274916",
@@ -3460,7 +3700,7 @@
         "colorSuccessActive": "#3c8618",
         "colorSuccessTextHover": "#6abe39",
         "colorSuccessText": "#49aa19",
-        "colorSuccessTextActive": "#559636",
+        "colorSuccessTextActive": "#5f9b41",
         "colorErrorBg": "#2c1618",
         "colorErrorBgHover": "#451d1f",
         "colorErrorBgFilledHover": "#441e1f",
@@ -3470,8 +3710,8 @@
         "colorErrorHover": "#bb5856",
         "colorErrorActive": "#ad393a",
         "colorErrorTextHover": "#e86e6b",
-        "colorErrorText": "#e0595a",
-        "colorErrorTextActive": "#c36e6e",
+        "colorErrorText": "#e26465",
+        "colorErrorTextActive": "#c67676",
         "colorWarningBg": "#2b2111",
         "colorWarningBgHover": "#443111",
         "colorWarningBorder": "#594214",
@@ -3480,18 +3720,18 @@
         "colorWarningActive": "#aa7714",
         "colorWarningTextHover": "#e8b339",
         "colorWarningText": "#d89614",
-        "colorWarningTextActive": "#b08124",
+        "colorWarningTextActive": "#b3852c",
         "colorInfoBg": "#111a2c",
         "colorInfoBgHover": "#112545",
         "colorInfoBorder": "#15325b",
         "colorInfoBorderHover": "#15417e",
         "colorInfoHover": "#15417e",
         "colorInfoActive": "#1554ad",
-        "colorInfoTextHover": "#3c89e8",
-        "colorInfoText": "#4486e3",
-        "colorInfoTextActive": "#5c88c6",
-        "colorLinkHover": "#6f8d7e",
-        "colorLinkActive": "#5d9176",
+        "colorInfoTextHover": "#448ee9",
+        "colorInfoText": "#4e8de4",
+        "colorInfoTextActive": "#648ec9",
+        "colorLinkHover": "#6a9585",
+        "colorLinkActive": "#4b9b7e",
         "blueHover": "#1554ad",
         "blueActive": "#3c89e8",
         "purpleHover": "#51258f",
@@ -3563,20 +3803,20 @@
         "colorFillContentHover": "rgba(255,255,255,0.18)",
         "colorFillAlter": "rgba(255,255,255,0.04)",
         "colorBgContainerDisabled": "rgba(255,255,255,0.08)",
-        "colorBorderBg": "#141414",
-        "colorSplit": "rgba(253,253,253,0.12)",
+        "colorBorderBg": "#101B20",
+        "colorSplit": "rgba(166,227,251,0.16)",
         "colorTextDisabled": "rgba(255,255,255,0.25)",
-        "colorTextHeading": "rgba(255,255,255,0.85)",
-        "colorTextLabel": "rgba(255,255,255,0.65)",
-        "colorTextDescription": "rgba(255,255,255,0.459)",
+        "colorTextHeading": "#EDF5F7",
+        "colorTextLabel": "#A8BAC3",
+        "colorTextDescription": "rgba(255,255,255,0.472)",
         "colorTextLightSolid": "#fff",
         "colorHighlight": "#d44143",
         "colorBgTextHover": "rgba(255,255,255,0.12)",
         "colorBgTextActive": "rgba(255,255,255,0.18)",
-        "colorIcon": "rgba(255,255,255,0.459)",
-        "colorIconHover": "rgba(255,255,255,0.85)",
-        "colorErrorOutline": "rgba(238,38,56,0.11)",
-        "colorWarningOutline": "rgba(173,107,0,0.15)",
+        "colorIcon": "rgba(255,255,255,0.472)",
+        "colorIconHover": "#EDF5F7",
+        "colorErrorOutline": "rgba(128,7,0,0.25)",
+        "colorWarningOutline": "rgba(73,40,0,0.47)",
         "colorErrorAffix": "#d44143",
         "colorWarningAffix": "#d89614",
         "fontSizeIcon": 12,
@@ -3584,11 +3824,11 @@
         "controlOutlineWidth": 2,
         "controlInteractiveSize": 16,
         "controlItemBgHover": "rgba(255,255,255,0.08)",
-        "controlItemBgActive": "#1f2c25",
-        "controlItemBgActiveHover": "#1f2c26",
+        "controlItemBgActive": "#103A32",
+        "controlItemBgActiveHover": "#12473a",
         "controlItemBgActiveDisabled": "rgba(255,255,255,0.18)",
         "controlTmpOutline": "rgba(255,255,255,0.04)",
-        "controlOutline": "rgba(120,238,175,0.11)",
+        "controlOutline": "rgba(16,248,161,0.14)",
         "fontWeightStrong": 600,
         "opacityLoading": 0.65,
         "linkDecoration": "none",
@@ -3659,148 +3899,236 @@
       "algorithms": [
         "defaultAlgorithm",
         "compactAlgorithm",
+        "cohesionSurfaceAlgorithm",
         "cohesionAccessibilityAlgorithm"
       ],
       "seed": {
-        "colorPrimary": "#167C4B",
-        "colorLink": "#167C4B"
+        "colorPrimary": "#007957",
+        "colorLink": "#007957"
       },
-      "components": {},
+      "components": {
+        "Button": {
+          "primaryShadow": "none",
+          "defaultShadow": "none",
+          "fontWeight": 500
+        },
+        "Tabs": {
+          "horizontalItemGutter": 28
+        }
+      },
+      "surfaceAdjustments": [
+        {
+          "token": "colorText",
+          "official": "rgba(0,0,0,0.88)",
+          "value": "#13232B"
+        },
+        {
+          "token": "colorTextSecondary",
+          "official": "rgba(0,0,0,0.65)",
+          "value": "#546570"
+        },
+        {
+          "token": "colorBgLayout",
+          "official": "#f5f5f5",
+          "value": "#F6F8FA"
+        },
+        {
+          "token": "colorBgContainer",
+          "official": "#ffffff",
+          "value": "#FFFFFF"
+        },
+        {
+          "token": "colorBgElevated",
+          "official": "#ffffff",
+          "value": "#FFFFFF"
+        },
+        {
+          "token": "colorBorder",
+          "official": "#d9d9d9",
+          "value": "#CDD6DC"
+        },
+        {
+          "token": "colorBorderSecondary",
+          "official": "#f0f0f0",
+          "value": "#E2E8EC"
+        },
+        {
+          "token": "colorPrimaryBg",
+          "official": "#a5b8af",
+          "value": "#E2F6EE"
+        },
+        {
+          "token": "colorPrimaryBgHover",
+          "official": "#6dab91",
+          "value": "#D3F2E5"
+        },
+        {
+          "token": "colorBorderBg",
+          "official": "#ffffff",
+          "value": "#FFFFFF"
+        },
+        {
+          "token": "colorSplit",
+          "official": "rgba(5,5,5,0.06)",
+          "value": "rgba(13,63,97,0.12)"
+        },
+        {
+          "token": "colorTextHeading",
+          "official": "rgba(0,0,0,0.88)",
+          "value": "#13232B"
+        },
+        {
+          "token": "colorTextLabel",
+          "official": "rgba(0,0,0,0.65)",
+          "value": "#546570"
+        },
+        {
+          "token": "colorIconHover",
+          "official": "rgba(0,0,0,0.88)",
+          "value": "#13232B"
+        },
+        {
+          "token": "controlItemBgActive",
+          "official": "#a5b8af",
+          "value": "#E2F6EE"
+        },
+        {
+          "token": "controlItemBgActiveHover",
+          "official": "#6dab91",
+          "value": "#D3F2E5"
+        },
+        {
+          "token": "controlOutline",
+          "official": "rgba(5,58,33,0.36)",
+          "value": "rgba(13,180,113,0.12)"
+        }
+      ],
       "accessibilityAdjustments": [
         {
           "token": "colorError",
           "official": "#ff4d4f",
+          "before": "#ff4d4f",
           "value": "#d54042"
         },
         {
           "token": "colorTextPlaceholder",
           "official": "rgba(0,0,0,0.25)",
-          "value": "rgba(0,0,0,0.541)"
+          "before": "rgba(0,0,0,0.25)",
+          "value": "rgba(0,0,0,0.54)"
         },
         {
           "token": "colorTextTertiary",
           "official": "rgba(0,0,0,0.45)",
-          "value": "rgba(0,0,0,0.541)"
-        },
-        {
-          "token": "colorPrimaryBg",
-          "official": "#b1bdb5",
-          "value": "#ecefed"
-        },
-        {
-          "token": "colorPrimaryBgHover",
-          "official": "#90b09c",
-          "value": "#e9f0ec"
-        },
-        {
-          "token": "colorPrimaryHover",
-          "official": "#2f8a5b",
-          "value": "#2d8558"
+          "before": "rgba(0,0,0,0.45)",
+          "value": "rgba(0,0,0,0.54)"
         },
         {
           "token": "colorPrimaryTextHover",
-          "official": "#2f8a5b",
-          "value": "#297a51"
+          "official": "#158561",
+          "before": "#158561",
+          "value": "#137858"
         },
         {
           "token": "colorSuccessTextHover",
           "official": "#73d13d",
-          "value": "#457e25"
+          "before": "#73d13d",
+          "value": "#467f25"
         },
         {
           "token": "colorSuccessText",
           "official": "#52c41a",
-          "value": "#368011"
+          "before": "#52c41a",
+          "value": "#378211"
         },
         {
           "token": "colorSuccessTextActive",
           "official": "#389e0d",
-          "value": "#2e810b"
+          "before": "#389e0d",
+          "value": "#2f830b"
         },
         {
           "token": "colorErrorHover",
           "official": "#ff7875",
+          "before": "#ff7875",
           "value": "#bb5856"
         },
         {
           "token": "colorErrorTextHover",
           "official": "#ff7875",
+          "before": "#ff7875",
           "value": "#b15451"
         },
         {
           "token": "colorErrorText",
           "official": "#ff4d4f",
+          "before": "#ff4d4f",
           "value": "#ca3d3f"
         },
         {
           "token": "colorErrorTextActive",
           "official": "#d9363e",
+          "before": "#d9363e",
           "value": "#d0343c"
         },
         {
           "token": "colorWarningTextHover",
           "official": "#ffc53d",
-          "value": "#8b6c21"
+          "before": "#ffc53d",
+          "value": "#8e6d22"
         },
         {
           "token": "colorWarningText",
           "official": "#faad14",
-          "value": "#96670c"
+          "before": "#faad14",
+          "value": "#98690c"
         },
         {
           "token": "colorWarningTextActive",
           "official": "#d48806",
-          "value": "#9c6404"
+          "before": "#d48806",
+          "value": "#9e6604"
         },
         {
           "token": "colorInfoTextHover",
           "official": "#4096ff",
+          "before": "#4096ff",
           "value": "#306fbd"
         },
         {
           "token": "colorInfoText",
           "official": "#1677ff",
+          "before": "#1677ff",
           "value": "#1369e2"
         },
         {
           "token": "colorLinkHover",
-          "official": "#4b966d",
-          "value": "#3e7c5a"
+          "official": "#2f916f",
+          "before": "#2f916f",
+          "value": "#2a8062"
         },
         {
           "token": "colorTextDescription",
           "official": "rgba(0,0,0,0.45)",
-          "value": "rgba(0,0,0,0.541)"
+          "before": "rgba(0,0,0,0.45)",
+          "value": "rgba(0,0,0,0.54)"
         },
         {
           "token": "colorHighlight",
           "official": "#ff4d4f",
+          "before": "#ff4d4f",
           "value": "#d54042"
         },
         {
           "token": "colorIcon",
           "official": "rgba(0,0,0,0.45)",
-          "value": "rgba(0,0,0,0.541)"
+          "before": "rgba(0,0,0,0.45)",
+          "value": "rgba(0,0,0,0.54)"
         },
         {
           "token": "colorErrorAffix",
           "official": "#ff4d4f",
+          "before": "#ff4d4f",
           "value": "#d54042"
-        },
-        {
-          "token": "controlItemBgActive",
-          "official": "#b1bdb5",
-          "value": "#ecefed"
-        },
-        {
-          "token": "controlItemBgActiveHover",
-          "official": "#90b09c",
-          "value": "#e9f0ec"
-        },
-        {
-          "token": "controlOutline",
-          "official": "rgba(3,42,16,0.31)",
-          "value": "rgba(17,55,30,0.08)"
         }
       ],
       "tokens": {
@@ -3817,12 +4145,12 @@
         "geekblue": "#2F54EB",
         "gold": "#FAAD14",
         "lime": "#A0D911",
-        "colorPrimary": "#167c4b",
+        "colorPrimary": "#007957",
         "colorSuccess": "#52c41a",
         "colorWarning": "#faad14",
         "colorError": "#d54042",
         "colorInfo": "#1677ff",
-        "colorLink": "#167c4b",
+        "colorLink": "#007957",
         "colorTextBase": "#000",
         "colorBgBase": "#fff",
         "fontFamily": "-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial,\n'Noto Sans', sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol',\n'Noto Color Emoji'",
@@ -3851,7 +4179,7 @@
         "wireframe": false,
         "focusOutline": true,
         "motion": true,
-        "colorTextPlaceholder": "rgba(0,0,0,0.541)",
+        "colorTextPlaceholder": "rgba(0,0,0,0.54)",
         "blue-1": "#e6f4ff",
         "blue1": "#e6f4ff",
         "blue-2": "#bae0ff",
@@ -4113,9 +4441,9 @@
         "lime-10": "#254000",
         "lime10": "#254000",
         "colorShadow": "#000",
-        "colorText": "rgba(0,0,0,0.88)",
-        "colorTextSecondary": "rgba(0,0,0,0.65)",
-        "colorTextTertiary": "rgba(0,0,0,0.541)",
+        "colorText": "#13232B",
+        "colorTextSecondary": "#546570",
+        "colorTextTertiary": "rgba(0,0,0,0.54)",
         "colorTextQuaternary": "rgba(0,0,0,0.25)",
         "colorFill": "rgba(0,0,0,0.15)",
         "colorFillSecondary": "rgba(0,0,0,0.06)",
@@ -4124,32 +4452,32 @@
         "colorBgSolid": "rgb(0,0,0)",
         "colorBgSolidHover": "rgba(0,0,0,0.75)",
         "colorBgSolidActive": "rgba(0,0,0,0.95)",
-        "colorBgLayout": "#f5f5f5",
-        "colorBgContainer": "#ffffff",
-        "colorBgElevated": "#ffffff",
+        "colorBgLayout": "#F6F8FA",
+        "colorBgContainer": "#FFFFFF",
+        "colorBgElevated": "#FFFFFF",
         "colorBgSpotlight": "rgba(0,0,0,0.85)",
         "colorBgBlur": "transparent",
-        "colorBorder": "#d9d9d9",
+        "colorBorder": "#CDD6DC",
         "colorBorderDisabled": "#d9d9d9",
-        "colorBorderSecondary": "#f0f0f0",
-        "colorPrimaryBg": "#ecefed",
-        "colorPrimaryBgHover": "#e9f0ec",
-        "colorPrimaryBorder": "#6ca383",
-        "colorPrimaryBorderHover": "#4b966d",
-        "colorPrimaryHover": "#2d8558",
-        "colorPrimaryActive": "#0b5735",
-        "colorPrimaryTextHover": "#297a51",
-        "colorPrimaryText": "#167c4b",
-        "colorPrimaryTextActive": "#0b5735",
+        "colorBorderSecondary": "#E2E8EC",
+        "colorPrimaryBg": "#E2F6EE",
+        "colorPrimaryBgHover": "#D3F2E5",
+        "colorPrimaryBorder": "#4c9e7f",
+        "colorPrimaryBorderHover": "#2f916f",
+        "colorPrimaryHover": "#158561",
+        "colorPrimaryActive": "#00523d",
+        "colorPrimaryTextHover": "#137858",
+        "colorPrimaryText": "#007957",
+        "colorPrimaryTextActive": "#00523d",
         "colorSuccessBg": "#f6ffed",
         "colorSuccessBgHover": "#d9f7be",
         "colorSuccessBorder": "#b7eb8f",
         "colorSuccessBorderHover": "#95de64",
         "colorSuccessHover": "#95de64",
         "colorSuccessActive": "#389e0d",
-        "colorSuccessTextHover": "#457e25",
-        "colorSuccessText": "#368011",
-        "colorSuccessTextActive": "#2e810b",
+        "colorSuccessTextHover": "#467f25",
+        "colorSuccessText": "#378211",
+        "colorSuccessTextActive": "#2f830b",
         "colorErrorBg": "#fff2f0",
         "colorErrorBgHover": "#fff1f0",
         "colorErrorBgFilledHover": "#ffdfdc",
@@ -4167,9 +4495,9 @@
         "colorWarningBorderHover": "#ffd666",
         "colorWarningHover": "#ffd666",
         "colorWarningActive": "#d48806",
-        "colorWarningTextHover": "#8b6c21",
-        "colorWarningText": "#96670c",
-        "colorWarningTextActive": "#9c6404",
+        "colorWarningTextHover": "#8e6d22",
+        "colorWarningText": "#98690c",
+        "colorWarningTextActive": "#9e6604",
         "colorInfoBg": "#e6f4ff",
         "colorInfoBgHover": "#bae0ff",
         "colorInfoBorder": "#91caff",
@@ -4179,8 +4507,8 @@
         "colorInfoTextHover": "#306fbd",
         "colorInfoText": "#1369e2",
         "colorInfoTextActive": "#0958d9",
-        "colorLinkHover": "#3e7c5a",
-        "colorLinkActive": "#0b5735",
+        "colorLinkHover": "#2a8062",
+        "colorLinkActive": "#00523d",
         "blueHover": "#4096ff",
         "blueActive": "#0958d9",
         "purpleHover": "#9254de",
@@ -4252,18 +4580,18 @@
         "colorFillContentHover": "rgba(0,0,0,0.15)",
         "colorFillAlter": "rgba(0,0,0,0.02)",
         "colorBgContainerDisabled": "rgba(0,0,0,0.04)",
-        "colorBorderBg": "#ffffff",
-        "colorSplit": "rgba(5,5,5,0.06)",
+        "colorBorderBg": "#FFFFFF",
+        "colorSplit": "rgba(13,63,97,0.12)",
         "colorTextDisabled": "rgba(0,0,0,0.25)",
-        "colorTextHeading": "rgba(0,0,0,0.88)",
-        "colorTextLabel": "rgba(0,0,0,0.65)",
-        "colorTextDescription": "rgba(0,0,0,0.541)",
+        "colorTextHeading": "#13232B",
+        "colorTextLabel": "#546570",
+        "colorTextDescription": "rgba(0,0,0,0.54)",
         "colorTextLightSolid": "#fff",
         "colorHighlight": "#d54042",
         "colorBgTextHover": "rgba(0,0,0,0.06)",
         "colorBgTextActive": "rgba(0,0,0,0.15)",
-        "colorIcon": "rgba(0,0,0,0.541)",
-        "colorIconHover": "rgba(0,0,0,0.88)",
+        "colorIcon": "rgba(0,0,0,0.54)",
+        "colorIconHover": "#13232B",
         "colorErrorOutline": "rgba(255,38,5,0.06)",
         "colorWarningOutline": "rgba(255,215,5,0.1)",
         "colorErrorAffix": "#d54042",
@@ -4273,11 +4601,11 @@
         "controlOutlineWidth": 2,
         "controlInteractiveSize": 14,
         "controlItemBgHover": "rgba(0,0,0,0.04)",
-        "controlItemBgActive": "#ecefed",
-        "controlItemBgActiveHover": "#e9f0ec",
+        "controlItemBgActive": "#E2F6EE",
+        "controlItemBgActiveHover": "#D3F2E5",
         "controlItemBgActiveDisabled": "rgba(0,0,0,0.15)",
         "controlTmpOutline": "rgba(0,0,0,0.02)",
-        "controlOutline": "rgba(17,55,30,0.08)",
+        "controlOutline": "rgba(13,180,113,0.12)",
         "fontWeightStrong": 600,
         "opacityLoading": 0.65,
         "linkDecoration": "none",
@@ -4348,132 +4676,241 @@
       "algorithms": [
         "darkAlgorithm",
         "compactAlgorithm",
+        "cohesionSurfaceAlgorithm",
         "cohesionAccessibilityAlgorithm"
       ],
       "seed": {
-        "colorPrimary": "#5CB889",
-        "colorLink": "#5CB889"
+        "colorPrimary": "#59DAAC",
+        "colorLink": "#59DAAC"
       },
       "components": {
         "Button": {
-          "primaryColor": "#141414"
+          "primaryShadow": "none",
+          "defaultShadow": "none",
+          "fontWeight": 500,
+          "primaryColor": "#101B20"
+        },
+        "Tabs": {
+          "horizontalItemGutter": 28
         }
       },
+      "surfaceAdjustments": [
+        {
+          "token": "colorText",
+          "official": "rgba(255,255,255,0.85)",
+          "value": "#EDF5F7"
+        },
+        {
+          "token": "colorTextSecondary",
+          "official": "rgba(255,255,255,0.65)",
+          "value": "#A8BAC3"
+        },
+        {
+          "token": "colorBgLayout",
+          "official": "#000000",
+          "value": "#091114"
+        },
+        {
+          "token": "colorBgContainer",
+          "official": "#141414",
+          "value": "#101B20"
+        },
+        {
+          "token": "colorBgElevated",
+          "official": "#1f1f1f",
+          "value": "#19282E"
+        },
+        {
+          "token": "colorBorder",
+          "official": "#424242",
+          "value": "#40545D"
+        },
+        {
+          "token": "colorBorderSecondary",
+          "official": "#303030",
+          "value": "#283B43"
+        },
+        {
+          "token": "colorPrimaryBg",
+          "official": "#294f42",
+          "value": "#103A32"
+        },
+        {
+          "token": "colorPrimaryBgHover",
+          "official": "#336d58",
+          "value": "#12493B"
+        },
+        {
+          "token": "colorBorderBg",
+          "official": "#141414",
+          "value": "#101B20"
+        },
+        {
+          "token": "colorSplit",
+          "official": "rgba(253,253,253,0.12)",
+          "value": "rgba(166,227,251,0.16)"
+        },
+        {
+          "token": "colorTextHeading",
+          "official": "rgba(255,255,255,0.85)",
+          "value": "#EDF5F7"
+        },
+        {
+          "token": "colorTextLabel",
+          "official": "rgba(255,255,255,0.65)",
+          "value": "#A8BAC3"
+        },
+        {
+          "token": "colorIconHover",
+          "official": "rgba(255,255,255,0.85)",
+          "value": "#EDF5F7"
+        },
+        {
+          "token": "colorErrorOutline",
+          "official": "rgba(238,38,56,0.11)",
+          "value": "rgba(128,7,0,0.25)"
+        },
+        {
+          "token": "colorWarningOutline",
+          "official": "rgba(173,107,0,0.15)",
+          "value": "rgba(73,40,0,0.47)"
+        },
+        {
+          "token": "controlItemBgActive",
+          "official": "#294f42",
+          "value": "#103A32"
+        },
+        {
+          "token": "controlItemBgActiveHover",
+          "official": "#336d58",
+          "value": "#12493B"
+        },
+        {
+          "token": "controlOutline",
+          "official": "rgba(101,247,197,0.26)",
+          "value": "rgba(16,248,161,0.14)"
+        }
+      ],
       "accessibilityAdjustments": [
         {
           "token": "colorError",
           "official": "#dc4446",
+          "before": "#dc4446",
           "value": "#d44143"
         },
         {
           "token": "colorTextPlaceholder",
           "official": "rgba(255,255,255,0.25)",
-          "value": "rgba(255,255,255,0.459)"
+          "before": "rgba(255,255,255,0.25)",
+          "value": "rgba(255,255,255,0.472)"
         },
         {
           "token": "colorTextTertiary",
           "official": "rgba(255,255,255,0.45)",
-          "value": "rgba(255,255,255,0.459)"
-        },
-        {
-          "token": "colorPrimaryBg",
-          "official": "#2a4537",
-          "value": "#1f2c25"
+          "before": "rgba(255,255,255,0.45)",
+          "value": "rgba(255,255,255,0.472)"
         },
         {
           "token": "colorPrimaryBgHover",
-          "official": "#345e49",
-          "value": "#1f2c26"
-        },
-        {
-          "token": "colorPrimaryActive",
-          "official": "#437f60",
-          "value": "#51896c"
+          "official": "#336d58",
+          "before": "#12493B",
+          "value": "#12473a"
         },
         {
           "token": "colorPrimaryTextActive",
-          "official": "#437f60",
-          "value": "#6a9a81"
+          "official": "#419577",
+          "before": "#419577",
+          "value": "#7bb6a0"
         },
         {
           "token": "colorSuccessTextActive",
           "official": "#3c8618",
-          "value": "#559636"
+          "before": "#3c8618",
+          "value": "#5f9b41"
         },
         {
           "token": "colorErrorHover",
           "official": "#e86e6b",
+          "before": "#e86e6b",
           "value": "#bb5856"
         },
         {
           "token": "colorErrorText",
           "official": "#dc4446",
-          "value": "#e0595a"
+          "before": "#dc4446",
+          "value": "#e26465"
         },
         {
           "token": "colorErrorTextActive",
           "official": "#ad393a",
-          "value": "#c36e6e"
+          "before": "#ad393a",
+          "value": "#c67676"
         },
         {
           "token": "colorWarningTextActive",
           "official": "#aa7714",
-          "value": "#b08124"
+          "before": "#aa7714",
+          "value": "#b3852c"
+        },
+        {
+          "token": "colorInfoTextHover",
+          "official": "#3c89e8",
+          "before": "#3c89e8",
+          "value": "#448ee9"
         },
         {
           "token": "colorInfoText",
           "official": "#1668dc",
-          "value": "#4486e3"
+          "before": "#1668dc",
+          "value": "#4e8de4"
         },
         {
           "token": "colorInfoTextActive",
           "official": "#1554ad",
-          "value": "#5c88c6"
+          "before": "#1554ad",
+          "value": "#648ec9"
         },
         {
           "token": "colorLinkHover",
-          "official": "#345e49",
-          "value": "#6f8d7e"
+          "official": "#336d58",
+          "before": "#336d58",
+          "value": "#6a9585"
         },
         {
           "token": "colorLinkActive",
-          "official": "#437f60",
-          "value": "#5d9176"
+          "official": "#419577",
+          "before": "#419577",
+          "value": "#4b9b7e"
         },
         {
           "token": "colorTextDescription",
           "official": "rgba(255,255,255,0.45)",
-          "value": "rgba(255,255,255,0.459)"
+          "before": "rgba(255,255,255,0.45)",
+          "value": "rgba(255,255,255,0.472)"
         },
         {
           "token": "colorHighlight",
           "official": "#dc4446",
+          "before": "#dc4446",
           "value": "#d44143"
         },
         {
           "token": "colorIcon",
           "official": "rgba(255,255,255,0.45)",
-          "value": "rgba(255,255,255,0.459)"
+          "before": "rgba(255,255,255,0.45)",
+          "value": "rgba(255,255,255,0.472)"
         },
         {
           "token": "colorErrorAffix",
           "official": "#dc4446",
+          "before": "#dc4446",
           "value": "#d44143"
         },
         {
-          "token": "controlItemBgActive",
-          "official": "#2a4537",
-          "value": "#1f2c25"
-        },
-        {
           "token": "controlItemBgActiveHover",
-          "official": "#345e49",
-          "value": "#1f2c26"
-        },
-        {
-          "token": "controlOutline",
-          "official": "rgba(125,253,187,0.21)",
-          "value": "rgba(120,238,175,0.11)"
+          "official": "#336d58",
+          "before": "#12493B",
+          "value": "#12473a"
         }
       ],
       "tokens": {
@@ -4490,12 +4927,12 @@
         "geekblue": "#2F54EB",
         "gold": "#FAAD14",
         "lime": "#A0D911",
-        "colorPrimary": "#519f77",
+        "colorPrimary": "#4fbc95",
         "colorSuccess": "#49aa19",
         "colorWarning": "#d89614",
         "colorError": "#d44143",
         "colorInfo": "#1668dc",
-        "colorLink": "#519f77",
+        "colorLink": "#4fbc95",
         "colorTextBase": "#fff",
         "colorBgBase": "#000",
         "fontFamily": "-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial,\n'Noto Sans', sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol',\n'Noto Color Emoji'",
@@ -4524,7 +4961,7 @@
         "wireframe": false,
         "focusOutline": true,
         "motion": true,
-        "colorTextPlaceholder": "rgba(255,255,255,0.459)",
+        "colorTextPlaceholder": "rgba(255,255,255,0.472)",
         "blue-1": "#111a2c",
         "blue1": "#111a2c",
         "blue-2": "#112545",
@@ -4786,9 +5223,9 @@
         "lime-10": "#f0fab5",
         "lime10": "#f0fab5",
         "colorShadow": "rgba(255, 255, 255, 0.2)",
-        "colorText": "rgba(255,255,255,0.85)",
-        "colorTextSecondary": "rgba(255,255,255,0.65)",
-        "colorTextTertiary": "rgba(255,255,255,0.459)",
+        "colorText": "#EDF5F7",
+        "colorTextSecondary": "#A8BAC3",
+        "colorTextTertiary": "rgba(255,255,255,0.472)",
         "colorTextQuaternary": "rgba(255,255,255,0.25)",
         "colorFill": "rgba(255,255,255,0.18)",
         "colorFillSecondary": "rgba(255,255,255,0.12)",
@@ -4797,23 +5234,23 @@
         "colorBgSolid": "rgba(255,255,255,0.95)",
         "colorBgSolidHover": "rgb(255,255,255)",
         "colorBgSolidActive": "rgba(255,255,255,0.9)",
-        "colorBgLayout": "#000000",
-        "colorBgContainer": "#141414",
-        "colorBgElevated": "#1f1f1f",
+        "colorBgLayout": "#091114",
+        "colorBgContainer": "#101B20",
+        "colorBgElevated": "#19282E",
         "colorBgSpotlight": "#424242",
         "colorBgBlur": "rgba(255,255,255,0.04)",
-        "colorBorder": "#424242",
+        "colorBorder": "#40545D",
         "colorBorderDisabled": "#424242",
-        "colorBorderSecondary": "#303030",
-        "colorPrimaryBg": "#1f2c25",
-        "colorPrimaryBgHover": "#1f2c26",
-        "colorPrimaryBorder": "#2a4537",
-        "colorPrimaryBorderHover": "#345e49",
-        "colorPrimaryHover": "#77b292",
-        "colorPrimaryActive": "#51896c",
-        "colorPrimaryTextHover": "#77b292",
-        "colorPrimaryText": "#519f77",
-        "colorPrimaryTextActive": "#6a9a81",
+        "colorBorderSecondary": "#283B43",
+        "colorPrimaryBg": "#103A32",
+        "colorPrimaryBgHover": "#12473a",
+        "colorPrimaryBorder": "#294f42",
+        "colorPrimaryBorderHover": "#336d58",
+        "colorPrimaryHover": "#78d1af",
+        "colorPrimaryActive": "#419577",
+        "colorPrimaryTextHover": "#78d1af",
+        "colorPrimaryText": "#4fbc95",
+        "colorPrimaryTextActive": "#7bb6a0",
         "colorSuccessBg": "#162312",
         "colorSuccessBgHover": "#1d3712",
         "colorSuccessBorder": "#274916",
@@ -4822,7 +5259,7 @@
         "colorSuccessActive": "#3c8618",
         "colorSuccessTextHover": "#6abe39",
         "colorSuccessText": "#49aa19",
-        "colorSuccessTextActive": "#559636",
+        "colorSuccessTextActive": "#5f9b41",
         "colorErrorBg": "#2c1618",
         "colorErrorBgHover": "#451d1f",
         "colorErrorBgFilledHover": "#441e1f",
@@ -4832,8 +5269,8 @@
         "colorErrorHover": "#bb5856",
         "colorErrorActive": "#ad393a",
         "colorErrorTextHover": "#e86e6b",
-        "colorErrorText": "#e0595a",
-        "colorErrorTextActive": "#c36e6e",
+        "colorErrorText": "#e26465",
+        "colorErrorTextActive": "#c67676",
         "colorWarningBg": "#2b2111",
         "colorWarningBgHover": "#443111",
         "colorWarningBorder": "#594214",
@@ -4842,18 +5279,18 @@
         "colorWarningActive": "#aa7714",
         "colorWarningTextHover": "#e8b339",
         "colorWarningText": "#d89614",
-        "colorWarningTextActive": "#b08124",
+        "colorWarningTextActive": "#b3852c",
         "colorInfoBg": "#111a2c",
         "colorInfoBgHover": "#112545",
         "colorInfoBorder": "#15325b",
         "colorInfoBorderHover": "#15417e",
         "colorInfoHover": "#15417e",
         "colorInfoActive": "#1554ad",
-        "colorInfoTextHover": "#3c89e8",
-        "colorInfoText": "#4486e3",
-        "colorInfoTextActive": "#5c88c6",
-        "colorLinkHover": "#6f8d7e",
-        "colorLinkActive": "#5d9176",
+        "colorInfoTextHover": "#448ee9",
+        "colorInfoText": "#4e8de4",
+        "colorInfoTextActive": "#648ec9",
+        "colorLinkHover": "#6a9585",
+        "colorLinkActive": "#4b9b7e",
         "blueHover": "#1554ad",
         "blueActive": "#3c89e8",
         "purpleHover": "#51258f",
@@ -4925,20 +5362,20 @@
         "colorFillContentHover": "rgba(255,255,255,0.18)",
         "colorFillAlter": "rgba(255,255,255,0.04)",
         "colorBgContainerDisabled": "rgba(255,255,255,0.08)",
-        "colorBorderBg": "#141414",
-        "colorSplit": "rgba(253,253,253,0.12)",
+        "colorBorderBg": "#101B20",
+        "colorSplit": "rgba(166,227,251,0.16)",
         "colorTextDisabled": "rgba(255,255,255,0.25)",
-        "colorTextHeading": "rgba(255,255,255,0.85)",
-        "colorTextLabel": "rgba(255,255,255,0.65)",
-        "colorTextDescription": "rgba(255,255,255,0.459)",
+        "colorTextHeading": "#EDF5F7",
+        "colorTextLabel": "#A8BAC3",
+        "colorTextDescription": "rgba(255,255,255,0.472)",
         "colorTextLightSolid": "#fff",
         "colorHighlight": "#d44143",
         "colorBgTextHover": "rgba(255,255,255,0.12)",
         "colorBgTextActive": "rgba(255,255,255,0.18)",
-        "colorIcon": "rgba(255,255,255,0.459)",
-        "colorIconHover": "rgba(255,255,255,0.85)",
-        "colorErrorOutline": "rgba(238,38,56,0.11)",
-        "colorWarningOutline": "rgba(173,107,0,0.15)",
+        "colorIcon": "rgba(255,255,255,0.472)",
+        "colorIconHover": "#EDF5F7",
+        "colorErrorOutline": "rgba(128,7,0,0.25)",
+        "colorWarningOutline": "rgba(73,40,0,0.47)",
         "colorErrorAffix": "#d44143",
         "colorWarningAffix": "#d89614",
         "fontSizeIcon": 10,
@@ -4946,11 +5383,11 @@
         "controlOutlineWidth": 2,
         "controlInteractiveSize": 14,
         "controlItemBgHover": "rgba(255,255,255,0.08)",
-        "controlItemBgActive": "#1f2c25",
-        "controlItemBgActiveHover": "#1f2c26",
+        "controlItemBgActive": "#103A32",
+        "controlItemBgActiveHover": "#12473a",
         "controlItemBgActiveDisabled": "rgba(255,255,255,0.18)",
         "controlTmpOutline": "rgba(255,255,255,0.04)",
-        "controlOutline": "rgba(120,238,175,0.11)",
+        "controlOutline": "rgba(16,248,161,0.14)",
         "fontWeightStrong": 600,
         "opacityLoading": 0.65,
         "linkDecoration": "none",
@@ -5293,15 +5730,15 @@
         "$type": "color"
       },
       "50": {
-        "$value": "#f5f5f5",
+        "$value": "#F6F8FA",
         "$type": "color"
       },
       "100": {
-        "$value": "#f0f0f0",
+        "$value": "#E2E8EC",
         "$type": "color"
       },
       "200": {
-        "$value": "#d9d9d9",
+        "$value": "#CDD6DC",
         "$type": "color"
       },
       "300": {
@@ -5309,23 +5746,23 @@
         "$type": "color"
       },
       "400": {
-        "$value": "rgba(0,0,0,0.541)",
+        "$value": "rgba(0,0,0,0.54)",
         "$type": "color"
       },
       "500": {
-        "$value": "rgba(0,0,0,0.65)",
+        "$value": "#546570",
         "$type": "color"
       },
       "600": {
-        "$value": "rgba(0,0,0,0.65)",
+        "$value": "#546570",
         "$type": "color"
       },
       "700": {
-        "$value": "rgba(0,0,0,0.88)",
+        "$value": "#13232B",
         "$type": "color"
       },
       "800": {
-        "$value": "rgba(0,0,0,0.88)",
+        "$value": "#13232B",
         "$type": "color"
       },
       "900": {
@@ -5945,12 +6382,12 @@
         "--ant-token-geekblue": "#2F54EB",
         "--ant-token-gold": "#FAAD14",
         "--ant-token-lime": "#A0D911",
-        "--ant-token-color-primary": "#167c4b",
+        "--ant-token-color-primary": "#007957",
         "--ant-token-color-success": "#52c41a",
         "--ant-token-color-warning": "#faad14",
         "--ant-token-color-error": "#d54042",
         "--ant-token-color-info": "#1677ff",
-        "--ant-token-color-link": "#167c4b",
+        "--ant-token-color-link": "#007957",
         "--ant-token-color-text-base": "#000",
         "--ant-token-color-bg-base": "#fff",
         "--ant-token-font-family": "-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, 'Noto Sans', sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji'",
@@ -5979,7 +6416,7 @@
         "--ant-token-wireframe": "0",
         "--ant-token-focus-outline": "1",
         "--ant-token-motion": "1",
-        "--ant-token-color-text-placeholder": "rgba(0,0,0,0.541)",
+        "--ant-token-color-text-placeholder": "rgba(0,0,0,0.54)",
         "--ant-token-blue-1": "#e6f4ff",
         "--ant-token-blue1": "#e6f4ff",
         "--ant-token-blue-2": "#bae0ff",
@@ -6241,9 +6678,9 @@
         "--ant-token-lime-10": "#254000",
         "--ant-token-lime10": "#254000",
         "--ant-token-color-shadow": "#000",
-        "--ant-token-color-text": "rgba(0,0,0,0.88)",
-        "--ant-token-color-text-secondary": "rgba(0,0,0,0.65)",
-        "--ant-token-color-text-tertiary": "rgba(0,0,0,0.541)",
+        "--ant-token-color-text": "#13232B",
+        "--ant-token-color-text-secondary": "#546570",
+        "--ant-token-color-text-tertiary": "rgba(0,0,0,0.54)",
         "--ant-token-color-text-quaternary": "rgba(0,0,0,0.25)",
         "--ant-token-color-fill": "rgba(0,0,0,0.15)",
         "--ant-token-color-fill-secondary": "rgba(0,0,0,0.06)",
@@ -6252,32 +6689,32 @@
         "--ant-token-color-bg-solid": "rgb(0,0,0)",
         "--ant-token-color-bg-solid-hover": "rgba(0,0,0,0.75)",
         "--ant-token-color-bg-solid-active": "rgba(0,0,0,0.95)",
-        "--ant-token-color-bg-layout": "#f5f5f5",
-        "--ant-token-color-bg-container": "#ffffff",
-        "--ant-token-color-bg-elevated": "#ffffff",
+        "--ant-token-color-bg-layout": "#F6F8FA",
+        "--ant-token-color-bg-container": "#FFFFFF",
+        "--ant-token-color-bg-elevated": "#FFFFFF",
         "--ant-token-color-bg-spotlight": "rgba(0,0,0,0.85)",
         "--ant-token-color-bg-blur": "transparent",
-        "--ant-token-color-border": "#d9d9d9",
+        "--ant-token-color-border": "#CDD6DC",
         "--ant-token-color-border-disabled": "#d9d9d9",
-        "--ant-token-color-border-secondary": "#f0f0f0",
-        "--ant-token-color-primary-bg": "#ecefed",
-        "--ant-token-color-primary-bg-hover": "#e9f0ec",
-        "--ant-token-color-primary-border": "#6ca383",
-        "--ant-token-color-primary-border-hover": "#4b966d",
-        "--ant-token-color-primary-hover": "#2d8558",
-        "--ant-token-color-primary-active": "#0b5735",
-        "--ant-token-color-primary-text-hover": "#297a51",
-        "--ant-token-color-primary-text": "#167c4b",
-        "--ant-token-color-primary-text-active": "#0b5735",
+        "--ant-token-color-border-secondary": "#E2E8EC",
+        "--ant-token-color-primary-bg": "#E2F6EE",
+        "--ant-token-color-primary-bg-hover": "#D3F2E5",
+        "--ant-token-color-primary-border": "#4c9e7f",
+        "--ant-token-color-primary-border-hover": "#2f916f",
+        "--ant-token-color-primary-hover": "#158561",
+        "--ant-token-color-primary-active": "#00523d",
+        "--ant-token-color-primary-text-hover": "#137858",
+        "--ant-token-color-primary-text": "#007957",
+        "--ant-token-color-primary-text-active": "#00523d",
         "--ant-token-color-success-bg": "#f6ffed",
         "--ant-token-color-success-bg-hover": "#d9f7be",
         "--ant-token-color-success-border": "#b7eb8f",
         "--ant-token-color-success-border-hover": "#95de64",
         "--ant-token-color-success-hover": "#95de64",
         "--ant-token-color-success-active": "#389e0d",
-        "--ant-token-color-success-text-hover": "#457e25",
-        "--ant-token-color-success-text": "#368011",
-        "--ant-token-color-success-text-active": "#2e810b",
+        "--ant-token-color-success-text-hover": "#467f25",
+        "--ant-token-color-success-text": "#378211",
+        "--ant-token-color-success-text-active": "#2f830b",
         "--ant-token-color-error-bg": "#fff2f0",
         "--ant-token-color-error-bg-hover": "#fff1f0",
         "--ant-token-color-error-bg-filled-hover": "#ffdfdc",
@@ -6295,9 +6732,9 @@
         "--ant-token-color-warning-border-hover": "#ffd666",
         "--ant-token-color-warning-hover": "#ffd666",
         "--ant-token-color-warning-active": "#d48806",
-        "--ant-token-color-warning-text-hover": "#8b6c21",
-        "--ant-token-color-warning-text": "#96670c",
-        "--ant-token-color-warning-text-active": "#9c6404",
+        "--ant-token-color-warning-text-hover": "#8e6d22",
+        "--ant-token-color-warning-text": "#98690c",
+        "--ant-token-color-warning-text-active": "#9e6604",
         "--ant-token-color-info-bg": "#e6f4ff",
         "--ant-token-color-info-bg-hover": "#bae0ff",
         "--ant-token-color-info-border": "#91caff",
@@ -6307,8 +6744,8 @@
         "--ant-token-color-info-text-hover": "#306fbd",
         "--ant-token-color-info-text": "#1369e2",
         "--ant-token-color-info-text-active": "#0958d9",
-        "--ant-token-color-link-hover": "#3e7c5a",
-        "--ant-token-color-link-active": "#0b5735",
+        "--ant-token-color-link-hover": "#2a8062",
+        "--ant-token-color-link-active": "#00523d",
         "--ant-token-blue-hover": "#4096ff",
         "--ant-token-blue-active": "#0958d9",
         "--ant-token-purple-hover": "#9254de",
@@ -6380,18 +6817,18 @@
         "--ant-token-color-fill-content-hover": "rgba(0,0,0,0.15)",
         "--ant-token-color-fill-alter": "rgba(0,0,0,0.02)",
         "--ant-token-color-bg-container-disabled": "rgba(0,0,0,0.04)",
-        "--ant-token-color-border-bg": "#ffffff",
-        "--ant-token-color-split": "rgba(5,5,5,0.06)",
+        "--ant-token-color-border-bg": "#FFFFFF",
+        "--ant-token-color-split": "rgba(13,63,97,0.12)",
         "--ant-token-color-text-disabled": "rgba(0,0,0,0.25)",
-        "--ant-token-color-text-heading": "rgba(0,0,0,0.88)",
-        "--ant-token-color-text-label": "rgba(0,0,0,0.65)",
-        "--ant-token-color-text-description": "rgba(0,0,0,0.541)",
+        "--ant-token-color-text-heading": "#13232B",
+        "--ant-token-color-text-label": "#546570",
+        "--ant-token-color-text-description": "rgba(0,0,0,0.54)",
         "--ant-token-color-text-light-solid": "#fff",
         "--ant-token-color-highlight": "#d54042",
         "--ant-token-color-bg-text-hover": "rgba(0,0,0,0.06)",
         "--ant-token-color-bg-text-active": "rgba(0,0,0,0.15)",
-        "--ant-token-color-icon": "rgba(0,0,0,0.541)",
-        "--ant-token-color-icon-hover": "rgba(0,0,0,0.88)",
+        "--ant-token-color-icon": "rgba(0,0,0,0.54)",
+        "--ant-token-color-icon-hover": "#13232B",
         "--ant-token-color-error-outline": "rgba(255,38,5,0.06)",
         "--ant-token-color-warning-outline": "rgba(255,215,5,0.1)",
         "--ant-token-color-error-affix": "#d54042",
@@ -6401,11 +6838,11 @@
         "--ant-token-control-outline-width": "2px",
         "--ant-token-control-interactive-size": "16px",
         "--ant-token-control-item-bg-hover": "rgba(0,0,0,0.04)",
-        "--ant-token-control-item-bg-active": "#ecefed",
-        "--ant-token-control-item-bg-active-hover": "#e9f0ec",
+        "--ant-token-control-item-bg-active": "#E2F6EE",
+        "--ant-token-control-item-bg-active-hover": "#D3F2E5",
         "--ant-token-control-item-bg-active-disabled": "rgba(0,0,0,0.15)",
         "--ant-token-control-tmp-outline": "rgba(0,0,0,0.02)",
-        "--ant-token-control-outline": "rgba(17,55,30,0.08)",
+        "--ant-token-control-outline": "rgba(13,180,113,0.12)",
         "--ant-token-font-weight-strong": "600",
         "--ant-token-opacity-loading": "0.65",
         "--ant-token-link-decoration": "none",
@@ -6484,12 +6921,12 @@
         "--ant-token-geekblue": "#2F54EB",
         "--ant-token-gold": "#FAAD14",
         "--ant-token-lime": "#A0D911",
-        "--ant-token-color-primary": "#519f77",
+        "--ant-token-color-primary": "#4fbc95",
         "--ant-token-color-success": "#49aa19",
         "--ant-token-color-warning": "#d89614",
         "--ant-token-color-error": "#d44143",
         "--ant-token-color-info": "#1668dc",
-        "--ant-token-color-link": "#519f77",
+        "--ant-token-color-link": "#4fbc95",
         "--ant-token-color-text-base": "#fff",
         "--ant-token-color-bg-base": "#000",
         "--ant-token-font-family": "-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, 'Noto Sans', sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji'",
@@ -6518,7 +6955,7 @@
         "--ant-token-wireframe": "0",
         "--ant-token-focus-outline": "1",
         "--ant-token-motion": "1",
-        "--ant-token-color-text-placeholder": "rgba(255,255,255,0.459)",
+        "--ant-token-color-text-placeholder": "rgba(255,255,255,0.472)",
         "--ant-token-blue-1": "#111a2c",
         "--ant-token-blue1": "#111a2c",
         "--ant-token-blue-2": "#112545",
@@ -6780,9 +7217,9 @@
         "--ant-token-lime-10": "#f0fab5",
         "--ant-token-lime10": "#f0fab5",
         "--ant-token-color-shadow": "rgba(255, 255, 255, 0.2)",
-        "--ant-token-color-text": "rgba(255,255,255,0.85)",
-        "--ant-token-color-text-secondary": "rgba(255,255,255,0.65)",
-        "--ant-token-color-text-tertiary": "rgba(255,255,255,0.459)",
+        "--ant-token-color-text": "#EDF5F7",
+        "--ant-token-color-text-secondary": "#A8BAC3",
+        "--ant-token-color-text-tertiary": "rgba(255,255,255,0.472)",
         "--ant-token-color-text-quaternary": "rgba(255,255,255,0.25)",
         "--ant-token-color-fill": "rgba(255,255,255,0.18)",
         "--ant-token-color-fill-secondary": "rgba(255,255,255,0.12)",
@@ -6791,23 +7228,23 @@
         "--ant-token-color-bg-solid": "rgba(255,255,255,0.95)",
         "--ant-token-color-bg-solid-hover": "rgb(255,255,255)",
         "--ant-token-color-bg-solid-active": "rgba(255,255,255,0.9)",
-        "--ant-token-color-bg-layout": "#000000",
-        "--ant-token-color-bg-container": "#141414",
-        "--ant-token-color-bg-elevated": "#1f1f1f",
+        "--ant-token-color-bg-layout": "#091114",
+        "--ant-token-color-bg-container": "#101B20",
+        "--ant-token-color-bg-elevated": "#19282E",
         "--ant-token-color-bg-spotlight": "#424242",
         "--ant-token-color-bg-blur": "rgba(255,255,255,0.04)",
-        "--ant-token-color-border": "#424242",
+        "--ant-token-color-border": "#40545D",
         "--ant-token-color-border-disabled": "#424242",
-        "--ant-token-color-border-secondary": "#303030",
-        "--ant-token-color-primary-bg": "#1f2c25",
-        "--ant-token-color-primary-bg-hover": "#1f2c26",
-        "--ant-token-color-primary-border": "#2a4537",
-        "--ant-token-color-primary-border-hover": "#345e49",
-        "--ant-token-color-primary-hover": "#77b292",
-        "--ant-token-color-primary-active": "#51896c",
-        "--ant-token-color-primary-text-hover": "#77b292",
-        "--ant-token-color-primary-text": "#519f77",
-        "--ant-token-color-primary-text-active": "#6a9a81",
+        "--ant-token-color-border-secondary": "#283B43",
+        "--ant-token-color-primary-bg": "#103A32",
+        "--ant-token-color-primary-bg-hover": "#12473a",
+        "--ant-token-color-primary-border": "#294f42",
+        "--ant-token-color-primary-border-hover": "#336d58",
+        "--ant-token-color-primary-hover": "#78d1af",
+        "--ant-token-color-primary-active": "#419577",
+        "--ant-token-color-primary-text-hover": "#78d1af",
+        "--ant-token-color-primary-text": "#4fbc95",
+        "--ant-token-color-primary-text-active": "#7bb6a0",
         "--ant-token-color-success-bg": "#162312",
         "--ant-token-color-success-bg-hover": "#1d3712",
         "--ant-token-color-success-border": "#274916",
@@ -6816,7 +7253,7 @@
         "--ant-token-color-success-active": "#3c8618",
         "--ant-token-color-success-text-hover": "#6abe39",
         "--ant-token-color-success-text": "#49aa19",
-        "--ant-token-color-success-text-active": "#559636",
+        "--ant-token-color-success-text-active": "#5f9b41",
         "--ant-token-color-error-bg": "#2c1618",
         "--ant-token-color-error-bg-hover": "#451d1f",
         "--ant-token-color-error-bg-filled-hover": "#441e1f",
@@ -6826,8 +7263,8 @@
         "--ant-token-color-error-hover": "#bb5856",
         "--ant-token-color-error-active": "#ad393a",
         "--ant-token-color-error-text-hover": "#e86e6b",
-        "--ant-token-color-error-text": "#e0595a",
-        "--ant-token-color-error-text-active": "#c36e6e",
+        "--ant-token-color-error-text": "#e26465",
+        "--ant-token-color-error-text-active": "#c67676",
         "--ant-token-color-warning-bg": "#2b2111",
         "--ant-token-color-warning-bg-hover": "#443111",
         "--ant-token-color-warning-border": "#594214",
@@ -6836,18 +7273,18 @@
         "--ant-token-color-warning-active": "#aa7714",
         "--ant-token-color-warning-text-hover": "#e8b339",
         "--ant-token-color-warning-text": "#d89614",
-        "--ant-token-color-warning-text-active": "#b08124",
+        "--ant-token-color-warning-text-active": "#b3852c",
         "--ant-token-color-info-bg": "#111a2c",
         "--ant-token-color-info-bg-hover": "#112545",
         "--ant-token-color-info-border": "#15325b",
         "--ant-token-color-info-border-hover": "#15417e",
         "--ant-token-color-info-hover": "#15417e",
         "--ant-token-color-info-active": "#1554ad",
-        "--ant-token-color-info-text-hover": "#3c89e8",
-        "--ant-token-color-info-text": "#4486e3",
-        "--ant-token-color-info-text-active": "#5c88c6",
-        "--ant-token-color-link-hover": "#6f8d7e",
-        "--ant-token-color-link-active": "#5d9176",
+        "--ant-token-color-info-text-hover": "#448ee9",
+        "--ant-token-color-info-text": "#4e8de4",
+        "--ant-token-color-info-text-active": "#648ec9",
+        "--ant-token-color-link-hover": "#6a9585",
+        "--ant-token-color-link-active": "#4b9b7e",
         "--ant-token-blue-hover": "#1554ad",
         "--ant-token-blue-active": "#3c89e8",
         "--ant-token-purple-hover": "#51258f",
@@ -6919,20 +7356,20 @@
         "--ant-token-color-fill-content-hover": "rgba(255,255,255,0.18)",
         "--ant-token-color-fill-alter": "rgba(255,255,255,0.04)",
         "--ant-token-color-bg-container-disabled": "rgba(255,255,255,0.08)",
-        "--ant-token-color-border-bg": "#141414",
-        "--ant-token-color-split": "rgba(253,253,253,0.12)",
+        "--ant-token-color-border-bg": "#101B20",
+        "--ant-token-color-split": "rgba(166,227,251,0.16)",
         "--ant-token-color-text-disabled": "rgba(255,255,255,0.25)",
-        "--ant-token-color-text-heading": "rgba(255,255,255,0.85)",
-        "--ant-token-color-text-label": "rgba(255,255,255,0.65)",
-        "--ant-token-color-text-description": "rgba(255,255,255,0.459)",
+        "--ant-token-color-text-heading": "#EDF5F7",
+        "--ant-token-color-text-label": "#A8BAC3",
+        "--ant-token-color-text-description": "rgba(255,255,255,0.472)",
         "--ant-token-color-text-light-solid": "#fff",
         "--ant-token-color-highlight": "#d44143",
         "--ant-token-color-bg-text-hover": "rgba(255,255,255,0.12)",
         "--ant-token-color-bg-text-active": "rgba(255,255,255,0.18)",
-        "--ant-token-color-icon": "rgba(255,255,255,0.459)",
-        "--ant-token-color-icon-hover": "rgba(255,255,255,0.85)",
-        "--ant-token-color-error-outline": "rgba(238,38,56,0.11)",
-        "--ant-token-color-warning-outline": "rgba(173,107,0,0.15)",
+        "--ant-token-color-icon": "rgba(255,255,255,0.472)",
+        "--ant-token-color-icon-hover": "#EDF5F7",
+        "--ant-token-color-error-outline": "rgba(128,7,0,0.25)",
+        "--ant-token-color-warning-outline": "rgba(73,40,0,0.47)",
         "--ant-token-color-error-affix": "#d44143",
         "--ant-token-color-warning-affix": "#d89614",
         "--ant-token-font-size-icon": "12px",
@@ -6940,11 +7377,11 @@
         "--ant-token-control-outline-width": "2px",
         "--ant-token-control-interactive-size": "16px",
         "--ant-token-control-item-bg-hover": "rgba(255,255,255,0.08)",
-        "--ant-token-control-item-bg-active": "#1f2c25",
-        "--ant-token-control-item-bg-active-hover": "#1f2c26",
+        "--ant-token-control-item-bg-active": "#103A32",
+        "--ant-token-control-item-bg-active-hover": "#12473a",
         "--ant-token-control-item-bg-active-disabled": "rgba(255,255,255,0.18)",
         "--ant-token-control-tmp-outline": "rgba(255,255,255,0.04)",
-        "--ant-token-control-outline": "rgba(120,238,175,0.11)",
+        "--ant-token-control-outline": "rgba(16,248,161,0.14)",
         "--ant-token-font-weight-strong": "600",
         "--ant-token-opacity-loading": "0.65",
         "--ant-token-link-decoration": "none",
@@ -7023,12 +7460,12 @@
         "--ant-token-geekblue": "#2F54EB",
         "--ant-token-gold": "#FAAD14",
         "--ant-token-lime": "#A0D911",
-        "--ant-token-color-primary": "#167c4b",
+        "--ant-token-color-primary": "#007957",
         "--ant-token-color-success": "#52c41a",
         "--ant-token-color-warning": "#faad14",
         "--ant-token-color-error": "#d54042",
         "--ant-token-color-info": "#1677ff",
-        "--ant-token-color-link": "#167c4b",
+        "--ant-token-color-link": "#007957",
         "--ant-token-color-text-base": "#000",
         "--ant-token-color-bg-base": "#fff",
         "--ant-token-font-family": "-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, 'Noto Sans', sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji'",
@@ -7057,7 +7494,7 @@
         "--ant-token-wireframe": "0",
         "--ant-token-focus-outline": "1",
         "--ant-token-motion": "1",
-        "--ant-token-color-text-placeholder": "rgba(0,0,0,0.541)",
+        "--ant-token-color-text-placeholder": "rgba(0,0,0,0.54)",
         "--ant-token-blue-1": "#e6f4ff",
         "--ant-token-blue1": "#e6f4ff",
         "--ant-token-blue-2": "#bae0ff",
@@ -7319,9 +7756,9 @@
         "--ant-token-lime-10": "#254000",
         "--ant-token-lime10": "#254000",
         "--ant-token-color-shadow": "#000",
-        "--ant-token-color-text": "rgba(0,0,0,0.88)",
-        "--ant-token-color-text-secondary": "rgba(0,0,0,0.65)",
-        "--ant-token-color-text-tertiary": "rgba(0,0,0,0.541)",
+        "--ant-token-color-text": "#13232B",
+        "--ant-token-color-text-secondary": "#546570",
+        "--ant-token-color-text-tertiary": "rgba(0,0,0,0.54)",
         "--ant-token-color-text-quaternary": "rgba(0,0,0,0.25)",
         "--ant-token-color-fill": "rgba(0,0,0,0.15)",
         "--ant-token-color-fill-secondary": "rgba(0,0,0,0.06)",
@@ -7330,32 +7767,32 @@
         "--ant-token-color-bg-solid": "rgb(0,0,0)",
         "--ant-token-color-bg-solid-hover": "rgba(0,0,0,0.75)",
         "--ant-token-color-bg-solid-active": "rgba(0,0,0,0.95)",
-        "--ant-token-color-bg-layout": "#f5f5f5",
-        "--ant-token-color-bg-container": "#ffffff",
-        "--ant-token-color-bg-elevated": "#ffffff",
+        "--ant-token-color-bg-layout": "#F6F8FA",
+        "--ant-token-color-bg-container": "#FFFFFF",
+        "--ant-token-color-bg-elevated": "#FFFFFF",
         "--ant-token-color-bg-spotlight": "rgba(0,0,0,0.85)",
         "--ant-token-color-bg-blur": "transparent",
-        "--ant-token-color-border": "#d9d9d9",
+        "--ant-token-color-border": "#CDD6DC",
         "--ant-token-color-border-disabled": "#d9d9d9",
-        "--ant-token-color-border-secondary": "#f0f0f0",
-        "--ant-token-color-primary-bg": "#ecefed",
-        "--ant-token-color-primary-bg-hover": "#e9f0ec",
-        "--ant-token-color-primary-border": "#6ca383",
-        "--ant-token-color-primary-border-hover": "#4b966d",
-        "--ant-token-color-primary-hover": "#2d8558",
-        "--ant-token-color-primary-active": "#0b5735",
-        "--ant-token-color-primary-text-hover": "#297a51",
-        "--ant-token-color-primary-text": "#167c4b",
-        "--ant-token-color-primary-text-active": "#0b5735",
+        "--ant-token-color-border-secondary": "#E2E8EC",
+        "--ant-token-color-primary-bg": "#E2F6EE",
+        "--ant-token-color-primary-bg-hover": "#D3F2E5",
+        "--ant-token-color-primary-border": "#4c9e7f",
+        "--ant-token-color-primary-border-hover": "#2f916f",
+        "--ant-token-color-primary-hover": "#158561",
+        "--ant-token-color-primary-active": "#00523d",
+        "--ant-token-color-primary-text-hover": "#137858",
+        "--ant-token-color-primary-text": "#007957",
+        "--ant-token-color-primary-text-active": "#00523d",
         "--ant-token-color-success-bg": "#f6ffed",
         "--ant-token-color-success-bg-hover": "#d9f7be",
         "--ant-token-color-success-border": "#b7eb8f",
         "--ant-token-color-success-border-hover": "#95de64",
         "--ant-token-color-success-hover": "#95de64",
         "--ant-token-color-success-active": "#389e0d",
-        "--ant-token-color-success-text-hover": "#457e25",
-        "--ant-token-color-success-text": "#368011",
-        "--ant-token-color-success-text-active": "#2e810b",
+        "--ant-token-color-success-text-hover": "#467f25",
+        "--ant-token-color-success-text": "#378211",
+        "--ant-token-color-success-text-active": "#2f830b",
         "--ant-token-color-error-bg": "#fff2f0",
         "--ant-token-color-error-bg-hover": "#fff1f0",
         "--ant-token-color-error-bg-filled-hover": "#ffdfdc",
@@ -7373,9 +7810,9 @@
         "--ant-token-color-warning-border-hover": "#ffd666",
         "--ant-token-color-warning-hover": "#ffd666",
         "--ant-token-color-warning-active": "#d48806",
-        "--ant-token-color-warning-text-hover": "#8b6c21",
-        "--ant-token-color-warning-text": "#96670c",
-        "--ant-token-color-warning-text-active": "#9c6404",
+        "--ant-token-color-warning-text-hover": "#8e6d22",
+        "--ant-token-color-warning-text": "#98690c",
+        "--ant-token-color-warning-text-active": "#9e6604",
         "--ant-token-color-info-bg": "#e6f4ff",
         "--ant-token-color-info-bg-hover": "#bae0ff",
         "--ant-token-color-info-border": "#91caff",
@@ -7385,8 +7822,8 @@
         "--ant-token-color-info-text-hover": "#306fbd",
         "--ant-token-color-info-text": "#1369e2",
         "--ant-token-color-info-text-active": "#0958d9",
-        "--ant-token-color-link-hover": "#3e7c5a",
-        "--ant-token-color-link-active": "#0b5735",
+        "--ant-token-color-link-hover": "#2a8062",
+        "--ant-token-color-link-active": "#00523d",
         "--ant-token-blue-hover": "#4096ff",
         "--ant-token-blue-active": "#0958d9",
         "--ant-token-purple-hover": "#9254de",
@@ -7458,18 +7895,18 @@
         "--ant-token-color-fill-content-hover": "rgba(0,0,0,0.15)",
         "--ant-token-color-fill-alter": "rgba(0,0,0,0.02)",
         "--ant-token-color-bg-container-disabled": "rgba(0,0,0,0.04)",
-        "--ant-token-color-border-bg": "#ffffff",
-        "--ant-token-color-split": "rgba(5,5,5,0.06)",
+        "--ant-token-color-border-bg": "#FFFFFF",
+        "--ant-token-color-split": "rgba(13,63,97,0.12)",
         "--ant-token-color-text-disabled": "rgba(0,0,0,0.25)",
-        "--ant-token-color-text-heading": "rgba(0,0,0,0.88)",
-        "--ant-token-color-text-label": "rgba(0,0,0,0.65)",
-        "--ant-token-color-text-description": "rgba(0,0,0,0.541)",
+        "--ant-token-color-text-heading": "#13232B",
+        "--ant-token-color-text-label": "#546570",
+        "--ant-token-color-text-description": "rgba(0,0,0,0.54)",
         "--ant-token-color-text-light-solid": "#fff",
         "--ant-token-color-highlight": "#d54042",
         "--ant-token-color-bg-text-hover": "rgba(0,0,0,0.06)",
         "--ant-token-color-bg-text-active": "rgba(0,0,0,0.15)",
-        "--ant-token-color-icon": "rgba(0,0,0,0.541)",
-        "--ant-token-color-icon-hover": "rgba(0,0,0,0.88)",
+        "--ant-token-color-icon": "rgba(0,0,0,0.54)",
+        "--ant-token-color-icon-hover": "#13232B",
         "--ant-token-color-error-outline": "rgba(255,38,5,0.06)",
         "--ant-token-color-warning-outline": "rgba(255,215,5,0.1)",
         "--ant-token-color-error-affix": "#d54042",
@@ -7479,11 +7916,11 @@
         "--ant-token-control-outline-width": "2px",
         "--ant-token-control-interactive-size": "14px",
         "--ant-token-control-item-bg-hover": "rgba(0,0,0,0.04)",
-        "--ant-token-control-item-bg-active": "#ecefed",
-        "--ant-token-control-item-bg-active-hover": "#e9f0ec",
+        "--ant-token-control-item-bg-active": "#E2F6EE",
+        "--ant-token-control-item-bg-active-hover": "#D3F2E5",
         "--ant-token-control-item-bg-active-disabled": "rgba(0,0,0,0.15)",
         "--ant-token-control-tmp-outline": "rgba(0,0,0,0.02)",
-        "--ant-token-control-outline": "rgba(17,55,30,0.08)",
+        "--ant-token-control-outline": "rgba(13,180,113,0.12)",
         "--ant-token-font-weight-strong": "600",
         "--ant-token-opacity-loading": "0.65",
         "--ant-token-link-decoration": "none",
@@ -7562,12 +7999,12 @@
         "--ant-token-geekblue": "#2F54EB",
         "--ant-token-gold": "#FAAD14",
         "--ant-token-lime": "#A0D911",
-        "--ant-token-color-primary": "#519f77",
+        "--ant-token-color-primary": "#4fbc95",
         "--ant-token-color-success": "#49aa19",
         "--ant-token-color-warning": "#d89614",
         "--ant-token-color-error": "#d44143",
         "--ant-token-color-info": "#1668dc",
-        "--ant-token-color-link": "#519f77",
+        "--ant-token-color-link": "#4fbc95",
         "--ant-token-color-text-base": "#fff",
         "--ant-token-color-bg-base": "#000",
         "--ant-token-font-family": "-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, 'Noto Sans', sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji'",
@@ -7596,7 +8033,7 @@
         "--ant-token-wireframe": "0",
         "--ant-token-focus-outline": "1",
         "--ant-token-motion": "1",
-        "--ant-token-color-text-placeholder": "rgba(255,255,255,0.459)",
+        "--ant-token-color-text-placeholder": "rgba(255,255,255,0.472)",
         "--ant-token-blue-1": "#111a2c",
         "--ant-token-blue1": "#111a2c",
         "--ant-token-blue-2": "#112545",
@@ -7858,9 +8295,9 @@
         "--ant-token-lime-10": "#f0fab5",
         "--ant-token-lime10": "#f0fab5",
         "--ant-token-color-shadow": "rgba(255, 255, 255, 0.2)",
-        "--ant-token-color-text": "rgba(255,255,255,0.85)",
-        "--ant-token-color-text-secondary": "rgba(255,255,255,0.65)",
-        "--ant-token-color-text-tertiary": "rgba(255,255,255,0.459)",
+        "--ant-token-color-text": "#EDF5F7",
+        "--ant-token-color-text-secondary": "#A8BAC3",
+        "--ant-token-color-text-tertiary": "rgba(255,255,255,0.472)",
         "--ant-token-color-text-quaternary": "rgba(255,255,255,0.25)",
         "--ant-token-color-fill": "rgba(255,255,255,0.18)",
         "--ant-token-color-fill-secondary": "rgba(255,255,255,0.12)",
@@ -7869,23 +8306,23 @@
         "--ant-token-color-bg-solid": "rgba(255,255,255,0.95)",
         "--ant-token-color-bg-solid-hover": "rgb(255,255,255)",
         "--ant-token-color-bg-solid-active": "rgba(255,255,255,0.9)",
-        "--ant-token-color-bg-layout": "#000000",
-        "--ant-token-color-bg-container": "#141414",
-        "--ant-token-color-bg-elevated": "#1f1f1f",
+        "--ant-token-color-bg-layout": "#091114",
+        "--ant-token-color-bg-container": "#101B20",
+        "--ant-token-color-bg-elevated": "#19282E",
         "--ant-token-color-bg-spotlight": "#424242",
         "--ant-token-color-bg-blur": "rgba(255,255,255,0.04)",
-        "--ant-token-color-border": "#424242",
+        "--ant-token-color-border": "#40545D",
         "--ant-token-color-border-disabled": "#424242",
-        "--ant-token-color-border-secondary": "#303030",
-        "--ant-token-color-primary-bg": "#1f2c25",
-        "--ant-token-color-primary-bg-hover": "#1f2c26",
-        "--ant-token-color-primary-border": "#2a4537",
-        "--ant-token-color-primary-border-hover": "#345e49",
-        "--ant-token-color-primary-hover": "#77b292",
-        "--ant-token-color-primary-active": "#51896c",
-        "--ant-token-color-primary-text-hover": "#77b292",
-        "--ant-token-color-primary-text": "#519f77",
-        "--ant-token-color-primary-text-active": "#6a9a81",
+        "--ant-token-color-border-secondary": "#283B43",
+        "--ant-token-color-primary-bg": "#103A32",
+        "--ant-token-color-primary-bg-hover": "#12473a",
+        "--ant-token-color-primary-border": "#294f42",
+        "--ant-token-color-primary-border-hover": "#336d58",
+        "--ant-token-color-primary-hover": "#78d1af",
+        "--ant-token-color-primary-active": "#419577",
+        "--ant-token-color-primary-text-hover": "#78d1af",
+        "--ant-token-color-primary-text": "#4fbc95",
+        "--ant-token-color-primary-text-active": "#7bb6a0",
         "--ant-token-color-success-bg": "#162312",
         "--ant-token-color-success-bg-hover": "#1d3712",
         "--ant-token-color-success-border": "#274916",
@@ -7894,7 +8331,7 @@
         "--ant-token-color-success-active": "#3c8618",
         "--ant-token-color-success-text-hover": "#6abe39",
         "--ant-token-color-success-text": "#49aa19",
-        "--ant-token-color-success-text-active": "#559636",
+        "--ant-token-color-success-text-active": "#5f9b41",
         "--ant-token-color-error-bg": "#2c1618",
         "--ant-token-color-error-bg-hover": "#451d1f",
         "--ant-token-color-error-bg-filled-hover": "#441e1f",
@@ -7904,8 +8341,8 @@
         "--ant-token-color-error-hover": "#bb5856",
         "--ant-token-color-error-active": "#ad393a",
         "--ant-token-color-error-text-hover": "#e86e6b",
-        "--ant-token-color-error-text": "#e0595a",
-        "--ant-token-color-error-text-active": "#c36e6e",
+        "--ant-token-color-error-text": "#e26465",
+        "--ant-token-color-error-text-active": "#c67676",
         "--ant-token-color-warning-bg": "#2b2111",
         "--ant-token-color-warning-bg-hover": "#443111",
         "--ant-token-color-warning-border": "#594214",
@@ -7914,18 +8351,18 @@
         "--ant-token-color-warning-active": "#aa7714",
         "--ant-token-color-warning-text-hover": "#e8b339",
         "--ant-token-color-warning-text": "#d89614",
-        "--ant-token-color-warning-text-active": "#b08124",
+        "--ant-token-color-warning-text-active": "#b3852c",
         "--ant-token-color-info-bg": "#111a2c",
         "--ant-token-color-info-bg-hover": "#112545",
         "--ant-token-color-info-border": "#15325b",
         "--ant-token-color-info-border-hover": "#15417e",
         "--ant-token-color-info-hover": "#15417e",
         "--ant-token-color-info-active": "#1554ad",
-        "--ant-token-color-info-text-hover": "#3c89e8",
-        "--ant-token-color-info-text": "#4486e3",
-        "--ant-token-color-info-text-active": "#5c88c6",
-        "--ant-token-color-link-hover": "#6f8d7e",
-        "--ant-token-color-link-active": "#5d9176",
+        "--ant-token-color-info-text-hover": "#448ee9",
+        "--ant-token-color-info-text": "#4e8de4",
+        "--ant-token-color-info-text-active": "#648ec9",
+        "--ant-token-color-link-hover": "#6a9585",
+        "--ant-token-color-link-active": "#4b9b7e",
         "--ant-token-blue-hover": "#1554ad",
         "--ant-token-blue-active": "#3c89e8",
         "--ant-token-purple-hover": "#51258f",
@@ -7997,20 +8434,20 @@
         "--ant-token-color-fill-content-hover": "rgba(255,255,255,0.18)",
         "--ant-token-color-fill-alter": "rgba(255,255,255,0.04)",
         "--ant-token-color-bg-container-disabled": "rgba(255,255,255,0.08)",
-        "--ant-token-color-border-bg": "#141414",
-        "--ant-token-color-split": "rgba(253,253,253,0.12)",
+        "--ant-token-color-border-bg": "#101B20",
+        "--ant-token-color-split": "rgba(166,227,251,0.16)",
         "--ant-token-color-text-disabled": "rgba(255,255,255,0.25)",
-        "--ant-token-color-text-heading": "rgba(255,255,255,0.85)",
-        "--ant-token-color-text-label": "rgba(255,255,255,0.65)",
-        "--ant-token-color-text-description": "rgba(255,255,255,0.459)",
+        "--ant-token-color-text-heading": "#EDF5F7",
+        "--ant-token-color-text-label": "#A8BAC3",
+        "--ant-token-color-text-description": "rgba(255,255,255,0.472)",
         "--ant-token-color-text-light-solid": "#fff",
         "--ant-token-color-highlight": "#d44143",
         "--ant-token-color-bg-text-hover": "rgba(255,255,255,0.12)",
         "--ant-token-color-bg-text-active": "rgba(255,255,255,0.18)",
-        "--ant-token-color-icon": "rgba(255,255,255,0.459)",
-        "--ant-token-color-icon-hover": "rgba(255,255,255,0.85)",
-        "--ant-token-color-error-outline": "rgba(238,38,56,0.11)",
-        "--ant-token-color-warning-outline": "rgba(173,107,0,0.15)",
+        "--ant-token-color-icon": "rgba(255,255,255,0.472)",
+        "--ant-token-color-icon-hover": "#EDF5F7",
+        "--ant-token-color-error-outline": "rgba(128,7,0,0.25)",
+        "--ant-token-color-warning-outline": "rgba(73,40,0,0.47)",
         "--ant-token-color-error-affix": "#d44143",
         "--ant-token-color-warning-affix": "#d89614",
         "--ant-token-font-size-icon": "10px",
@@ -8018,11 +8455,11 @@
         "--ant-token-control-outline-width": "2px",
         "--ant-token-control-interactive-size": "14px",
         "--ant-token-control-item-bg-hover": "rgba(255,255,255,0.08)",
-        "--ant-token-control-item-bg-active": "#1f2c25",
-        "--ant-token-control-item-bg-active-hover": "#1f2c26",
+        "--ant-token-control-item-bg-active": "#103A32",
+        "--ant-token-control-item-bg-active-hover": "#12473a",
         "--ant-token-control-item-bg-active-disabled": "rgba(255,255,255,0.18)",
         "--ant-token-control-tmp-outline": "rgba(255,255,255,0.04)",
-        "--ant-token-control-outline": "rgba(120,238,175,0.11)",
+        "--ant-token-control-outline": "rgba(16,248,161,0.14)",
         "--ant-token-font-weight-strong": "600",
         "--ant-token-opacity-loading": "0.65",
         "--ant-token-link-decoration": "none",
@@ -8097,367 +8534,367 @@
           "foreground": "colorText",
           "background": "colorBgLayout",
           "minimum": 4.5,
-          "ratio": 15.394
+          "ratio": 15.139
         },
         {
           "foreground": "colorText",
           "background": "colorBgContainer",
           "minimum": 4.5,
-          "ratio": 16.558
+          "ratio": 16.117
         },
         {
           "foreground": "colorText",
           "background": "colorBgElevated",
           "minimum": 4.5,
-          "ratio": 16.558
+          "ratio": 16.117
         },
         {
           "foreground": "colorTextSecondary",
           "background": "colorBgLayout",
           "minimum": 4.5,
-          "ratio": 6.759
+          "ratio": 5.681
         },
         {
           "foreground": "colorTextSecondary",
           "background": "colorBgContainer",
           "minimum": 4.5,
-          "ratio": 6.978
+          "ratio": 6.048
         },
         {
           "foreground": "colorTextSecondary",
           "background": "colorBgElevated",
           "minimum": 4.5,
-          "ratio": 6.978
+          "ratio": 6.048
         },
         {
           "foreground": "colorTextTertiary",
           "background": "colorBgLayout",
           "minimum": 4.5,
-          "ratio": 4.512
+          "ratio": 4.522
         },
         {
           "foreground": "colorTextTertiary",
           "background": "colorBgContainer",
           "minimum": 4.5,
-          "ratio": 4.605
+          "ratio": 4.588
         },
         {
           "foreground": "colorTextTertiary",
           "background": "colorBgElevated",
           "minimum": 4.5,
-          "ratio": 4.605
+          "ratio": 4.588
         },
         {
           "foreground": "colorTextDescription",
+          "background": "colorBgLayout",
+          "minimum": 4.5,
+          "ratio": 4.522
+        },
+        {
+          "foreground": "colorTextDescription",
+          "background": "colorBgContainer",
+          "minimum": 4.5,
+          "ratio": 4.588
+        },
+        {
+          "foreground": "colorTextDescription",
+          "background": "colorBgElevated",
+          "minimum": 4.5,
+          "ratio": 4.588
+        },
+        {
+          "foreground": "colorTextLabel",
+          "background": "colorBgLayout",
+          "minimum": 4.5,
+          "ratio": 5.681
+        },
+        {
+          "foreground": "colorTextLabel",
+          "background": "colorBgContainer",
+          "minimum": 4.5,
+          "ratio": 6.048
+        },
+        {
+          "foreground": "colorTextLabel",
+          "background": "colorBgElevated",
+          "minimum": 4.5,
+          "ratio": 6.048
+        },
+        {
+          "foreground": "colorTextPlaceholder",
+          "background": "colorBgLayout",
+          "minimum": 4.5,
+          "ratio": 4.522
+        },
+        {
+          "foreground": "colorTextPlaceholder",
+          "background": "colorBgContainer",
+          "minimum": 4.5,
+          "ratio": 4.588
+        },
+        {
+          "foreground": "colorTextPlaceholder",
+          "background": "colorBgElevated",
+          "minimum": 4.5,
+          "ratio": 4.588
+        },
+        {
+          "foreground": "colorLink",
+          "background": "colorBgLayout",
+          "minimum": 4.5,
+          "ratio": 5.094
+        },
+        {
+          "foreground": "colorLink",
+          "background": "colorBgContainer",
+          "minimum": 4.5,
+          "ratio": 5.423
+        },
+        {
+          "foreground": "colorLink",
+          "background": "colorBgElevated",
+          "minimum": 4.5,
+          "ratio": 5.423
+        },
+        {
+          "foreground": "colorLinkHover",
+          "background": "colorBgLayout",
+          "minimum": 4.5,
+          "ratio": 4.522
+        },
+        {
+          "foreground": "colorLinkHover",
+          "background": "colorBgContainer",
+          "minimum": 4.5,
+          "ratio": 4.814
+        },
+        {
+          "foreground": "colorLinkHover",
+          "background": "colorBgElevated",
+          "minimum": 4.5,
+          "ratio": 4.814
+        },
+        {
+          "foreground": "colorLinkActive",
+          "background": "colorBgLayout",
+          "minimum": 4.5,
+          "ratio": 8.673
+        },
+        {
+          "foreground": "colorLinkActive",
+          "background": "colorBgContainer",
+          "minimum": 4.5,
+          "ratio": 9.234
+        },
+        {
+          "foreground": "colorLinkActive",
+          "background": "colorBgElevated",
+          "minimum": 4.5,
+          "ratio": 9.234
+        },
+        {
+          "foreground": "colorPrimaryText",
+          "background": "colorBgLayout",
+          "minimum": 4.5,
+          "ratio": 5.094
+        },
+        {
+          "foreground": "colorPrimaryText",
+          "background": "colorBgContainer",
+          "minimum": 4.5,
+          "ratio": 5.423
+        },
+        {
+          "foreground": "colorPrimaryText",
+          "background": "colorBgElevated",
+          "minimum": 4.5,
+          "ratio": 5.423
+        },
+        {
+          "foreground": "colorPrimaryTextHover",
+          "background": "colorBgLayout",
+          "minimum": 4.5,
+          "ratio": 5.117
+        },
+        {
+          "foreground": "colorPrimaryTextHover",
+          "background": "colorBgContainer",
+          "minimum": 4.5,
+          "ratio": 5.447
+        },
+        {
+          "foreground": "colorPrimaryTextHover",
+          "background": "colorBgElevated",
+          "minimum": 4.5,
+          "ratio": 5.447
+        },
+        {
+          "foreground": "colorPrimaryTextActive",
+          "background": "colorBgLayout",
+          "minimum": 4.5,
+          "ratio": 8.673
+        },
+        {
+          "foreground": "colorPrimaryTextActive",
+          "background": "colorBgContainer",
+          "minimum": 4.5,
+          "ratio": 9.234
+        },
+        {
+          "foreground": "colorPrimaryTextActive",
+          "background": "colorBgElevated",
+          "minimum": 4.5,
+          "ratio": 9.234
+        },
+        {
+          "foreground": "colorSuccessText",
+          "background": "colorBgLayout",
+          "minimum": 4.5,
+          "ratio": 4.521
+        },
+        {
+          "foreground": "colorSuccessText",
+          "background": "colorBgContainer",
+          "minimum": 4.5,
+          "ratio": 4.813
+        },
+        {
+          "foreground": "colorSuccessText",
+          "background": "colorBgElevated",
+          "minimum": 4.5,
+          "ratio": 4.813
+        },
+        {
+          "foreground": "colorSuccessText",
+          "background": "colorSuccessBg",
+          "minimum": 4.5,
+          "ratio": 4.685
+        },
+        {
+          "foreground": "colorSuccessTextHover",
+          "background": "colorBgLayout",
+          "minimum": 4.5,
+          "ratio": 4.563
+        },
+        {
+          "foreground": "colorSuccessTextHover",
+          "background": "colorBgContainer",
+          "minimum": 4.5,
+          "ratio": 4.858
+        },
+        {
+          "foreground": "colorSuccessTextHover",
+          "background": "colorBgElevated",
+          "minimum": 4.5,
+          "ratio": 4.858
+        },
+        {
+          "foreground": "colorSuccessTextHover",
+          "background": "colorSuccessBg",
+          "minimum": 4.5,
+          "ratio": 4.73
+        },
+        {
+          "foreground": "colorSuccessTextActive",
           "background": "colorBgLayout",
           "minimum": 4.5,
           "ratio": 4.512
         },
         {
-          "foreground": "colorTextDescription",
-          "background": "colorBgContainer",
-          "minimum": 4.5,
-          "ratio": 4.605
-        },
-        {
-          "foreground": "colorTextDescription",
-          "background": "colorBgElevated",
-          "minimum": 4.5,
-          "ratio": 4.605
-        },
-        {
-          "foreground": "colorTextLabel",
-          "background": "colorBgLayout",
-          "minimum": 4.5,
-          "ratio": 6.759
-        },
-        {
-          "foreground": "colorTextLabel",
-          "background": "colorBgContainer",
-          "minimum": 4.5,
-          "ratio": 6.978
-        },
-        {
-          "foreground": "colorTextLabel",
-          "background": "colorBgElevated",
-          "minimum": 4.5,
-          "ratio": 6.978
-        },
-        {
-          "foreground": "colorTextPlaceholder",
-          "background": "colorBgLayout",
-          "minimum": 4.5,
-          "ratio": 4.512
-        },
-        {
-          "foreground": "colorTextPlaceholder",
-          "background": "colorBgContainer",
-          "minimum": 4.5,
-          "ratio": 4.605
-        },
-        {
-          "foreground": "colorTextPlaceholder",
-          "background": "colorBgElevated",
-          "minimum": 4.5,
-          "ratio": 4.605
-        },
-        {
-          "foreground": "colorLink",
-          "background": "colorBgLayout",
-          "minimum": 4.5,
-          "ratio": 4.793
-        },
-        {
-          "foreground": "colorLink",
-          "background": "colorBgContainer",
-          "minimum": 4.5,
-          "ratio": 5.225
-        },
-        {
-          "foreground": "colorLink",
-          "background": "colorBgElevated",
-          "minimum": 4.5,
-          "ratio": 5.225
-        },
-        {
-          "foreground": "colorLinkHover",
-          "background": "colorBgLayout",
-          "minimum": 4.5,
-          "ratio": 4.548
-        },
-        {
-          "foreground": "colorLinkHover",
-          "background": "colorBgContainer",
-          "minimum": 4.5,
-          "ratio": 4.958
-        },
-        {
-          "foreground": "colorLinkHover",
-          "background": "colorBgElevated",
-          "minimum": 4.5,
-          "ratio": 4.958
-        },
-        {
-          "foreground": "colorLinkActive",
-          "background": "colorBgLayout",
-          "minimum": 4.5,
-          "ratio": 7.93
-        },
-        {
-          "foreground": "colorLinkActive",
-          "background": "colorBgContainer",
-          "minimum": 4.5,
-          "ratio": 8.646
-        },
-        {
-          "foreground": "colorLinkActive",
-          "background": "colorBgElevated",
-          "minimum": 4.5,
-          "ratio": 8.646
-        },
-        {
-          "foreground": "colorPrimaryText",
-          "background": "colorBgLayout",
-          "minimum": 4.5,
-          "ratio": 4.793
-        },
-        {
-          "foreground": "colorPrimaryText",
-          "background": "colorBgContainer",
-          "minimum": 4.5,
-          "ratio": 5.225
-        },
-        {
-          "foreground": "colorPrimaryText",
-          "background": "colorBgElevated",
-          "minimum": 4.5,
-          "ratio": 5.225
-        },
-        {
-          "foreground": "colorPrimaryTextHover",
-          "background": "colorBgLayout",
-          "minimum": 4.5,
-          "ratio": 4.819
-        },
-        {
-          "foreground": "colorPrimaryTextHover",
-          "background": "colorBgContainer",
-          "minimum": 4.5,
-          "ratio": 5.254
-        },
-        {
-          "foreground": "colorPrimaryTextHover",
-          "background": "colorBgElevated",
-          "minimum": 4.5,
-          "ratio": 5.254
-        },
-        {
-          "foreground": "colorPrimaryTextActive",
-          "background": "colorBgLayout",
-          "minimum": 4.5,
-          "ratio": 7.93
-        },
-        {
-          "foreground": "colorPrimaryTextActive",
-          "background": "colorBgContainer",
-          "minimum": 4.5,
-          "ratio": 8.646
-        },
-        {
-          "foreground": "colorPrimaryTextActive",
-          "background": "colorBgElevated",
-          "minimum": 4.5,
-          "ratio": 8.646
-        },
-        {
-          "foreground": "colorSuccessText",
-          "background": "colorBgLayout",
-          "minimum": 4.5,
-          "ratio": 4.529
-        },
-        {
-          "foreground": "colorSuccessText",
-          "background": "colorBgContainer",
-          "minimum": 4.5,
-          "ratio": 4.938
-        },
-        {
-          "foreground": "colorSuccessText",
-          "background": "colorBgElevated",
-          "minimum": 4.5,
-          "ratio": 4.938
-        },
-        {
-          "foreground": "colorSuccessText",
-          "background": "colorSuccessBg",
-          "minimum": 4.5,
-          "ratio": 4.808
-        },
-        {
-          "foreground": "colorSuccessTextHover",
-          "background": "colorBgLayout",
-          "minimum": 4.5,
-          "ratio": 4.517
-        },
-        {
-          "foreground": "colorSuccessTextHover",
-          "background": "colorBgContainer",
-          "minimum": 4.5,
-          "ratio": 4.925
-        },
-        {
-          "foreground": "colorSuccessTextHover",
-          "background": "colorBgElevated",
-          "minimum": 4.5,
-          "ratio": 4.925
-        },
-        {
-          "foreground": "colorSuccessTextHover",
-          "background": "colorSuccessBg",
-          "minimum": 4.5,
-          "ratio": 4.795
-        },
-        {
-          "foreground": "colorSuccessTextActive",
-          "background": "colorBgLayout",
-          "minimum": 4.5,
-          "ratio": 4.52
-        },
-        {
           "foreground": "colorSuccessTextActive",
           "background": "colorBgContainer",
           "minimum": 4.5,
-          "ratio": 4.928
+          "ratio": 4.803
         },
         {
           "foreground": "colorSuccessTextActive",
           "background": "colorBgElevated",
           "minimum": 4.5,
-          "ratio": 4.928
+          "ratio": 4.803
         },
         {
           "foreground": "colorSuccessTextActive",
           "background": "colorSuccessBg",
           "minimum": 4.5,
-          "ratio": 4.798
+          "ratio": 4.676
         },
         {
           "foreground": "colorWarningText",
           "background": "colorBgLayout",
           "minimum": 4.5,
-          "ratio": 4.541
+          "ratio": 4.523
         },
         {
           "foreground": "colorWarningText",
           "background": "colorBgContainer",
           "minimum": 4.5,
-          "ratio": 4.95
+          "ratio": 4.815
         },
         {
           "foreground": "colorWarningText",
           "background": "colorBgElevated",
           "minimum": 4.5,
-          "ratio": 4.95
+          "ratio": 4.815
         },
         {
           "foreground": "colorWarningText",
           "background": "colorWarningBg",
           "minimum": 4.5,
-          "ratio": 4.76
+          "ratio": 4.63
         },
         {
           "foreground": "colorWarningTextHover",
           "background": "colorBgLayout",
           "minimum": 4.5,
-          "ratio": 4.517
+          "ratio": 4.524
         },
         {
           "foreground": "colorWarningTextHover",
           "background": "colorBgContainer",
           "minimum": 4.5,
-          "ratio": 4.924
+          "ratio": 4.816
         },
         {
           "foreground": "colorWarningTextHover",
           "background": "colorBgElevated",
           "minimum": 4.5,
-          "ratio": 4.924
+          "ratio": 4.816
         },
         {
           "foreground": "colorWarningTextHover",
           "background": "colorWarningBg",
           "minimum": 4.5,
-          "ratio": 4.735
+          "ratio": 4.631
         },
         {
           "foreground": "colorWarningTextActive",
           "background": "colorBgLayout",
           "minimum": 4.5,
-          "ratio": 4.545
+          "ratio": 4.528
         },
         {
           "foreground": "colorWarningTextActive",
           "background": "colorBgContainer",
           "minimum": 4.5,
-          "ratio": 4.955
+          "ratio": 4.821
         },
         {
           "foreground": "colorWarningTextActive",
           "background": "colorBgElevated",
           "minimum": 4.5,
-          "ratio": 4.955
+          "ratio": 4.821
         },
         {
           "foreground": "colorWarningTextActive",
           "background": "colorWarningBg",
           "minimum": 4.5,
-          "ratio": 4.765
+          "ratio": 4.636
         },
         {
           "foreground": "colorErrorText",
           "background": "colorBgLayout",
           "minimum": 4.5,
-          "ratio": 4.532
+          "ratio": 4.641
         },
         {
           "foreground": "colorErrorText",
@@ -8481,7 +8918,7 @@
           "foreground": "colorErrorTextHover",
           "background": "colorBgLayout",
           "minimum": 4.5,
-          "ratio": 4.525
+          "ratio": 4.634
         },
         {
           "foreground": "colorErrorTextHover",
@@ -8505,7 +8942,7 @@
           "foreground": "colorErrorTextActive",
           "background": "colorBgLayout",
           "minimum": 4.5,
-          "ratio": 4.545
+          "ratio": 4.654
         },
         {
           "foreground": "colorErrorTextActive",
@@ -8529,7 +8966,7 @@
           "foreground": "colorInfoText",
           "background": "colorBgLayout",
           "minimum": 4.5,
-          "ratio": 4.645
+          "ratio": 4.757
         },
         {
           "foreground": "colorInfoText",
@@ -8553,7 +8990,7 @@
           "foreground": "colorInfoTextHover",
           "background": "colorBgLayout",
           "minimum": 4.5,
-          "ratio": 4.659
+          "ratio": 4.771
         },
         {
           "foreground": "colorInfoTextHover",
@@ -8577,7 +9014,7 @@
           "foreground": "colorInfoTextActive",
           "background": "colorBgLayout",
           "minimum": 4.5,
-          "ratio": 5.65
+          "ratio": 5.786
         },
         {
           "foreground": "colorInfoTextActive",
@@ -8601,55 +9038,55 @@
           "foreground": "colorPrimary",
           "background": "colorPrimaryBg",
           "minimum": 4.5,
-          "ratio": 4.513
+          "ratio": 4.816
         },
         {
           "foreground": "colorPrimaryText",
           "background": "colorPrimaryBg",
           "minimum": 4.5,
-          "ratio": 4.513
+          "ratio": 4.816
         },
         {
           "foreground": "colorPrimaryTextHover",
           "background": "colorPrimaryBg",
           "minimum": 4.5,
-          "ratio": 4.538
+          "ratio": 4.838
         },
         {
           "foreground": "colorPrimaryTextActive",
           "background": "colorPrimaryBg",
           "minimum": 4.5,
-          "ratio": 7.467
+          "ratio": 8.201
         },
         {
           "foreground": "colorPrimary",
           "background": "colorPrimaryBgHover",
           "minimum": 4.5,
-          "ratio": 4.514
+          "ratio": 4.545
         },
         {
           "foreground": "colorPrimaryText",
           "background": "colorPrimaryBgHover",
           "minimum": 4.5,
-          "ratio": 4.514
+          "ratio": 4.545
         },
         {
           "foreground": "colorPrimaryTextHover",
           "background": "colorPrimaryBgHover",
           "minimum": 4.5,
-          "ratio": 4.538
+          "ratio": 4.566
         },
         {
           "foreground": "colorPrimaryTextActive",
           "background": "colorPrimaryBgHover",
           "minimum": 4.5,
-          "ratio": 7.468
+          "ratio": 7.74
         },
         {
           "foreground": "colorTextLightSolid",
           "background": "colorPrimary",
           "minimum": 4.5,
-          "ratio": 5.225
+          "ratio": 5.423
         },
         {
           "foreground": "colorTextLightSolid",
@@ -8661,7 +9098,7 @@
           "foreground": "colorTextLightSolid",
           "background": "colorPrimaryHover",
           "minimum": 4.5,
-          "ratio": 4.558
+          "ratio": 4.606
         },
         {
           "foreground": "colorTextLightSolid",
@@ -8673,7 +9110,7 @@
           "foreground": "colorTextLightSolid",
           "background": "colorPrimaryActive",
           "minimum": 4.5,
-          "ratio": 8.646
+          "ratio": 9.234
         },
         {
           "foreground": "colorTextLightSolid",
@@ -8685,19 +9122,19 @@
           "foreground": "colorPrimary",
           "background": "colorBgLayout",
           "minimum": 3,
-          "ratio": 4.793
+          "ratio": 5.094
         },
         {
           "foreground": "colorPrimary",
           "background": "colorBgContainer",
           "minimum": 3,
-          "ratio": 5.225
+          "ratio": 5.423
         },
         {
           "foreground": "colorPrimary",
           "background": "colorBgElevated",
           "minimum": 3,
-          "ratio": 5.225
+          "ratio": 5.423
         },
         {
           "foreground": "colorTextLightSolid",
@@ -8711,49 +9148,49 @@
           "foreground": "colorText",
           "background": "colorBgLayout",
           "minimum": 4.5,
-          "ratio": 14.841
+          "ratio": 17.247
         },
         {
           "foreground": "colorText",
           "background": "colorBgContainer",
           "minimum": 4.5,
-          "ratio": 13.402
+          "ratio": 15.842
         },
         {
           "foreground": "colorText",
           "background": "colorBgElevated",
           "minimum": 4.5,
-          "ratio": 12.182
+          "ratio": 13.729
         },
         {
           "foreground": "colorTextSecondary",
           "background": "colorBgLayout",
           "minimum": 4.5,
-          "ratio": 8.601
+          "ratio": 9.508
         },
         {
           "foreground": "colorTextSecondary",
           "background": "colorBgContainer",
           "minimum": 4.5,
-          "ratio": 8.186
+          "ratio": 8.733
         },
         {
           "foreground": "colorTextSecondary",
           "background": "colorBgElevated",
           "minimum": 4.5,
-          "ratio": 7.652
+          "ratio": 7.568
         },
         {
           "foreground": "colorTextTertiary",
           "background": "colorBgLayout",
           "minimum": 4.5,
-          "ratio": 4.561
+          "ratio": 4.863
         },
         {
           "foreground": "colorTextTertiary",
           "background": "colorBgContainer",
           "minimum": 4.5,
-          "ratio": 4.656
+          "ratio": 4.782
         },
         {
           "foreground": "colorTextTertiary",
@@ -8765,13 +9202,13 @@
           "foreground": "colorTextDescription",
           "background": "colorBgLayout",
           "minimum": 4.5,
-          "ratio": 4.561
+          "ratio": 4.863
         },
         {
           "foreground": "colorTextDescription",
           "background": "colorBgContainer",
           "minimum": 4.5,
-          "ratio": 4.656
+          "ratio": 4.782
         },
         {
           "foreground": "colorTextDescription",
@@ -8783,31 +9220,31 @@
           "foreground": "colorTextLabel",
           "background": "colorBgLayout",
           "minimum": 4.5,
-          "ratio": 8.601
+          "ratio": 9.508
         },
         {
           "foreground": "colorTextLabel",
           "background": "colorBgContainer",
           "minimum": 4.5,
-          "ratio": 8.186
+          "ratio": 8.733
         },
         {
           "foreground": "colorTextLabel",
           "background": "colorBgElevated",
           "minimum": 4.5,
-          "ratio": 7.652
+          "ratio": 7.568
         },
         {
           "foreground": "colorTextPlaceholder",
           "background": "colorBgLayout",
           "minimum": 4.5,
-          "ratio": 4.561
+          "ratio": 4.863
         },
         {
           "foreground": "colorTextPlaceholder",
           "background": "colorBgContainer",
           "minimum": 4.5,
-          "ratio": 4.656
+          "ratio": 4.782
         },
         {
           "foreground": "colorTextPlaceholder",
@@ -8819,127 +9256,127 @@
           "foreground": "colorLink",
           "background": "colorBgLayout",
           "minimum": 4.5,
-          "ratio": 6.576
+          "ratio": 8.131
         },
         {
           "foreground": "colorLink",
           "background": "colorBgContainer",
           "minimum": 4.5,
-          "ratio": 5.768
+          "ratio": 7.469
         },
         {
           "foreground": "colorLink",
           "background": "colorBgElevated",
           "minimum": 4.5,
-          "ratio": 5.161
+          "ratio": 6.472
         },
         {
           "foreground": "colorLinkHover",
           "background": "colorBgLayout",
           "minimum": 4.5,
-          "ratio": 5.787
+          "ratio": 5.672
         },
         {
           "foreground": "colorLinkHover",
           "background": "colorBgContainer",
           "minimum": 4.5,
-          "ratio": 5.077
+          "ratio": 5.21
         },
         {
           "foreground": "colorLinkHover",
           "background": "colorBgElevated",
           "minimum": 4.5,
-          "ratio": 4.542
+          "ratio": 4.515
         },
         {
           "foreground": "colorLinkActive",
           "background": "colorBgLayout",
           "minimum": 4.5,
-          "ratio": 5.777
+          "ratio": 5.707
         },
         {
           "foreground": "colorLinkActive",
           "background": "colorBgContainer",
           "minimum": 4.5,
-          "ratio": 5.068
+          "ratio": 5.242
         },
         {
           "foreground": "colorLinkActive",
           "background": "colorBgElevated",
           "minimum": 4.5,
-          "ratio": 4.535
+          "ratio": 4.543
         },
         {
           "foreground": "colorPrimaryText",
           "background": "colorBgLayout",
           "minimum": 4.5,
-          "ratio": 6.576
+          "ratio": 8.131
         },
         {
           "foreground": "colorPrimaryText",
           "background": "colorBgContainer",
           "minimum": 4.5,
-          "ratio": 5.768
+          "ratio": 7.469
         },
         {
           "foreground": "colorPrimaryText",
           "background": "colorBgElevated",
           "minimum": 4.5,
-          "ratio": 5.161
+          "ratio": 6.472
         },
         {
           "foreground": "colorPrimaryTextHover",
           "background": "colorBgLayout",
           "minimum": 4.5,
-          "ratio": 8.568
+          "ratio": 10.471
         },
         {
           "foreground": "colorPrimaryTextHover",
           "background": "colorBgContainer",
           "minimum": 4.5,
-          "ratio": 7.516
+          "ratio": 9.618
         },
         {
           "foreground": "colorPrimaryTextHover",
           "background": "colorBgElevated",
           "minimum": 4.5,
-          "ratio": 6.725
+          "ratio": 8.335
         },
         {
           "foreground": "colorPrimaryTextActive",
           "background": "colorBgLayout",
           "minimum": 4.5,
-          "ratio": 6.552
+          "ratio": 8.205
         },
         {
           "foreground": "colorPrimaryTextActive",
           "background": "colorBgContainer",
           "minimum": 4.5,
-          "ratio": 5.748
+          "ratio": 7.536
         },
         {
           "foreground": "colorPrimaryTextActive",
           "background": "colorBgElevated",
           "minimum": 4.5,
-          "ratio": 5.143
+          "ratio": 6.531
         },
         {
           "foreground": "colorSuccessText",
           "background": "colorBgLayout",
           "minimum": 4.5,
-          "ratio": 7.047
+          "ratio": 6.396
         },
         {
           "foreground": "colorSuccessText",
           "background": "colorBgContainer",
           "minimum": 4.5,
-          "ratio": 6.182
+          "ratio": 5.874
         },
         {
           "foreground": "colorSuccessText",
           "background": "colorBgElevated",
           "minimum": 4.5,
-          "ratio": 5.531
+          "ratio": 5.091
         },
         {
           "foreground": "colorSuccessText",
@@ -8951,19 +9388,19 @@
           "foreground": "colorSuccessTextHover",
           "background": "colorBgLayout",
           "minimum": 4.5,
-          "ratio": 9.037
+          "ratio": 8.202
         },
         {
           "foreground": "colorSuccessTextHover",
           "background": "colorBgContainer",
           "minimum": 4.5,
-          "ratio": 7.928
+          "ratio": 7.533
         },
         {
           "foreground": "colorSuccessTextHover",
           "background": "colorBgElevated",
           "minimum": 4.5,
-          "ratio": 7.093
+          "ratio": 6.528
         },
         {
           "foreground": "colorSuccessTextHover",
@@ -8975,43 +9412,43 @@
           "foreground": "colorSuccessTextActive",
           "background": "colorBgLayout",
           "minimum": 4.5,
-          "ratio": 5.802
+          "ratio": 5.673
         },
         {
           "foreground": "colorSuccessTextActive",
           "background": "colorBgContainer",
           "minimum": 4.5,
-          "ratio": 5.09
+          "ratio": 5.211
         },
         {
           "foreground": "colorSuccessTextActive",
           "background": "colorBgElevated",
           "minimum": 4.5,
-          "ratio": 4.554
+          "ratio": 4.516
         },
         {
           "foreground": "colorSuccessTextActive",
           "background": "colorSuccessBg",
           "minimum": 4.5,
-          "ratio": 4.521
+          "ratio": 4.872
         },
         {
           "foreground": "colorWarningText",
           "background": "colorBgLayout",
           "minimum": 4.5,
-          "ratio": 8.292
+          "ratio": 7.526
         },
         {
           "foreground": "colorWarningText",
           "background": "colorBgContainer",
           "minimum": 4.5,
-          "ratio": 7.275
+          "ratio": 6.912
         },
         {
           "foreground": "colorWarningText",
           "background": "colorBgElevated",
           "minimum": 4.5,
-          "ratio": 6.509
+          "ratio": 5.99
         },
         {
           "foreground": "colorWarningText",
@@ -9023,19 +9460,19 @@
           "foreground": "colorWarningTextHover",
           "background": "colorBgLayout",
           "minimum": 4.5,
-          "ratio": 10.938
+          "ratio": 9.927
         },
         {
           "foreground": "colorWarningTextHover",
           "background": "colorBgContainer",
           "minimum": 4.5,
-          "ratio": 9.596
+          "ratio": 9.118
         },
         {
           "foreground": "colorWarningTextHover",
           "background": "colorBgElevated",
           "minimum": 4.5,
-          "ratio": 8.585
+          "ratio": 7.902
         },
         {
           "foreground": "colorWarningTextHover",
@@ -9047,67 +9484,67 @@
           "foreground": "colorWarningTextActive",
           "background": "colorBgLayout",
           "minimum": 4.5,
-          "ratio": 6.012
+          "ratio": 5.725
         },
         {
           "foreground": "colorWarningTextActive",
           "background": "colorBgContainer",
           "minimum": 4.5,
-          "ratio": 5.274
+          "ratio": 5.258
         },
         {
           "foreground": "colorWarningTextActive",
           "background": "colorBgElevated",
           "minimum": 4.5,
-          "ratio": 4.719
+          "ratio": 4.557
         },
         {
           "foreground": "colorWarningTextActive",
           "background": "colorWarningBg",
           "minimum": 4.5,
-          "ratio": 4.526
+          "ratio": 4.749
         },
         {
           "foreground": "colorErrorText",
           "background": "colorBgLayout",
           "minimum": 4.5,
-          "ratio": 5.746
+          "ratio": 5.667
         },
         {
           "foreground": "colorErrorText",
           "background": "colorBgContainer",
           "minimum": 4.5,
-          "ratio": 5.041
+          "ratio": 5.205
         },
         {
           "foreground": "colorErrorText",
           "background": "colorBgElevated",
           "minimum": 4.5,
-          "ratio": 4.51
+          "ratio": 4.511
         },
         {
           "foreground": "colorErrorText",
           "background": "colorErrorBg",
           "minimum": 4.5,
-          "ratio": 4.652
+          "ratio": 5.056
         },
         {
           "foreground": "colorErrorTextHover",
           "background": "colorBgLayout",
           "minimum": 4.5,
-          "ratio": 6.874
+          "ratio": 6.238
         },
         {
           "foreground": "colorErrorTextHover",
           "background": "colorBgContainer",
           "minimum": 4.5,
-          "ratio": 6.03
+          "ratio": 5.73
         },
         {
           "foreground": "colorErrorTextHover",
           "background": "colorBgElevated",
           "minimum": 4.5,
-          "ratio": 5.395
+          "ratio": 4.966
         },
         {
           "foreground": "colorErrorTextHover",
@@ -9119,151 +9556,151 @@
           "foreground": "colorErrorTextActive",
           "background": "colorBgLayout",
           "minimum": 4.5,
-          "ratio": 5.776
+          "ratio": 5.676
         },
         {
           "foreground": "colorErrorTextActive",
           "background": "colorBgContainer",
           "minimum": 4.5,
-          "ratio": 5.067
+          "ratio": 5.213
         },
         {
           "foreground": "colorErrorTextActive",
           "background": "colorBgElevated",
           "minimum": 4.5,
-          "ratio": 4.534
+          "ratio": 4.518
         },
         {
           "foreground": "colorErrorTextActive",
           "background": "colorErrorBg",
           "minimum": 4.5,
-          "ratio": 4.677
+          "ratio": 5.064
         },
         {
           "foreground": "colorInfoText",
           "background": "colorBgLayout",
           "minimum": 4.5,
-          "ratio": 5.765
+          "ratio": 5.676
         },
         {
           "foreground": "colorInfoText",
           "background": "colorBgContainer",
           "minimum": 4.5,
-          "ratio": 5.057
+          "ratio": 5.213
         },
         {
           "foreground": "colorInfoText",
           "background": "colorBgElevated",
           "minimum": 4.5,
-          "ratio": 4.525
+          "ratio": 4.518
         },
         {
           "foreground": "colorInfoText",
           "background": "colorInfoBg",
           "minimum": 4.5,
-          "ratio": 4.773
+          "ratio": 5.177
         },
         {
           "foreground": "colorInfoTextHover",
           "background": "colorBgLayout",
           "minimum": 4.5,
-          "ratio": 5.936
+          "ratio": 5.71
         },
         {
           "foreground": "colorInfoTextHover",
           "background": "colorBgContainer",
           "minimum": 4.5,
-          "ratio": 5.207
+          "ratio": 5.245
         },
         {
           "foreground": "colorInfoTextHover",
           "background": "colorBgElevated",
           "minimum": 4.5,
-          "ratio": 4.659
+          "ratio": 4.545
         },
         {
           "foreground": "colorInfoTextHover",
           "background": "colorInfoBg",
           "minimum": 4.5,
-          "ratio": 4.914
+          "ratio": 5.208
         },
         {
           "foreground": "colorInfoTextActive",
           "background": "colorBgLayout",
           "minimum": 4.5,
-          "ratio": 5.792
+          "ratio": 5.676
         },
         {
           "foreground": "colorInfoTextActive",
           "background": "colorBgContainer",
           "minimum": 4.5,
-          "ratio": 5.081
+          "ratio": 5.214
         },
         {
           "foreground": "colorInfoTextActive",
           "background": "colorBgElevated",
           "minimum": 4.5,
-          "ratio": 4.546
+          "ratio": 4.518
         },
         {
           "foreground": "colorInfoTextActive",
           "background": "colorInfoBg",
           "minimum": 4.5,
-          "ratio": 4.795
+          "ratio": 5.178
         },
         {
           "foreground": "colorPrimary",
           "background": "colorPrimaryBg",
           "minimum": 4.5,
-          "ratio": 4.55
+          "ratio": 5.354
         },
         {
           "foreground": "colorPrimaryText",
           "background": "colorPrimaryBg",
           "minimum": 4.5,
-          "ratio": 4.55
+          "ratio": 5.354
         },
         {
           "foreground": "colorPrimaryTextHover",
           "background": "colorPrimaryBg",
           "minimum": 4.5,
-          "ratio": 5.928
+          "ratio": 6.895
         },
         {
           "foreground": "colorPrimaryTextActive",
           "background": "colorPrimaryBg",
           "minimum": 4.5,
-          "ratio": 4.534
+          "ratio": 5.403
         },
         {
           "foreground": "colorPrimary",
           "background": "colorPrimaryBgHover",
           "minimum": 4.5,
-          "ratio": 4.546
+          "ratio": 4.507
         },
         {
           "foreground": "colorPrimaryText",
           "background": "colorPrimaryBgHover",
           "minimum": 4.5,
-          "ratio": 4.546
+          "ratio": 4.507
         },
         {
           "foreground": "colorPrimaryTextHover",
           "background": "colorPrimaryBgHover",
           "minimum": 4.5,
-          "ratio": 5.923
+          "ratio": 5.803
         },
         {
           "foreground": "colorPrimaryTextActive",
           "background": "colorPrimaryBgHover",
           "minimum": 4.5,
-          "ratio": 4.53
+          "ratio": 4.548
         },
         {
           "foreground": "colorBgContainer",
           "background": "colorPrimary",
           "minimum": 4.5,
-          "ratio": 5.768
+          "ratio": 7.469
         },
         {
           "foreground": "colorTextLightSolid",
@@ -9275,7 +9712,7 @@
           "foreground": "colorBgContainer",
           "background": "colorPrimaryHover",
           "minimum": 4.5,
-          "ratio": 7.516
+          "ratio": 9.618
         },
         {
           "foreground": "colorTextLightSolid",
@@ -9287,7 +9724,7 @@
           "foreground": "colorBgContainer",
           "background": "colorPrimaryActive",
           "minimum": 4.5,
-          "ratio": 4.513
+          "ratio": 4.826
         },
         {
           "foreground": "colorTextLightSolid",
@@ -9299,19 +9736,19 @@
           "foreground": "colorPrimary",
           "background": "colorBgLayout",
           "minimum": 3,
-          "ratio": 6.576
+          "ratio": 8.131
         },
         {
           "foreground": "colorPrimary",
           "background": "colorBgContainer",
           "minimum": 3,
-          "ratio": 5.768
+          "ratio": 7.469
         },
         {
           "foreground": "colorPrimary",
           "background": "colorBgElevated",
           "minimum": 3,
-          "ratio": 5.161
+          "ratio": 6.472
         },
         {
           "foreground": "colorTextLightSolid",
@@ -9325,367 +9762,367 @@
           "foreground": "colorText",
           "background": "colorBgLayout",
           "minimum": 4.5,
-          "ratio": 15.394
+          "ratio": 15.139
         },
         {
           "foreground": "colorText",
           "background": "colorBgContainer",
           "minimum": 4.5,
-          "ratio": 16.558
+          "ratio": 16.117
         },
         {
           "foreground": "colorText",
           "background": "colorBgElevated",
           "minimum": 4.5,
-          "ratio": 16.558
+          "ratio": 16.117
         },
         {
           "foreground": "colorTextSecondary",
           "background": "colorBgLayout",
           "minimum": 4.5,
-          "ratio": 6.759
+          "ratio": 5.681
         },
         {
           "foreground": "colorTextSecondary",
           "background": "colorBgContainer",
           "minimum": 4.5,
-          "ratio": 6.978
+          "ratio": 6.048
         },
         {
           "foreground": "colorTextSecondary",
           "background": "colorBgElevated",
           "minimum": 4.5,
-          "ratio": 6.978
+          "ratio": 6.048
         },
         {
           "foreground": "colorTextTertiary",
           "background": "colorBgLayout",
           "minimum": 4.5,
-          "ratio": 4.512
+          "ratio": 4.522
         },
         {
           "foreground": "colorTextTertiary",
           "background": "colorBgContainer",
           "minimum": 4.5,
-          "ratio": 4.605
+          "ratio": 4.588
         },
         {
           "foreground": "colorTextTertiary",
           "background": "colorBgElevated",
           "minimum": 4.5,
-          "ratio": 4.605
+          "ratio": 4.588
         },
         {
           "foreground": "colorTextDescription",
+          "background": "colorBgLayout",
+          "minimum": 4.5,
+          "ratio": 4.522
+        },
+        {
+          "foreground": "colorTextDescription",
+          "background": "colorBgContainer",
+          "minimum": 4.5,
+          "ratio": 4.588
+        },
+        {
+          "foreground": "colorTextDescription",
+          "background": "colorBgElevated",
+          "minimum": 4.5,
+          "ratio": 4.588
+        },
+        {
+          "foreground": "colorTextLabel",
+          "background": "colorBgLayout",
+          "minimum": 4.5,
+          "ratio": 5.681
+        },
+        {
+          "foreground": "colorTextLabel",
+          "background": "colorBgContainer",
+          "minimum": 4.5,
+          "ratio": 6.048
+        },
+        {
+          "foreground": "colorTextLabel",
+          "background": "colorBgElevated",
+          "minimum": 4.5,
+          "ratio": 6.048
+        },
+        {
+          "foreground": "colorTextPlaceholder",
+          "background": "colorBgLayout",
+          "minimum": 4.5,
+          "ratio": 4.522
+        },
+        {
+          "foreground": "colorTextPlaceholder",
+          "background": "colorBgContainer",
+          "minimum": 4.5,
+          "ratio": 4.588
+        },
+        {
+          "foreground": "colorTextPlaceholder",
+          "background": "colorBgElevated",
+          "minimum": 4.5,
+          "ratio": 4.588
+        },
+        {
+          "foreground": "colorLink",
+          "background": "colorBgLayout",
+          "minimum": 4.5,
+          "ratio": 5.094
+        },
+        {
+          "foreground": "colorLink",
+          "background": "colorBgContainer",
+          "minimum": 4.5,
+          "ratio": 5.423
+        },
+        {
+          "foreground": "colorLink",
+          "background": "colorBgElevated",
+          "minimum": 4.5,
+          "ratio": 5.423
+        },
+        {
+          "foreground": "colorLinkHover",
+          "background": "colorBgLayout",
+          "minimum": 4.5,
+          "ratio": 4.522
+        },
+        {
+          "foreground": "colorLinkHover",
+          "background": "colorBgContainer",
+          "minimum": 4.5,
+          "ratio": 4.814
+        },
+        {
+          "foreground": "colorLinkHover",
+          "background": "colorBgElevated",
+          "minimum": 4.5,
+          "ratio": 4.814
+        },
+        {
+          "foreground": "colorLinkActive",
+          "background": "colorBgLayout",
+          "minimum": 4.5,
+          "ratio": 8.673
+        },
+        {
+          "foreground": "colorLinkActive",
+          "background": "colorBgContainer",
+          "minimum": 4.5,
+          "ratio": 9.234
+        },
+        {
+          "foreground": "colorLinkActive",
+          "background": "colorBgElevated",
+          "minimum": 4.5,
+          "ratio": 9.234
+        },
+        {
+          "foreground": "colorPrimaryText",
+          "background": "colorBgLayout",
+          "minimum": 4.5,
+          "ratio": 5.094
+        },
+        {
+          "foreground": "colorPrimaryText",
+          "background": "colorBgContainer",
+          "minimum": 4.5,
+          "ratio": 5.423
+        },
+        {
+          "foreground": "colorPrimaryText",
+          "background": "colorBgElevated",
+          "minimum": 4.5,
+          "ratio": 5.423
+        },
+        {
+          "foreground": "colorPrimaryTextHover",
+          "background": "colorBgLayout",
+          "minimum": 4.5,
+          "ratio": 5.117
+        },
+        {
+          "foreground": "colorPrimaryTextHover",
+          "background": "colorBgContainer",
+          "minimum": 4.5,
+          "ratio": 5.447
+        },
+        {
+          "foreground": "colorPrimaryTextHover",
+          "background": "colorBgElevated",
+          "minimum": 4.5,
+          "ratio": 5.447
+        },
+        {
+          "foreground": "colorPrimaryTextActive",
+          "background": "colorBgLayout",
+          "minimum": 4.5,
+          "ratio": 8.673
+        },
+        {
+          "foreground": "colorPrimaryTextActive",
+          "background": "colorBgContainer",
+          "minimum": 4.5,
+          "ratio": 9.234
+        },
+        {
+          "foreground": "colorPrimaryTextActive",
+          "background": "colorBgElevated",
+          "minimum": 4.5,
+          "ratio": 9.234
+        },
+        {
+          "foreground": "colorSuccessText",
+          "background": "colorBgLayout",
+          "minimum": 4.5,
+          "ratio": 4.521
+        },
+        {
+          "foreground": "colorSuccessText",
+          "background": "colorBgContainer",
+          "minimum": 4.5,
+          "ratio": 4.813
+        },
+        {
+          "foreground": "colorSuccessText",
+          "background": "colorBgElevated",
+          "minimum": 4.5,
+          "ratio": 4.813
+        },
+        {
+          "foreground": "colorSuccessText",
+          "background": "colorSuccessBg",
+          "minimum": 4.5,
+          "ratio": 4.685
+        },
+        {
+          "foreground": "colorSuccessTextHover",
+          "background": "colorBgLayout",
+          "minimum": 4.5,
+          "ratio": 4.563
+        },
+        {
+          "foreground": "colorSuccessTextHover",
+          "background": "colorBgContainer",
+          "minimum": 4.5,
+          "ratio": 4.858
+        },
+        {
+          "foreground": "colorSuccessTextHover",
+          "background": "colorBgElevated",
+          "minimum": 4.5,
+          "ratio": 4.858
+        },
+        {
+          "foreground": "colorSuccessTextHover",
+          "background": "colorSuccessBg",
+          "minimum": 4.5,
+          "ratio": 4.73
+        },
+        {
+          "foreground": "colorSuccessTextActive",
           "background": "colorBgLayout",
           "minimum": 4.5,
           "ratio": 4.512
         },
         {
-          "foreground": "colorTextDescription",
-          "background": "colorBgContainer",
-          "minimum": 4.5,
-          "ratio": 4.605
-        },
-        {
-          "foreground": "colorTextDescription",
-          "background": "colorBgElevated",
-          "minimum": 4.5,
-          "ratio": 4.605
-        },
-        {
-          "foreground": "colorTextLabel",
-          "background": "colorBgLayout",
-          "minimum": 4.5,
-          "ratio": 6.759
-        },
-        {
-          "foreground": "colorTextLabel",
-          "background": "colorBgContainer",
-          "minimum": 4.5,
-          "ratio": 6.978
-        },
-        {
-          "foreground": "colorTextLabel",
-          "background": "colorBgElevated",
-          "minimum": 4.5,
-          "ratio": 6.978
-        },
-        {
-          "foreground": "colorTextPlaceholder",
-          "background": "colorBgLayout",
-          "minimum": 4.5,
-          "ratio": 4.512
-        },
-        {
-          "foreground": "colorTextPlaceholder",
-          "background": "colorBgContainer",
-          "minimum": 4.5,
-          "ratio": 4.605
-        },
-        {
-          "foreground": "colorTextPlaceholder",
-          "background": "colorBgElevated",
-          "minimum": 4.5,
-          "ratio": 4.605
-        },
-        {
-          "foreground": "colorLink",
-          "background": "colorBgLayout",
-          "minimum": 4.5,
-          "ratio": 4.793
-        },
-        {
-          "foreground": "colorLink",
-          "background": "colorBgContainer",
-          "minimum": 4.5,
-          "ratio": 5.225
-        },
-        {
-          "foreground": "colorLink",
-          "background": "colorBgElevated",
-          "minimum": 4.5,
-          "ratio": 5.225
-        },
-        {
-          "foreground": "colorLinkHover",
-          "background": "colorBgLayout",
-          "minimum": 4.5,
-          "ratio": 4.548
-        },
-        {
-          "foreground": "colorLinkHover",
-          "background": "colorBgContainer",
-          "minimum": 4.5,
-          "ratio": 4.958
-        },
-        {
-          "foreground": "colorLinkHover",
-          "background": "colorBgElevated",
-          "minimum": 4.5,
-          "ratio": 4.958
-        },
-        {
-          "foreground": "colorLinkActive",
-          "background": "colorBgLayout",
-          "minimum": 4.5,
-          "ratio": 7.93
-        },
-        {
-          "foreground": "colorLinkActive",
-          "background": "colorBgContainer",
-          "minimum": 4.5,
-          "ratio": 8.646
-        },
-        {
-          "foreground": "colorLinkActive",
-          "background": "colorBgElevated",
-          "minimum": 4.5,
-          "ratio": 8.646
-        },
-        {
-          "foreground": "colorPrimaryText",
-          "background": "colorBgLayout",
-          "minimum": 4.5,
-          "ratio": 4.793
-        },
-        {
-          "foreground": "colorPrimaryText",
-          "background": "colorBgContainer",
-          "minimum": 4.5,
-          "ratio": 5.225
-        },
-        {
-          "foreground": "colorPrimaryText",
-          "background": "colorBgElevated",
-          "minimum": 4.5,
-          "ratio": 5.225
-        },
-        {
-          "foreground": "colorPrimaryTextHover",
-          "background": "colorBgLayout",
-          "minimum": 4.5,
-          "ratio": 4.819
-        },
-        {
-          "foreground": "colorPrimaryTextHover",
-          "background": "colorBgContainer",
-          "minimum": 4.5,
-          "ratio": 5.254
-        },
-        {
-          "foreground": "colorPrimaryTextHover",
-          "background": "colorBgElevated",
-          "minimum": 4.5,
-          "ratio": 5.254
-        },
-        {
-          "foreground": "colorPrimaryTextActive",
-          "background": "colorBgLayout",
-          "minimum": 4.5,
-          "ratio": 7.93
-        },
-        {
-          "foreground": "colorPrimaryTextActive",
-          "background": "colorBgContainer",
-          "minimum": 4.5,
-          "ratio": 8.646
-        },
-        {
-          "foreground": "colorPrimaryTextActive",
-          "background": "colorBgElevated",
-          "minimum": 4.5,
-          "ratio": 8.646
-        },
-        {
-          "foreground": "colorSuccessText",
-          "background": "colorBgLayout",
-          "minimum": 4.5,
-          "ratio": 4.529
-        },
-        {
-          "foreground": "colorSuccessText",
-          "background": "colorBgContainer",
-          "minimum": 4.5,
-          "ratio": 4.938
-        },
-        {
-          "foreground": "colorSuccessText",
-          "background": "colorBgElevated",
-          "minimum": 4.5,
-          "ratio": 4.938
-        },
-        {
-          "foreground": "colorSuccessText",
-          "background": "colorSuccessBg",
-          "minimum": 4.5,
-          "ratio": 4.808
-        },
-        {
-          "foreground": "colorSuccessTextHover",
-          "background": "colorBgLayout",
-          "minimum": 4.5,
-          "ratio": 4.517
-        },
-        {
-          "foreground": "colorSuccessTextHover",
-          "background": "colorBgContainer",
-          "minimum": 4.5,
-          "ratio": 4.925
-        },
-        {
-          "foreground": "colorSuccessTextHover",
-          "background": "colorBgElevated",
-          "minimum": 4.5,
-          "ratio": 4.925
-        },
-        {
-          "foreground": "colorSuccessTextHover",
-          "background": "colorSuccessBg",
-          "minimum": 4.5,
-          "ratio": 4.795
-        },
-        {
-          "foreground": "colorSuccessTextActive",
-          "background": "colorBgLayout",
-          "minimum": 4.5,
-          "ratio": 4.52
-        },
-        {
           "foreground": "colorSuccessTextActive",
           "background": "colorBgContainer",
           "minimum": 4.5,
-          "ratio": 4.928
+          "ratio": 4.803
         },
         {
           "foreground": "colorSuccessTextActive",
           "background": "colorBgElevated",
           "minimum": 4.5,
-          "ratio": 4.928
+          "ratio": 4.803
         },
         {
           "foreground": "colorSuccessTextActive",
           "background": "colorSuccessBg",
           "minimum": 4.5,
-          "ratio": 4.798
+          "ratio": 4.676
         },
         {
           "foreground": "colorWarningText",
           "background": "colorBgLayout",
           "minimum": 4.5,
-          "ratio": 4.541
+          "ratio": 4.523
         },
         {
           "foreground": "colorWarningText",
           "background": "colorBgContainer",
           "minimum": 4.5,
-          "ratio": 4.95
+          "ratio": 4.815
         },
         {
           "foreground": "colorWarningText",
           "background": "colorBgElevated",
           "minimum": 4.5,
-          "ratio": 4.95
+          "ratio": 4.815
         },
         {
           "foreground": "colorWarningText",
           "background": "colorWarningBg",
           "minimum": 4.5,
-          "ratio": 4.76
+          "ratio": 4.63
         },
         {
           "foreground": "colorWarningTextHover",
           "background": "colorBgLayout",
           "minimum": 4.5,
-          "ratio": 4.517
+          "ratio": 4.524
         },
         {
           "foreground": "colorWarningTextHover",
           "background": "colorBgContainer",
           "minimum": 4.5,
-          "ratio": 4.924
+          "ratio": 4.816
         },
         {
           "foreground": "colorWarningTextHover",
           "background": "colorBgElevated",
           "minimum": 4.5,
-          "ratio": 4.924
+          "ratio": 4.816
         },
         {
           "foreground": "colorWarningTextHover",
           "background": "colorWarningBg",
           "minimum": 4.5,
-          "ratio": 4.735
+          "ratio": 4.631
         },
         {
           "foreground": "colorWarningTextActive",
           "background": "colorBgLayout",
           "minimum": 4.5,
-          "ratio": 4.545
+          "ratio": 4.528
         },
         {
           "foreground": "colorWarningTextActive",
           "background": "colorBgContainer",
           "minimum": 4.5,
-          "ratio": 4.955
+          "ratio": 4.821
         },
         {
           "foreground": "colorWarningTextActive",
           "background": "colorBgElevated",
           "minimum": 4.5,
-          "ratio": 4.955
+          "ratio": 4.821
         },
         {
           "foreground": "colorWarningTextActive",
           "background": "colorWarningBg",
           "minimum": 4.5,
-          "ratio": 4.765
+          "ratio": 4.636
         },
         {
           "foreground": "colorErrorText",
           "background": "colorBgLayout",
           "minimum": 4.5,
-          "ratio": 4.532
+          "ratio": 4.641
         },
         {
           "foreground": "colorErrorText",
@@ -9709,7 +10146,7 @@
           "foreground": "colorErrorTextHover",
           "background": "colorBgLayout",
           "minimum": 4.5,
-          "ratio": 4.525
+          "ratio": 4.634
         },
         {
           "foreground": "colorErrorTextHover",
@@ -9733,7 +10170,7 @@
           "foreground": "colorErrorTextActive",
           "background": "colorBgLayout",
           "minimum": 4.5,
-          "ratio": 4.545
+          "ratio": 4.654
         },
         {
           "foreground": "colorErrorTextActive",
@@ -9757,7 +10194,7 @@
           "foreground": "colorInfoText",
           "background": "colorBgLayout",
           "minimum": 4.5,
-          "ratio": 4.645
+          "ratio": 4.757
         },
         {
           "foreground": "colorInfoText",
@@ -9781,7 +10218,7 @@
           "foreground": "colorInfoTextHover",
           "background": "colorBgLayout",
           "minimum": 4.5,
-          "ratio": 4.659
+          "ratio": 4.771
         },
         {
           "foreground": "colorInfoTextHover",
@@ -9805,7 +10242,7 @@
           "foreground": "colorInfoTextActive",
           "background": "colorBgLayout",
           "minimum": 4.5,
-          "ratio": 5.65
+          "ratio": 5.786
         },
         {
           "foreground": "colorInfoTextActive",
@@ -9829,55 +10266,55 @@
           "foreground": "colorPrimary",
           "background": "colorPrimaryBg",
           "minimum": 4.5,
-          "ratio": 4.513
+          "ratio": 4.816
         },
         {
           "foreground": "colorPrimaryText",
           "background": "colorPrimaryBg",
           "minimum": 4.5,
-          "ratio": 4.513
+          "ratio": 4.816
         },
         {
           "foreground": "colorPrimaryTextHover",
           "background": "colorPrimaryBg",
           "minimum": 4.5,
-          "ratio": 4.538
+          "ratio": 4.838
         },
         {
           "foreground": "colorPrimaryTextActive",
           "background": "colorPrimaryBg",
           "minimum": 4.5,
-          "ratio": 7.467
+          "ratio": 8.201
         },
         {
           "foreground": "colorPrimary",
           "background": "colorPrimaryBgHover",
           "minimum": 4.5,
-          "ratio": 4.514
+          "ratio": 4.545
         },
         {
           "foreground": "colorPrimaryText",
           "background": "colorPrimaryBgHover",
           "minimum": 4.5,
-          "ratio": 4.514
+          "ratio": 4.545
         },
         {
           "foreground": "colorPrimaryTextHover",
           "background": "colorPrimaryBgHover",
           "minimum": 4.5,
-          "ratio": 4.538
+          "ratio": 4.566
         },
         {
           "foreground": "colorPrimaryTextActive",
           "background": "colorPrimaryBgHover",
           "minimum": 4.5,
-          "ratio": 7.468
+          "ratio": 7.74
         },
         {
           "foreground": "colorTextLightSolid",
           "background": "colorPrimary",
           "minimum": 4.5,
-          "ratio": 5.225
+          "ratio": 5.423
         },
         {
           "foreground": "colorTextLightSolid",
@@ -9889,7 +10326,7 @@
           "foreground": "colorTextLightSolid",
           "background": "colorPrimaryHover",
           "minimum": 4.5,
-          "ratio": 4.558
+          "ratio": 4.606
         },
         {
           "foreground": "colorTextLightSolid",
@@ -9901,7 +10338,7 @@
           "foreground": "colorTextLightSolid",
           "background": "colorPrimaryActive",
           "minimum": 4.5,
-          "ratio": 8.646
+          "ratio": 9.234
         },
         {
           "foreground": "colorTextLightSolid",
@@ -9913,19 +10350,19 @@
           "foreground": "colorPrimary",
           "background": "colorBgLayout",
           "minimum": 3,
-          "ratio": 4.793
+          "ratio": 5.094
         },
         {
           "foreground": "colorPrimary",
           "background": "colorBgContainer",
           "minimum": 3,
-          "ratio": 5.225
+          "ratio": 5.423
         },
         {
           "foreground": "colorPrimary",
           "background": "colorBgElevated",
           "minimum": 3,
-          "ratio": 5.225
+          "ratio": 5.423
         },
         {
           "foreground": "colorTextLightSolid",
@@ -9939,49 +10376,49 @@
           "foreground": "colorText",
           "background": "colorBgLayout",
           "minimum": 4.5,
-          "ratio": 14.841
+          "ratio": 17.247
         },
         {
           "foreground": "colorText",
           "background": "colorBgContainer",
           "minimum": 4.5,
-          "ratio": 13.402
+          "ratio": 15.842
         },
         {
           "foreground": "colorText",
           "background": "colorBgElevated",
           "minimum": 4.5,
-          "ratio": 12.182
+          "ratio": 13.729
         },
         {
           "foreground": "colorTextSecondary",
           "background": "colorBgLayout",
           "minimum": 4.5,
-          "ratio": 8.601
+          "ratio": 9.508
         },
         {
           "foreground": "colorTextSecondary",
           "background": "colorBgContainer",
           "minimum": 4.5,
-          "ratio": 8.186
+          "ratio": 8.733
         },
         {
           "foreground": "colorTextSecondary",
           "background": "colorBgElevated",
           "minimum": 4.5,
-          "ratio": 7.652
+          "ratio": 7.568
         },
         {
           "foreground": "colorTextTertiary",
           "background": "colorBgLayout",
           "minimum": 4.5,
-          "ratio": 4.561
+          "ratio": 4.863
         },
         {
           "foreground": "colorTextTertiary",
           "background": "colorBgContainer",
           "minimum": 4.5,
-          "ratio": 4.656
+          "ratio": 4.782
         },
         {
           "foreground": "colorTextTertiary",
@@ -9993,13 +10430,13 @@
           "foreground": "colorTextDescription",
           "background": "colorBgLayout",
           "minimum": 4.5,
-          "ratio": 4.561
+          "ratio": 4.863
         },
         {
           "foreground": "colorTextDescription",
           "background": "colorBgContainer",
           "minimum": 4.5,
-          "ratio": 4.656
+          "ratio": 4.782
         },
         {
           "foreground": "colorTextDescription",
@@ -10011,31 +10448,31 @@
           "foreground": "colorTextLabel",
           "background": "colorBgLayout",
           "minimum": 4.5,
-          "ratio": 8.601
+          "ratio": 9.508
         },
         {
           "foreground": "colorTextLabel",
           "background": "colorBgContainer",
           "minimum": 4.5,
-          "ratio": 8.186
+          "ratio": 8.733
         },
         {
           "foreground": "colorTextLabel",
           "background": "colorBgElevated",
           "minimum": 4.5,
-          "ratio": 7.652
+          "ratio": 7.568
         },
         {
           "foreground": "colorTextPlaceholder",
           "background": "colorBgLayout",
           "minimum": 4.5,
-          "ratio": 4.561
+          "ratio": 4.863
         },
         {
           "foreground": "colorTextPlaceholder",
           "background": "colorBgContainer",
           "minimum": 4.5,
-          "ratio": 4.656
+          "ratio": 4.782
         },
         {
           "foreground": "colorTextPlaceholder",
@@ -10047,127 +10484,127 @@
           "foreground": "colorLink",
           "background": "colorBgLayout",
           "minimum": 4.5,
-          "ratio": 6.576
+          "ratio": 8.131
         },
         {
           "foreground": "colorLink",
           "background": "colorBgContainer",
           "minimum": 4.5,
-          "ratio": 5.768
+          "ratio": 7.469
         },
         {
           "foreground": "colorLink",
           "background": "colorBgElevated",
           "minimum": 4.5,
-          "ratio": 5.161
+          "ratio": 6.472
         },
         {
           "foreground": "colorLinkHover",
           "background": "colorBgLayout",
           "minimum": 4.5,
-          "ratio": 5.787
+          "ratio": 5.672
         },
         {
           "foreground": "colorLinkHover",
           "background": "colorBgContainer",
           "minimum": 4.5,
-          "ratio": 5.077
+          "ratio": 5.21
         },
         {
           "foreground": "colorLinkHover",
           "background": "colorBgElevated",
           "minimum": 4.5,
-          "ratio": 4.542
+          "ratio": 4.515
         },
         {
           "foreground": "colorLinkActive",
           "background": "colorBgLayout",
           "minimum": 4.5,
-          "ratio": 5.777
+          "ratio": 5.707
         },
         {
           "foreground": "colorLinkActive",
           "background": "colorBgContainer",
           "minimum": 4.5,
-          "ratio": 5.068
+          "ratio": 5.242
         },
         {
           "foreground": "colorLinkActive",
           "background": "colorBgElevated",
           "minimum": 4.5,
-          "ratio": 4.535
+          "ratio": 4.543
         },
         {
           "foreground": "colorPrimaryText",
           "background": "colorBgLayout",
           "minimum": 4.5,
-          "ratio": 6.576
+          "ratio": 8.131
         },
         {
           "foreground": "colorPrimaryText",
           "background": "colorBgContainer",
           "minimum": 4.5,
-          "ratio": 5.768
+          "ratio": 7.469
         },
         {
           "foreground": "colorPrimaryText",
           "background": "colorBgElevated",
           "minimum": 4.5,
-          "ratio": 5.161
+          "ratio": 6.472
         },
         {
           "foreground": "colorPrimaryTextHover",
           "background": "colorBgLayout",
           "minimum": 4.5,
-          "ratio": 8.568
+          "ratio": 10.471
         },
         {
           "foreground": "colorPrimaryTextHover",
           "background": "colorBgContainer",
           "minimum": 4.5,
-          "ratio": 7.516
+          "ratio": 9.618
         },
         {
           "foreground": "colorPrimaryTextHover",
           "background": "colorBgElevated",
           "minimum": 4.5,
-          "ratio": 6.725
+          "ratio": 8.335
         },
         {
           "foreground": "colorPrimaryTextActive",
           "background": "colorBgLayout",
           "minimum": 4.5,
-          "ratio": 6.552
+          "ratio": 8.205
         },
         {
           "foreground": "colorPrimaryTextActive",
           "background": "colorBgContainer",
           "minimum": 4.5,
-          "ratio": 5.748
+          "ratio": 7.536
         },
         {
           "foreground": "colorPrimaryTextActive",
           "background": "colorBgElevated",
           "minimum": 4.5,
-          "ratio": 5.143
+          "ratio": 6.531
         },
         {
           "foreground": "colorSuccessText",
           "background": "colorBgLayout",
           "minimum": 4.5,
-          "ratio": 7.047
+          "ratio": 6.396
         },
         {
           "foreground": "colorSuccessText",
           "background": "colorBgContainer",
           "minimum": 4.5,
-          "ratio": 6.182
+          "ratio": 5.874
         },
         {
           "foreground": "colorSuccessText",
           "background": "colorBgElevated",
           "minimum": 4.5,
-          "ratio": 5.531
+          "ratio": 5.091
         },
         {
           "foreground": "colorSuccessText",
@@ -10179,19 +10616,19 @@
           "foreground": "colorSuccessTextHover",
           "background": "colorBgLayout",
           "minimum": 4.5,
-          "ratio": 9.037
+          "ratio": 8.202
         },
         {
           "foreground": "colorSuccessTextHover",
           "background": "colorBgContainer",
           "minimum": 4.5,
-          "ratio": 7.928
+          "ratio": 7.533
         },
         {
           "foreground": "colorSuccessTextHover",
           "background": "colorBgElevated",
           "minimum": 4.5,
-          "ratio": 7.093
+          "ratio": 6.528
         },
         {
           "foreground": "colorSuccessTextHover",
@@ -10203,43 +10640,43 @@
           "foreground": "colorSuccessTextActive",
           "background": "colorBgLayout",
           "minimum": 4.5,
-          "ratio": 5.802
+          "ratio": 5.673
         },
         {
           "foreground": "colorSuccessTextActive",
           "background": "colorBgContainer",
           "minimum": 4.5,
-          "ratio": 5.09
+          "ratio": 5.211
         },
         {
           "foreground": "colorSuccessTextActive",
           "background": "colorBgElevated",
           "minimum": 4.5,
-          "ratio": 4.554
+          "ratio": 4.516
         },
         {
           "foreground": "colorSuccessTextActive",
           "background": "colorSuccessBg",
           "minimum": 4.5,
-          "ratio": 4.521
+          "ratio": 4.872
         },
         {
           "foreground": "colorWarningText",
           "background": "colorBgLayout",
           "minimum": 4.5,
-          "ratio": 8.292
+          "ratio": 7.526
         },
         {
           "foreground": "colorWarningText",
           "background": "colorBgContainer",
           "minimum": 4.5,
-          "ratio": 7.275
+          "ratio": 6.912
         },
         {
           "foreground": "colorWarningText",
           "background": "colorBgElevated",
           "minimum": 4.5,
-          "ratio": 6.509
+          "ratio": 5.99
         },
         {
           "foreground": "colorWarningText",
@@ -10251,19 +10688,19 @@
           "foreground": "colorWarningTextHover",
           "background": "colorBgLayout",
           "minimum": 4.5,
-          "ratio": 10.938
+          "ratio": 9.927
         },
         {
           "foreground": "colorWarningTextHover",
           "background": "colorBgContainer",
           "minimum": 4.5,
-          "ratio": 9.596
+          "ratio": 9.118
         },
         {
           "foreground": "colorWarningTextHover",
           "background": "colorBgElevated",
           "minimum": 4.5,
-          "ratio": 8.585
+          "ratio": 7.902
         },
         {
           "foreground": "colorWarningTextHover",
@@ -10275,67 +10712,67 @@
           "foreground": "colorWarningTextActive",
           "background": "colorBgLayout",
           "minimum": 4.5,
-          "ratio": 6.012
+          "ratio": 5.725
         },
         {
           "foreground": "colorWarningTextActive",
           "background": "colorBgContainer",
           "minimum": 4.5,
-          "ratio": 5.274
+          "ratio": 5.258
         },
         {
           "foreground": "colorWarningTextActive",
           "background": "colorBgElevated",
           "minimum": 4.5,
-          "ratio": 4.719
+          "ratio": 4.557
         },
         {
           "foreground": "colorWarningTextActive",
           "background": "colorWarningBg",
           "minimum": 4.5,
-          "ratio": 4.526
+          "ratio": 4.749
         },
         {
           "foreground": "colorErrorText",
           "background": "colorBgLayout",
           "minimum": 4.5,
-          "ratio": 5.746
+          "ratio": 5.667
         },
         {
           "foreground": "colorErrorText",
           "background": "colorBgContainer",
           "minimum": 4.5,
-          "ratio": 5.041
+          "ratio": 5.205
         },
         {
           "foreground": "colorErrorText",
           "background": "colorBgElevated",
           "minimum": 4.5,
-          "ratio": 4.51
+          "ratio": 4.511
         },
         {
           "foreground": "colorErrorText",
           "background": "colorErrorBg",
           "minimum": 4.5,
-          "ratio": 4.652
+          "ratio": 5.056
         },
         {
           "foreground": "colorErrorTextHover",
           "background": "colorBgLayout",
           "minimum": 4.5,
-          "ratio": 6.874
+          "ratio": 6.238
         },
         {
           "foreground": "colorErrorTextHover",
           "background": "colorBgContainer",
           "minimum": 4.5,
-          "ratio": 6.03
+          "ratio": 5.73
         },
         {
           "foreground": "colorErrorTextHover",
           "background": "colorBgElevated",
           "minimum": 4.5,
-          "ratio": 5.395
+          "ratio": 4.966
         },
         {
           "foreground": "colorErrorTextHover",
@@ -10347,151 +10784,151 @@
           "foreground": "colorErrorTextActive",
           "background": "colorBgLayout",
           "minimum": 4.5,
-          "ratio": 5.776
+          "ratio": 5.676
         },
         {
           "foreground": "colorErrorTextActive",
           "background": "colorBgContainer",
           "minimum": 4.5,
-          "ratio": 5.067
+          "ratio": 5.213
         },
         {
           "foreground": "colorErrorTextActive",
           "background": "colorBgElevated",
           "minimum": 4.5,
-          "ratio": 4.534
+          "ratio": 4.518
         },
         {
           "foreground": "colorErrorTextActive",
           "background": "colorErrorBg",
           "minimum": 4.5,
-          "ratio": 4.677
+          "ratio": 5.064
         },
         {
           "foreground": "colorInfoText",
           "background": "colorBgLayout",
           "minimum": 4.5,
-          "ratio": 5.765
+          "ratio": 5.676
         },
         {
           "foreground": "colorInfoText",
           "background": "colorBgContainer",
           "minimum": 4.5,
-          "ratio": 5.057
+          "ratio": 5.213
         },
         {
           "foreground": "colorInfoText",
           "background": "colorBgElevated",
           "minimum": 4.5,
-          "ratio": 4.525
+          "ratio": 4.518
         },
         {
           "foreground": "colorInfoText",
           "background": "colorInfoBg",
           "minimum": 4.5,
-          "ratio": 4.773
+          "ratio": 5.177
         },
         {
           "foreground": "colorInfoTextHover",
           "background": "colorBgLayout",
           "minimum": 4.5,
-          "ratio": 5.936
+          "ratio": 5.71
         },
         {
           "foreground": "colorInfoTextHover",
           "background": "colorBgContainer",
           "minimum": 4.5,
-          "ratio": 5.207
+          "ratio": 5.245
         },
         {
           "foreground": "colorInfoTextHover",
           "background": "colorBgElevated",
           "minimum": 4.5,
-          "ratio": 4.659
+          "ratio": 4.545
         },
         {
           "foreground": "colorInfoTextHover",
           "background": "colorInfoBg",
           "minimum": 4.5,
-          "ratio": 4.914
+          "ratio": 5.208
         },
         {
           "foreground": "colorInfoTextActive",
           "background": "colorBgLayout",
           "minimum": 4.5,
-          "ratio": 5.792
+          "ratio": 5.676
         },
         {
           "foreground": "colorInfoTextActive",
           "background": "colorBgContainer",
           "minimum": 4.5,
-          "ratio": 5.081
+          "ratio": 5.214
         },
         {
           "foreground": "colorInfoTextActive",
           "background": "colorBgElevated",
           "minimum": 4.5,
-          "ratio": 4.546
+          "ratio": 4.518
         },
         {
           "foreground": "colorInfoTextActive",
           "background": "colorInfoBg",
           "minimum": 4.5,
-          "ratio": 4.795
+          "ratio": 5.178
         },
         {
           "foreground": "colorPrimary",
           "background": "colorPrimaryBg",
           "minimum": 4.5,
-          "ratio": 4.55
+          "ratio": 5.354
         },
         {
           "foreground": "colorPrimaryText",
           "background": "colorPrimaryBg",
           "minimum": 4.5,
-          "ratio": 4.55
+          "ratio": 5.354
         },
         {
           "foreground": "colorPrimaryTextHover",
           "background": "colorPrimaryBg",
           "minimum": 4.5,
-          "ratio": 5.928
+          "ratio": 6.895
         },
         {
           "foreground": "colorPrimaryTextActive",
           "background": "colorPrimaryBg",
           "minimum": 4.5,
-          "ratio": 4.534
+          "ratio": 5.403
         },
         {
           "foreground": "colorPrimary",
           "background": "colorPrimaryBgHover",
           "minimum": 4.5,
-          "ratio": 4.546
+          "ratio": 4.507
         },
         {
           "foreground": "colorPrimaryText",
           "background": "colorPrimaryBgHover",
           "minimum": 4.5,
-          "ratio": 4.546
+          "ratio": 4.507
         },
         {
           "foreground": "colorPrimaryTextHover",
           "background": "colorPrimaryBgHover",
           "minimum": 4.5,
-          "ratio": 5.923
+          "ratio": 5.803
         },
         {
           "foreground": "colorPrimaryTextActive",
           "background": "colorPrimaryBgHover",
           "minimum": 4.5,
-          "ratio": 4.53
+          "ratio": 4.548
         },
         {
           "foreground": "colorBgContainer",
           "background": "colorPrimary",
           "minimum": 4.5,
-          "ratio": 5.768
+          "ratio": 7.469
         },
         {
           "foreground": "colorTextLightSolid",
@@ -10503,7 +10940,7 @@
           "foreground": "colorBgContainer",
           "background": "colorPrimaryHover",
           "minimum": 4.5,
-          "ratio": 7.516
+          "ratio": 9.618
         },
         {
           "foreground": "colorTextLightSolid",
@@ -10515,7 +10952,7 @@
           "foreground": "colorBgContainer",
           "background": "colorPrimaryActive",
           "minimum": 4.5,
-          "ratio": 4.513
+          "ratio": 4.826
         },
         {
           "foreground": "colorTextLightSolid",
@@ -10527,19 +10964,19 @@
           "foreground": "colorPrimary",
           "background": "colorBgLayout",
           "minimum": 3,
-          "ratio": 6.576
+          "ratio": 8.131
         },
         {
           "foreground": "colorPrimary",
           "background": "colorBgContainer",
           "minimum": 3,
-          "ratio": 5.768
+          "ratio": 7.469
         },
         {
           "foreground": "colorPrimary",
           "background": "colorBgElevated",
           "minimum": 3,
-          "ratio": 5.161
+          "ratio": 6.472
         },
         {
           "foreground": "colorTextLightSolid",

@@ -62,15 +62,21 @@ function readableColor(value, backgrounds, minimum, target) {
   throw new Error(`Cannot make ${value} readable on ${backgrounds.join(', ')}`);
 }
 
+// Resolve product surfaces before deriving aliases and measuring contrast.
+export function cohesionSurfaceAlgorithm(seedToken, mapToken) {
+  const dark = luminance(parseColor(mapToken.colorBgContainer)) < 0.5;
+  return { ...mapToken, ...source.surfaces[dark ? 'dark' : 'light'] };
+}
+
 /**
  * This official algorithm extension is shared by ConfigProvider and generation.
  * Map-token corrections happen before Ant Design derives aliases, so selected
  * fills, descriptions, outlines and all components stay in the same system.
  */
 export function cohesionAccessibilityAlgorithm(seedToken, mapToken) {
+  const dark = luminance(parseColor(mapToken.colorBgContainer)) < 0.5;
   const token = { ...mapToken };
   const backgrounds = [token.colorBgLayout, token.colorBgContainer, token.colorBgElevated];
-  const dark = luminance(parseColor(token.colorBgContainer)) < 0.5;
   const minimum = source.accessibility.minimumTextContrast;
   for (const key of source.accessibility.textTokens) {
     const family = key.match(/^color(Success|Warning|Error|Info)Text/)?.[1];
@@ -78,7 +84,7 @@ export function cohesionAccessibilityAlgorithm(seedToken, mapToken) {
     token[key] = readableColor(token[key], surfaces, minimum, dark ? '#ffffff' : '#000000');
   }
   // A brighter dark-theme primary is readable in tabs, selection and navigation.
-  // Its Button primaryColor uses the official dark container role; danger keeps
+  // Its Button primaryColor uses the shared dark container role; danger keeps
   // the official light solid foreground in both themes.
   for (const key of source.accessibility.solidButtonTokens) {
     const foreground = dark && key.startsWith('colorPrimary') ? token.colorBgContainer : token.colorWhite;
@@ -119,7 +125,7 @@ export function createCohesionTheme({ mode = 'light', compact = false, reducedMo
   if (!configCache.has(key)) {
     const algorithms = [mode === 'dark' ? theme.darkAlgorithm : theme.defaultAlgorithm];
     if (compact) algorithms.push(theme.compactAlgorithm);
-    algorithms.push(cohesionAccessibilityAlgorithm);
+    algorithms.push(cohesionSurfaceAlgorithm, cohesionAccessibilityAlgorithm);
     const base = { algorithm: algorithms, token: { ...source.token, ...source.modeToken[mode] } };
     const resolved = theme.getDesignToken(base);
     const config = {
