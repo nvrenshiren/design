@@ -74,7 +74,7 @@ function ActionExamples() {
           <Dropdown menu={{ items: [
             { key: 'copy', label: '复制演示文档', icon: <CopyOutlined /> },
             { key: 'download', label: '导出 Markdown', icon: <DownloadOutlined /> },
-          ].map((item, index) => ({ ...item, className: 'cohesion-motion-menu-item', style: { '--cohesion-motion-delay': `${index * 24}ms` } })), onClick: ({ key }) => message.info(key === 'copy' ? '已创建演示副本' : '导出操作演示完成') }}>
+          ].map((item, index) => ({ ...item, className: 'whzhuke-motion-menu-item', style: { '--whzhuke-motion-delay': `${index * 24}ms` } })), onClick: ({ key }) => message.info(key === 'copy' ? '已创建演示副本' : '导出操作演示完成') }}>
             <Button icon={<MoreOutlined />} aria-label="更多文档操作" />
           </Dropdown>
           <Button onClick={() => message.info('预览已是当前示例的完整内容')}>预览</Button>
@@ -180,7 +180,7 @@ function FeedbackExamples() {
     <Example title="按任务选择反馈容器" description="短提示不打断工作；抽屉保留列表上下文；确认框保护有后果的操作。">
       <Space wrap><Button onClick={() => message.success('演示链接已复制')}>显示成功提示</Button><Button ref={drawerTrigger} onClick={() => setDrawer(true)}>打开详情抽屉</Button><Button onClick={() => modal.confirm({ title: '归档演示空间？', content: '空间成员将无法继续编辑，已发布内容不受影响。你可以稍后恢复空间。', okText: '归档空间', cancelText: '取消', onOk: () => message.success('演示空间已归档') })}>显示操作确认</Button></Space>
       <Drawer title="内容详情" size="min(480px, 100vw)" open={drawer} onClose={() => setDrawer(false)} afterOpenChange={open => { if (!open) requestAnimationFrame(restoreDrawerFocus); }} destroyOnHidden footer={<Button type="primary" onClick={() => setDrawer(false)}>完成查看</Button>}>
-        <div className="cohesion-motion-dialog-content"><Tag color="success">已发布</Tag><h2 className="ds-drawer-title tw:[font-size:24px] tw:leading-[1.45] tw:[letter-spacing:-.02em] tw:m-[20px_0_12px]">让团队的每次协作更清晰</h2><p className="ds-muted tw:[font-size:13px] tw:leading-[1.7] tw:text-[var(--ds-muted)]">此处展示演示内容。详情抽屉让用户查看信息时，仍能保留原列表的位置与筛选状态。</p><dl className="ds-detail-list tw:m-[28px_0] tw:[&>div]:grid tw:[&>div]:[grid-template-columns:90px_1fr] tw:[&>div]:gap-5 tw:[&>div]:p-[14px_0] tw:[&>div]:[border-bottom:1px_solid_var(--ds-example-border)] tw:[&_dt]:text-[var(--ds-example-muted)] tw:[&_dd]:m-0 tw:[&_dd]:[overflow-wrap:anywhere] tw:at-most-700:[&>div]:[grid-template-columns:76px_1fr] tw:at-most-700:[&>div]:gap-3"><div><dt>所属空间</dt><dd>品牌内容</dd></div><div><dt>创建人</dt><dd>周予</dd></div><div><dt>更新时间</dt><dd>2026-10-19 14:32</dd></div></dl></div>
+        <div className="whzhuke-motion-dialog-content"><Tag color="success">已发布</Tag><h2 className="ds-drawer-title tw:[font-size:24px] tw:leading-[1.45] tw:[letter-spacing:-.02em] tw:m-[20px_0_12px]">让团队的每次协作更清晰</h2><p className="ds-muted tw:[font-size:13px] tw:leading-[1.7] tw:text-[var(--ds-muted)]">此处展示演示内容。详情抽屉让用户查看信息时，仍能保留原列表的位置与筛选状态。</p><dl className="ds-detail-list tw:m-[28px_0] tw:[&>div]:grid tw:[&>div]:[grid-template-columns:90px_1fr] tw:[&>div]:gap-5 tw:[&>div]:p-[14px_0] tw:[&>div]:[border-bottom:1px_solid_var(--ds-example-border)] tw:[&_dt]:text-[var(--ds-example-muted)] tw:[&_dd]:m-0 tw:[&_dd]:[overflow-wrap:anywhere] tw:at-most-700:[&>div]:[grid-template-columns:76px_1fr] tw:at-most-700:[&>div]:gap-3"><div><dt>所属空间</dt><dd>品牌内容</dd></div><div><dt>创建人</dt><dd>周予</dd></div><div><dt>更新时间</dt><dd>2026-10-19 14:32</dd></div></dl></div>
       </Drawer>
     </Example>
     <Example title="等待与空白都提供方向" description="骨架保留内容布局；空状态说明当前原因，并给出可执行的下一步。">
@@ -223,7 +223,7 @@ function ContentExamples() {
     <Example title="内容卡片有自己的阅读节奏" description="封面先吸引注意，标题说明主题，作者与时长提供判断依据。内容色用作分类与氛围，不覆盖操作语义。" note="封面使用逐科的静态信号图形示意；正式产品需替换为有授权来源的真实素材。">
       <div className="tw:grid tw:[grid-template-columns:1.05fr_.95fr] tw:gap-5 tw:items-stretch tw:at-most-767:[grid-template-columns:1fr]">
         <article className="tw:relative tw:min-h-[280px] tw:overflow-hidden tw:rounded-[12px] tw:text-white tw:[background:linear-gradient(120deg,#102923,#123A35_58%,#104351)]">
-          <img className="tw:absolute tw:inset-0 tw:h-full tw:w-full tw:object-cover tw:opacity-[.9]" src="./dist/graphics/cohesion-signal.svg" alt="青蓝与青柠色构成的逐科声音信号封面" />
+          <img className="tw:absolute tw:inset-0 tw:h-full tw:w-full tw:object-cover tw:opacity-[.9]" src="./dist/graphics/whzhuke-signal.svg" alt="青蓝与青柠色构成的逐科声音信号封面" />
           <div className="tw:absolute tw:inset-x-0 tw:bottom-0 tw:p-6 tw:[background:linear-gradient(transparent,rgba(4,20,20,.86))]"><span className="tw:text-[#9AE4C1] tw:[font-size:10px] tw:[letter-spacing:.12em] tw:font-semibold">FIELD NOTES / 声音专题</span><h3 className="tw:max-w-[18ch] tw:m-[9px_0] tw:[font-size:23px] tw:leading-[1.3] tw:font-semibold">从一段声音，找到内容的节奏</h3><div className="tw:flex tw:items-center tw:justify-between tw:gap-3 tw:text-[rgba(255,255,255,.72)] tw:[font-size:11px]"><span>whzhuke 编辑部 · 08 分钟</span><Button type="text" className="tw:text-white! tw:min-h-11" icon={<PlayCircleOutlined />} aria-label="播放声音专题演示" onClick={() => message.info('正在播放内容体验演示')} /></div></div>
         </article>
         <div className="tw:flex tw:flex-col tw:gap-4">

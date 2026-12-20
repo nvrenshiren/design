@@ -1,5 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { cohesionBaseClasses } from '../css/cohesion-base.classes.mjs';
+import { whzhukeBaseClasses } from '../css/whzhuke-base.classes.mjs';
 import { useReducedMotion } from './hooks.jsx';
 
 /** Canvas wrapper for js/orbs-engine.js + js/orbs-presets.js.
@@ -128,9 +128,9 @@ export function ThinkingOrb({ state = 'breathing', size = 64, speed = 1, theme =
   }, [knownState, pixels, rate, dark, paused, reduced]);
 
   return (
-    <span {...props} className={[cohesionBaseClasses.orb, className].filter(Boolean).join(' ')} data-orb-status={status} style={{ '--orb-size': `${pixels}px`, ...style }}>
-      <canvas ref={canvasRef} role="img" aria-label={label} className={cohesionBaseClasses.orbCanvas}>{label}</canvas>
-      {status === 'error' && <span role="img" aria-label={label} className={cohesionBaseClasses.orbFallback}>{label}</span>}
+    <span {...props} className={[whzhukeBaseClasses.orb, className].filter(Boolean).join(' ')} data-orb-status={status} style={{ '--orb-size': `${pixels}px`, ...style }}>
+      <canvas ref={canvasRef} role="img" aria-label={label} className={whzhukeBaseClasses.orbCanvas}>{label}</canvas>
+      {status === 'error' && <span role="img" aria-label={label} className={whzhukeBaseClasses.orbFallback}>{label}</span>}
     </span>
   );
 }

@@ -33,8 +33,8 @@ export async function buildSite(root, { check = false } = {}) {
   for (const [path, source] of files) {
     const destination = resolve(output, path);
     let data = await readFile(resolve(root, source));
-    if (path === 'README.md' || path === 'DESIGN.md') {
-      data = Buffer.from(data.toString('utf8').replaceAll('](distribution/', '](dist/'));
+    if (path.endsWith('.md')) {
+      data = Buffer.from(data.toString('utf8').replace(/\]\((\.\.\/)?distribution\//g, ']($1dist/'));
     }
     if (check) {
       const current = await readFile(destination).catch(() => null);

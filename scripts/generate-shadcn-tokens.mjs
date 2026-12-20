@@ -1,9 +1,9 @@
 import { readFile, writeFile } from 'node:fs/promises';
-import { getCohesionShadcnTheme } from '../theme/create-shadcn-theme.mjs';
+import { getWhzhukeShadcnTheme } from '../theme/create-shadcn-theme.mjs';
 
 const unknown = process.argv.slice(2).filter(argument => argument !== '--check');
 if (unknown.length) throw new Error(`Unknown argument: ${unknown.join(', ')}`);
-const source = getCohesionShadcnTheme();
+const source = getWhzhukeShadcnTheme();
 const snapshot = new URL('../theme/shadcn-tokens.json', import.meta.url);
 const json = `${JSON.stringify(source, null, 2)}\n`;
 const targets = {

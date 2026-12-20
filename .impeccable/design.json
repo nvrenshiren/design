@@ -4,7 +4,7 @@
   "title": "Design System: whzhuke 逐科",
   "extensions": {
     "provenance": {
-      "source": "theme/cohesion-theme.json",
+      "source": "theme/whzhuke-theme.json",
       "factory": "theme/create-theme.mjs",
       "snapshot": "tokens/tokens.json",
       "generator": "scripts/generate-antd-tokens.mjs",
@@ -45,7 +45,7 @@
           "preview/shadcn/LICENSE.md",
           "vendor/shadcn-ui.LICENSE.txt"
         ],
-        "brandSource": "theme/cohesion-theme.json",
+        "brandSource": "theme/whzhuke-theme.json",
         "factory": "theme/create-shadcn-theme.mjs",
         "snapshot": "theme/shadcn-tokens.json",
         "theme": "whzhuke",
@@ -1081,9 +1081,9 @@
       },
       "baseAndOrb": {
         "prefix": "cb",
-        "source": "styles/cohesion-base.css",
-        "classes": "styles/cohesion-base.classes.mjs",
-        "generated": "dist/css/cohesion-base.css",
+        "source": "styles/whzhuke-base.css",
+        "classes": "styles/whzhuke-base.classes.mjs",
+        "generated": "distribution/css/whzhuke-base.css",
         "integration": "消费者加载编译sheet并应用类模块；不自动重置全局body。"
       },
       "guard": "scripts/verify-tailwind-sources.mjs",
@@ -1234,7 +1234,7 @@
       }
     ],
     "dos": [
-      "Do 分别通过 createCohesionTheme 或 create-shadcn-theme 的生成变量接入对应体系，保持共享品牌来源与各自官方比例。",
+      "Do 分别通过 createWhzhukeTheme 或 create-shadcn-theme 的生成变量接入对应体系，保持共享品牌来源与各自官方比例。",
       "Do 在浅深主题下保留任务结构、状态意义和操作层级；Ant Design 两种密度服从其官方算法。",
       "Do 为固定独立主题样例隔离 ConfigProvider 继承，并让 shadcn 浮层留在相同主题作用域。",
       "Do 给表单提供可理解的标签、校验与恢复方式；给图标操作提供可访问名称。",

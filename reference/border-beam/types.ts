@@ -25,9 +25,9 @@ export type BorderBeamTheme = 'dark' | 'light' | 'auto';
  * - 'mono': Monochromatic grayscale
  * - 'ocean': Blue and purple tones
  * - 'sunset': Warm orange, yellow, and red tones
- * - 'cohesion': whzhuke logo green, lime, and cyan
+ * - 'whzhuke': whzhuke logo green, lime, and cyan
  */
-export type BorderBeamColorVariant = 'colorful' | 'mono' | 'ocean' | 'sunset' | 'cohesion';
+export type BorderBeamColorVariant = 'colorful' | 'mono' | 'ocean' | 'sunset' | 'whzhuke';
 
 /**
  * Configuration for a size preset
@@ -79,7 +79,7 @@ export interface BorderBeamProps extends Omit<HTMLAttributes<HTMLDivElement>, 'c
    * - 'mono': Monochromatic grayscale
    * - 'ocean': Blue and purple tones
    * - 'sunset': Warm orange, yellow, and red tones
-   * - 'cohesion': whzhuke logo green, lime, and cyan
+   * - 'whzhuke': whzhuke logo green, lime, and cyan
    * @default 'colorful'
    */
   colorVariant?: BorderBeamColorVariant;

@@ -14,7 +14,7 @@
 | 按舞台几何变化的彩屑轨迹 | `pro-confetti.tsx` 的有限轨迹数据；`preview/shadcn/lib/motion-styles.tsx` | `MotionStyles` 使用结构化 frames，经 CSSOM 写入实例拥有的 adopted sheet；浏览器 CSS3 插值，卸载／重放清理 |
 | 原 27 项动效参考 | `reference/transitions/classes.mjs` 的 `mr:` 类组合与 `motions.mjs` 动效配置 | Tailwind 生成 `vendor/motion-reference.css` 和兼容的 `vendor/transitions.css`，原入口与行为保留 |
 | BorderBeam | `reference/border-beam/classes.ts` 的 `bb:` 工具类及有类型的动效模型 | Tailwind 样式编入独立品牌参考资源，保持预设和生命周期 |
-| 可选基础样式与 ThinkingOrb | `styles/cohesion-base.classes.mjs` 的 `cb:` 类组合；`styles/cohesion-base.css` 为 Tailwind 入口 | `scripts/sync-preview.mjs` 生成 `dist/css/cohesion-base.css` 与类模块镜像；消费者加载编译样式并应用类组合 |
+| 可选基础样式与 ThinkingOrb | `styles/whzhuke-base.classes.mjs` 的 `cb:` 类组合；`styles/whzhuke-base.css` 为 Tailwind 入口 | `scripts/sync-preview.mjs` 生成 `distribution/css/whzhuke-base.css` 与类模块镜像；消费者加载编译样式并应用类组合 |
 
 本轮没有新增依赖，没有引入 UnoCSS。自有普通选择器的样式已写入使用处的工具类；没有把整组旧规则藏进新的 `rules` 对象、`@apply` 或插件来冒充迁移。静态关键帧属于动画配置，动态几何、索引与状态派生值通过 CSS 自定义属性传入。生成 CSS、主题变量、第三方官方样式及结构化动效关键帧仍然存在，不能将本轮描述为“不再使用 CSS”。
 
@@ -55,7 +55,7 @@ export function Example() {
 
 响应式规则采用正式 `tailwind-breakpoints.mjs` 插件，从宽到窄注册 12 个含边界的 `at-most-N` 变体：1250、1199、1100、1023、1000、900、767、700、500、480、440、360px；5 个有关 Tailwind 入口引用它。较窄规则在多个条件同时成立时继续覆盖较宽规则，避免原 arbitrary 媒体变体的排序改变。`doc:` 基线入口不需要这些响应式变体。
 
-基础／Orb 的分发不能只加载旧类名：先加载 `dist/css/cohesion-base.css`，再从 `dist/css/cohesion-base.classes.mjs` 读取并应用类组合；详见 [分发接入说明](../dist/README.md)。原 27 项参考使用预编译 `mr:` 样式，保持历史 hook DOM 兼容；新 Transitions 仍是直接挂载的 React 组件。
+基础／Orb 的分发不能只加载旧类名：先加载 `distribution/css/whzhuke-base.css`，再从 `distribution/css/whzhuke-base.classes.mjs` 读取并应用类组合；详见 [分发接入说明](../distribution/README.md)。原 27 项参考使用预编译 `mr:` 样式，保持历史 hook DOM 兼容；新 Transitions 仍是直接挂载的 React 组件。
 
 ## 旧版基线与当前验证
 

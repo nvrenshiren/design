@@ -13,7 +13,7 @@ export async function buildBorderBeam(root, { check = false } = {}) {
     plugins: [{
       name: 'border-beam-runtime', setup(builder) {
         builder.onResolve({ filter: /^react$/ }, () => ({ path: 'react', namespace: 'beam-runtime' }));
-        builder.onResolve({ filter: /^cohesion-border-beam-styles$/ }, () => ({ path: 'styles', namespace: 'beam-runtime' }));
+        builder.onResolve({ filter: /^whzhuke-border-beam-styles$/ }, () => ({ path: 'styles', namespace: 'beam-runtime' }));
         builder.onLoad({ filter: /.*/, namespace: 'beam-runtime' }, ({ path }) => ({ contents: path === 'react' ? 'module.exports = window.React;' : `export default ${JSON.stringify(styles)};`, loader: 'js' }));
       },
     }],

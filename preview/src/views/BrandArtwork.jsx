@@ -1,7 +1,7 @@
 import { themeSource } from '../../../theme/create-theme.mjs';
 import React, { useLayoutEffect, useRef, useId } from 'react';
 import { ArrowRight, ArrowUpRight, Boxes } from 'lucide-react';
-import { drawBrandWave } from '../../../distribution/graphics/cohesion-wave.mjs';
+import { drawBrandWave } from '../../../distribution/graphics/whzhuke-wave.mjs';
 
 export const coverStyle = Object.fromEntries(
   Object.entries(themeSource.brand.cover).map(([name, color]) => ['--cover-' + name, color])

@@ -17,7 +17,7 @@ import MotionReferences from './MotionReferences.jsx';
 const { Title, Paragraph, Text } = Typography;
 const motionDefaults = antdTheme.getDesignToken();
 const renderMotionOption = (option, { index }) => (
-  <span className="cohesion-motion-select-option" style={{ '--cohesion-motion-delay': `${Math.min(index, 5) * 18}ms` }}>
+  <span className="whzhuke-motion-select-option" style={{ '--whzhuke-motion-delay': `${Math.min(index, 5) * 18}ms` }}>
     {option.label}
   </span>
 );
@@ -96,7 +96,7 @@ function BrandExperiments({ theme, paused }) {
               <BorderBeam
                 key={beamSize}
                 size={beamSize}
-                colorVariant="cohesion"
+                colorVariant="whzhuke"
                 staticColors
                 theme={theme}
                 bundleUrl="./vendor/border-beam.js"
@@ -180,7 +180,7 @@ export default function MotionView({ theme = 'light', paused = false }) {
                   { key: 'detail', label: '展开一段辅助信息', children: <Paragraph className="tw:m-0!">内容沿所属区域自然展开，帮助用户理解信息关系。收起后恢复紧凑布局，页面位置保持连续。</Paragraph> },
                   { key: 'rules', label: '何时使用动效', children: <Paragraph className="tw:m-0!">解释状态、建立层级或反馈操作时使用。纯装饰的连续动画应保持少量，并允许用户暂停。</Paragraph> },
                 ]} />
-                <Card className="cohesion-motion-card" title="项目概览" extra={<Tag color="processing">进行中</Tag>}>
+                <Card className="whzhuke-motion-card" title="项目概览" extra={<Tag color="processing">进行中</Tag>}>
                   <Paragraph type="secondary">悬停或键盘聚焦时轻微抬升，帮助识别可进入的内容卡片。</Paragraph>
                   <Button type="link" icon={<RightOutlined />} iconPlacement="end">查看项目</Button>
                 </Card>
@@ -220,13 +220,13 @@ export default function MotionView({ theme = 'light', paused = false }) {
       }]} />
 
       <Modal title="对话框动效" open={modalOpen} onCancel={() => setModalOpen(false)} onOk={() => setModalOpen(false)} okText="完成体验" cancelText="关闭" destroyOnHidden>
-        <div className="cohesion-motion-dialog-content">
+        <div className="whzhuke-motion-dialog-content">
           <Paragraph>对话框通过缩放与遮罩建立前后层级，让注意力集中在当前确认任务。</Paragraph>
           <Paragraph type="secondary">按 Escape、点击遮罩或关闭按钮都可返回，焦点随后回到触发按钮。</Paragraph>
         </div>
       </Modal>
       <Drawer afterOpenChange={afterDrawerChange} title="抽屉动效" open={drawerOpen} onClose={() => setDrawerOpen(false)} size="min(420px, 100vw)" destroyOnHidden>
-        <div className="cohesion-motion-dialog-content">
+        <div className="whzhuke-motion-dialog-content">
           <Title level={4}>保留当前上下文</Title>
           <Paragraph>抽屉从页面边缘进入，适合查看详情、编辑局部设置或完成与当前页面相关的延伸任务。</Paragraph>
           <Descriptions bordered size="small" column={1} items={[

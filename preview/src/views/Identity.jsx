@@ -54,7 +54,7 @@ export default function Identity() {
         <div className="tw:relative tw:max-w-[22em] tw:at-most-1250:max-w-[18em]">
           <h3 className="tw:text-xl tw:mb-3 tw:font-semibold">信号波形</h3>
           <p className="tw:text-[var(--cover-secondary)] tw:mb-6">从标志的折线延伸出连续波形，用于品牌介绍或专题封面。左侧留给标题与操作，图形只作装饰。</p>
-          <a href="./dist/graphics/cohesion-wave.mjs" download className="tw:inline-flex tw:items-center tw:gap-2 tw:text-[var(--cover-accent)] tw:hover:underline tw:min-h-11"><Download size={16} />下载 Canvas 绘制模块</a>
+          <a href="./dist/graphics/whzhuke-wave.mjs" download className="tw:inline-flex tw:items-center tw:gap-2 tw:text-[var(--cover-accent)] tw:hover:underline tw:min-h-11"><Download size={16} />下载 Canvas 绘制模块</a>
         </div>
       </div>
       {applications.map(([title, body, tab]) =>

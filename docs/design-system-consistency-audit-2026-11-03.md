@@ -26,9 +26,9 @@
 
 ### P1 · Ant Design 补丁版本落后（已修复）
 
-审计时发现 `package.json`、`theme/cohesion-theme.json`、Token 快照以及 README／分发说明锁定 `antd@6.6.6`，低于官方发布的 6.6.8。6.6.7 修复生产构建 React 版本导出、卸载后延迟更新、Select 弹层内容继承表单校验状态等问题；6.6.8 修复 Modal／Popconfirm 回调和 Modal Token 样式等问题。见 [Ant Design 官方发布记录](https://github.com/ant-design/ant-design/releases)。
+审计时发现 `package.json`、`theme/whzhuke-theme.json`、Token 快照以及 README／分发说明锁定 `antd@6.6.6`，低于官方发布的 6.6.8。6.6.7 修复生产构建 React 版本导出、卸载后延迟更新、Select 弹层内容继承表单校验状态等问题；6.6.8 修复 Modal／Popconfirm 回调和 Modal Token 样式等问题。见 [Ant Design 官方发布记录](https://github.com/ant-design/ant-design/releases)。
 
-现已按精确版本将依赖更新到 `antd@6.6.8`，同步 `theme/cohesion-theme.json`、重新生成主题与分发快照，并重建预览。生成器报告 536 个 Token × 4 模式与 408 组对比度配对；升级后全套六组浏览器回归均通过，因此未发现版本升级导致的组件或视觉 Token 回归。
+现已按精确版本将依赖更新到 `antd@6.6.8`，同步 `theme/whzhuke-theme.json`、重新生成主题与分发快照，并重建预览。生成器报告 536 个 Token × 4 模式与 408 组对比度配对；升级后全套六组浏览器回归均通过，因此未发现版本升级导致的组件或视觉 Token 回归。
 
 ### P2 · shadcn CLI 版本是获取快照时的记录
 
@@ -91,4 +91,4 @@ git diff --check    passed
 
 ## 品牌标识更新（2026-11-15）
 
-逐科官方英文标识统一为小写 `whzhuke`，并同步至设计系统入口、规范、产品简介、跨端与分发说明、预览文案及主题快照。Logo 图形与 `#42A136`、`#B1C640`、`#17A4BD` 三色未变。现有 `COHESION` 文件名、API、CSS 类名和持久化键作为内部技术兼容标识保留，不作为用户可见品牌名。
+逐科官方英文标识统一为小写 `whzhuke`，并同步至设计系统入口、规范、产品简介、跨端与分发说明、预览文案及主题快照。Logo 图形与 `#42A136`、`#B1C640`、`#17A4BD` 三色未变。当时为兼容已有项目保留了旧技术标识。当前命名与升级说明见 [README](../README.md)。

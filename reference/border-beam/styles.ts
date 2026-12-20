@@ -202,30 +202,30 @@ const baseColorPalettes = {
   },
 };
 
-const cohesionRGB = ['66, 161, 54', '177, 198, 64', '23, 164, 189'];
-const cohesionSolid = cohesionRGB.map(color => `rgb(${color})`);
-function cohesionColor(color: string, index: number): string {
-  const rgb = cohesionRGB[index % cohesionRGB.length];
+const whzhukeRGB = ['66, 161, 54', '177, 198, 64', '23, 164, 189'];
+const whzhukeSolid = whzhukeRGB.map(color => `rgb(${color})`);
+function whzhukeColor(color: string, index: number): string {
+  const rgb = whzhukeRGB[index % whzhukeRGB.length];
   const alpha = color.match(/^rgba\([^,]+,\s*[^,]+,\s*[^,]+,\s*([\d.]+)\)$/)?.[1];
   return alpha ? `rgba(${rgb}, ${alpha})` : `rgb(${rgb})`;
 }
-function cohesionColorList<T extends { color: string }>(items: T[]): T[] {
-  return items.map((item, index) => ({ ...item, color: cohesionColor(item.color, index) }));
+function whzhukeColorList<T extends { color: string }>(items: T[]): T[] {
+  return items.map((item, index) => ({ ...item, color: whzhukeColor(item.color, index) }));
 }
-function cohesionSpikes(set: { spikes: { color1: string; color2: string }[] }) {
+function whzhukeSpikes(set: { spikes: { color1: string; color2: string }[] }) {
   return {
     spikes: set.spikes.map((spike, index) => ({
       ...spike,
-      color1: cohesionColor(spike.color1, index),
-      color2: cohesionColor(spike.color2, index),
+      color1: whzhukeColor(spike.color1, index),
+      color2: whzhukeColor(spike.color2, index),
     })),
   };
 }
 export const colorPalettes = {
   ...baseColorPalettes,
-  cohesion: {
-    border: cohesionColorList(baseColorPalettes.colorful.border),
-    spike: { primary: cohesionSolid[0], secondary: cohesionSolid[2] },
+  whzhuke: {
+    border: whzhukeColorList(baseColorPalettes.colorful.border),
+    spike: { primary: whzhukeSolid[0], secondary: whzhukeSolid[2] },
     spikeLt: { primary: 'rgb(38, 115, 34)', secondary: 'rgb(0, 109, 122)' },
   },
 };
@@ -326,9 +326,9 @@ const baseSmallColorPalettes = {
 
 export const smallColorPalettes = {
   ...baseSmallColorPalettes,
-  cohesion: {
-    border: cohesionColorList(baseSmallColorPalettes.colorful.border),
-    inner: cohesionColorList(baseSmallColorPalettes.colorful.inner),
+  whzhuke: {
+    border: whzhukeColorList(baseSmallColorPalettes.colorful.border),
+    inner: whzhukeColorList(baseSmallColorPalettes.colorful.inner),
   },
 };
 
@@ -356,7 +356,7 @@ function getColorGradients(colorVariant: BorderBeamColorVariant): string {
 function getInnerGradients(colorVariant: BorderBeamColorVariant): string {
   const palette = colorPalettes[colorVariant];
   // Mono variant gets 50% lower opacity
-  const baseOpacity = colorVariant === 'mono' ? 0.225 : colorVariant === 'cohesion' ? 0.2 : 0.45;
+  const baseOpacity = colorVariant === 'mono' ? 0.225 : colorVariant === 'whzhuke' ? 0.2 : 0.45;
   return palette.border
     .map(c => {
       const rgba = c.color.replace('rgb(', 'rgba(').replace(')', `, ${baseOpacity})`);
@@ -475,9 +475,9 @@ const baseLineColorPalettes = {
 
 export const lineColorPalettes = {
   ...baseLineColorPalettes,
-  cohesion: {
-    dark: cohesionColorList(baseLineColorPalettes.colorful.dark),
-    light: cohesionColorList(baseLineColorPalettes.colorful.light),
+  whzhuke: {
+    dark: whzhukeColorList(baseLineColorPalettes.colorful.dark),
+    light: whzhukeColorList(baseLineColorPalettes.colorful.light),
   },
 };
 
@@ -542,7 +542,7 @@ const baseLineInnerGradientData = {
 
 export const lineInnerGradientData = {
   ...baseLineInnerGradientData,
-  cohesion: cohesionColorList(baseLineInnerGradientData.colorful),
+  whzhuke: whzhukeColorList(baseLineInnerGradientData.colorful),
 };
 
 function getLineInnerGradients(colorVariant: BorderBeamColorVariant, id: string): string {
@@ -641,9 +641,9 @@ const baseLineBloomColors = {
 
 export const lineBloomColors = {
   ...baseLineBloomColors,
-  cohesion: {
-    dark: cohesionSpikes(baseLineBloomColors.colorful.dark),
-    light: cohesionSpikes(baseLineBloomColors.colorful.light),
+  whzhuke: {
+    dark: whzhukeSpikes(baseLineBloomColors.colorful.dark),
+    light: whzhukeSpikes(baseLineBloomColors.colorful.light),
   },
 };
 
@@ -1063,7 +1063,7 @@ export function createBeamStyleModel(options: BeamStyleOptions): BeamStyleModel 
   const smallMask = `conic-gradient(from ${angle}, transparent 0%, transparent 22%, rgba(255,255,255,.12) 28%, rgba(255,255,255,.4) 36%, white 46%, white 82%, rgba(255,255,255,.4) 88%, rgba(255,255,255,.12) 94%, transparent 97%, transparent 100%)`;
   const lineMask = `radial-gradient(ellipse calc(78px * ${variable('beam-w')}) calc(12px * ${variable('beam-h')}) at calc(${variable('beam-x')} * 100%) calc(100% - 1px), white 0%, rgba(255,255,255,.5) 45%, transparent 100%)`;
   const clip = `inset(0 round ${radius}px)`;
-  const neutral = colorVariant === 'cohesion'
+  const neutral = colorVariant === 'whzhuke'
     ? dark ? '117,218,230' : '0,109,122'
     : dark ? '255,255,255' : '0,0,0';
   const whiteStops = dark ? [.1, .3, .6, .75, .6, .3, .1] : [.08, .2, .4, .55, .4, .2, .08];

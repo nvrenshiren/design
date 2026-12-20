@@ -1,7 +1,7 @@
 import React, { useCallback, useEffect, useRef, useState } from 'react';
 
 const THEME_KEY = 'zk-theme';
-const THEME_EVENT = 'cohesion-theme-change';
+const THEME_EVENT = 'whzhuke-theme-change';
 const isTheme = (value) => value === 'light' || value === 'dark';
 
 function readPreference() {
@@ -35,7 +35,7 @@ function listenMedia(media, listener) {
  * Only an explicit choice is persisted; visiting the page does not disable system following.
  * Call once near the application root. Browser globals are only accessed with guards.
  */
-export function useCohesionTheme() {
+export function useWhzhukeTheme() {
   const [preference, setPreference] = useState(readPreference);
   const [system, setSystem] = useState(systemTheme);
   const theme = preference === 'system' ? system : preference;

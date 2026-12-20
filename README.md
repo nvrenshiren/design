@@ -4,7 +4,7 @@
 
 系统沿用成熟组件库已经定义好的排版、尺寸、间距、圆角、层级和交互，在正式主题配置中维护品牌、表面、控件细节和可读性定制。逐科自有产品共享 whzhuke 的识别、语义和体验质量标准；客户品牌商业项目复用选型、组件组合、状态与动效方法，同时保留客户自己的品牌资产。布局、密度、内容与装饰强度围绕任务调整，产品选定组件体系后在内部保持一致。
 
-**品牌命名：**逐科的英文标识统一使用小写 `whzhuke`。现有 `COHESION` 只保留在文件名、API、CSS 类名等内部技术标识中，不作为公司英文名或用户可见品牌名。
+逐科的英文标识统一使用小写 `whzhuke`。带有品牌前缀的文件名和 CSS 类名使用 `whzhuke-`，函数名沿用驼峰写法，如 `createWhzhukeTheme`。
 
 ## 逐科产品团队从这里开始
 
@@ -62,7 +62,7 @@
 
 ### 正式定制
 
-Ant Design 配置入口是 [`theme/cohesion-theme.json`](theme/cohesion-theme.json)，运行时与导出共用 [`theme/create-theme.mjs`](theme/create-theme.mjs)。
+Ant Design 配置入口是 [`theme/whzhuke-theme.json`](theme/whzhuke-theme.json)，运行时与导出共用 [`theme/create-theme.mjs`](theme/create-theme.mjs)。
 
 | 项目 | 规则 |
 | --- | --- |
@@ -75,7 +75,7 @@ Ant Design 配置入口是 [`theme/cohesion-theme.json`](theme/cohesion-theme.js
 | 可读性 | 在官方算法之后，对未达到配置阈值的正文、占位符、语义文字、实心按钮及主色浅填充做必要修正 |
 | 深色主按钮 | `Button.primaryColor` 使用品牌深色容器色，与亮主色背景配合 |
 
-Logo 色不直接充当正文、链接和操作状态色。深色种子也不是深色主按钮的最终色值；当前深色派生主色为 `#4fbc95`，主按钮前景为 `#101B20`，实际值以 `getCohesionTokens()` 与生成快照为准。组件覆盖通过 `ConfigProvider.theme.components` 管理，避免另写一套全局 `.ant-*` 数值覆盖。
+Logo 色不直接充当正文、链接和操作状态色。深色种子也不是深色主按钮的最终色值；当前深色派生主色为 `#4fbc95`，主按钮前景为 `#101B20`，实际值以 `getWhzhukeTokens()` 与生成快照为准。组件覆盖通过 `ConfigProvider.theme.components` 管理，避免另写一套全局 `.ant-*` 数值覆盖。
 
 可读性算法保留可用的原值，只修正失败的组合。脚本检查记录保存在生成快照中；禁用态与纯装饰色有独立用途，不按正文阈值误判。Token 检查不能替代真实页面的键盘、辅助技术、缩放与交互验证。
 
@@ -86,7 +86,7 @@ Logo 色不直接充当正文、链接和操作状态色。深色种子也不是
 CLI `4.22.0` 是 2026-10-19 获取当前组件源码时的快照记录，不是运行时依赖或“最新版”声明；下面的固定版本命令用于重建相同来源。新项目采用其他 CLI 版本时，应检查 registry 输出与本地适配差异，再决定是否同步组件源码。
 
 - [`theme/shadcn-preset.json`](theme/shadcn-preset.json)：完整保留官方 Neutral 浅深预设、尺寸基准和来源。
-- `theme/create-shadcn-theme.mjs`：从共享 `theme/cohesion-theme.json` 派生品牌角色，再映射到 shadcn 的语义变量。
+- `theme/create-shadcn-theme.mjs`：从共享 `theme/whzhuke-theme.json` 派生品牌角色，再映射到 shadcn 的语义变量。
 - [`theme/shadcn-tokens.json`](theme/shadcn-tokens.json)：每模式 41 个语义／圆角变量的生成快照，不是手工配置入口。
 - `preview/shadcn/components/ui/`：27 个官方基础源码组件，保留其 variants；按钮和输入等增加 React 18 ref 兼容，当前包含 Accordion、Collapsible、Avatar、InputGroup、Progress 和 Sonner。
 - `preview/shadcn/transitions/`：43 项自主编写的 React 交互扩展，按用途分类，组合上述基础组件。
@@ -161,7 +161,7 @@ node scripts/generate-antd-tokens.mjs --check
 
 ## GitHub Actions 自动构建与部署
 
-[CI 工作流](.github/workflows/ci.yml) 在每次向任意分支推送时构建该次推送的最新提交。向 `main` 发起或更新 PR 时也会检查合并结果。可以在 GitHub 的 **Actions → CI** 中手动运行。
+[CI 工作流](https://github.com/nvrenshiren/design/blob/main/.github/workflows/ci.yml) 在每次向任意分支推送时构建该次推送的最新提交。向 `main` 发起或更新 PR 时也会检查合并结果。可以在 GitHub 的 **Actions → CI** 中手动运行。
 
 CI 使用 Node.js 24 和 `package.json` 指定的 pnpm 版本，依次执行 `pnpm install --frozen-lockfile`、`pnpm build` 和 `pnpm check`。成功后可在运行页面下载保留 14 天的 `design-preview`。解压后在根目录运行 `node scripts/serve.mjs`，打开 [本地预览](http://127.0.0.1:8766/)。
 
@@ -170,6 +170,8 @@ CI 使用 Node.js 24 和 `package.json` 指定的 pnpm 版本，依次执行 `pn
 仅向 `main` 推送且构建校验通过后，CI 才会直接上传 `dist/` 到 [GitHub Pages](https://nvrenshiren.github.io/design/)。仓库的 **Settings → Pages → Source** 选择 **GitHub Actions**。预览资源使用相对路径，兼容本地根目录和线上 `/design/` 子路径。
 
 ## Ant Design React 产品接入
+
+已有项目升级时，请同步替换主题与样式文件，更新导入路径、`createWhzhukeTheme`、`getWhzhukeTokens`、`useWhzhukeTheme` 和 `whzhuke-theme-change` 事件监听。旧名称没有保留别名。浏览器测试使用 `WHZHUKE_PREVIEW_URL` 和 `WHZHUKE_SCREENSHOTS`。
 
 安装与本仓库一致的依赖，把 `theme/` 复制到应用源码中。使用应用自己的 React 实例和构建工具；产品不需要加载本仓库预览的 React UMD 文件。
 
@@ -182,7 +184,7 @@ import React from 'react';
 import { App as AntApp, Button, ConfigProvider, theme } from 'antd';
 import zhCN from 'antd/locale/zh_CN';
 import 'antd/dist/reset.css';
-import { createCohesionTheme } from './theme/create-theme.mjs';
+import { createWhzhukeTheme } from './theme/create-theme.mjs';
 
 function Workspace() {
   const { token } = theme.useToken();
@@ -200,7 +202,7 @@ export default function Product() {
   return (
     <ConfigProvider
       locale={zhCN}
-      theme={createCohesionTheme({
+      theme={createWhzhukeTheme({
         mode: 'light',
         compact: false,
         reducedMotion: false,
@@ -212,7 +214,7 @@ export default function Product() {
 }
 ```
 
-`mode` 接受 `light | dark`，`compact` 控制密度，`reducedMotion` 传入应用解析出的系统偏好或用户选择。工厂负责生成主题配置，系统主题监听、偏好持久化和 SSR 首屏策略由应用管理。可参考 `distribution/react/hooks.jsx` 中的 `useCohesionTheme()` 与 `useReducedMotion()`。
+`mode` 接受 `light | dark`，`compact` 控制密度，`reducedMotion` 传入应用解析出的系统偏好或用户选择。工厂负责生成主题配置，系统主题监听、偏好持久化和 SSR 首屏策略由应用管理。可参考 `distribution/react/hooks.jsx` 中的 `useWhzhukeTheme()` 与 `useReducedMotion()`。
 
 需要消息、通知或确认对话框时，使用 `App.useApp()` 或官方 Hook，让它们继承当前主题上下文。静态 `message.xxx`、`Modal.xxx` 等方法不一定能读取业务根部的 `ConfigProvider`。主题用法见 [Ant Design 官方说明](https://ant.design/docs/react/customize-theme/)。
 
@@ -241,13 +243,13 @@ React 组件内部优先通过 `theme.useToken()` 读取当前上下文。Tailwi
 
 生成 CSS 通过 `data-theme="light|dark"` 和 `data-density="comfortable|compact"` 选择模式。它提供变量，不会单独创建 Ant Design 组件、行为或主题监听。JSON 是本项目的派生快照格式，不声明为 DTCG 标准，也不是原生平台资源包。
 
-旧 CSS 别名和 `distribution/cohesion-tailwind.preset.js` 为已有项目保留；新 Ant Design 页面优先使用正式主题与官方 Token，不把旧色阶、Tailwind 适配器或演示样式发展为另一套事实源。
+旧 CSS 别名和 `distribution/whzhuke-tailwind.preset.js` 为已有项目保留；新 Ant Design 页面优先使用正式主题与官方 Token，不把旧色阶、Tailwind 适配器或演示样式发展为另一套事实源。
 
 ## 动效规则
 
 默认组件动效沿用官方 `100 / 200 / 300 ms` 与缓动预设：即时反馈快速、局部变化清晰、较大空间转换平稳。动效解释变化、层级和状态，结果同时通过文字或静态视觉表达。
 
-产品页面可选用 `theme/tailwind-cohesion-motion.mjs` 的四类配方：路由内容约 240ms 淡入并上移 8px；弹窗／抽屉正文约 220ms 轻入场；菜单与 Select 选项约 180ms 淡入并错开不超过 90ms；有明确操作的卡片悬停／键盘聚焦时上移 3px。只动画新进入的内容，不让整页反复晃动；密集列表、表格和长下拉菜单不做逐项错峰。Tailwind v4 在 CSS 入口注册 `@plugin "../theme/tailwind-cohesion-motion.mjs";`，产品源码按需添加 `.cohesion-motion-page`、`.cohesion-motion-dialog-content`、`.cohesion-motion-menu-item`、`.cohesion-motion-select-option` 或 `.cohesion-motion-card`。菜单项／选项的错峰通过 `--cohesion-motion-delay` 设置，建议每项不超过 24ms。
+产品页面可选用 `theme/tailwind-whzhuke-motion.mjs` 的四类配方：路由内容约 240ms 淡入并上移 8px；弹窗／抽屉正文约 220ms 轻入场；菜单与 Select 选项约 180ms 淡入并错开不超过 90ms；有明确操作的卡片悬停／键盘聚焦时上移 3px。只动画新进入的内容，不让整页反复晃动；密集列表、表格和长下拉菜单不做逐项错峰。Tailwind v4 在 CSS 入口注册 `@plugin "../theme/tailwind-whzhuke-motion.mjs";`，产品源码按需添加 `.whzhuke-motion-page`、`.whzhuke-motion-dialog-content`、`.whzhuke-motion-menu-item`、`.whzhuke-motion-select-option` 或 `.whzhuke-motion-card`。菜单项／选项的错峰通过 `--whzhuke-motion-delay` 设置，建议每项不超过 24ms。
 
 系统开启减少动态效果或用户暂停时，Ant Design 主题使用 `motion: false`；shadcn 的独立作用域使有限出入场立即完成、循环静止并关闭过渡，避免弹窗冻结在透明首帧；预览同时停止额外的位移、加载旋转和品牌循环。连续动效不自动散布到所有内容区域。
 
@@ -260,10 +262,10 @@ React 组件内部优先通过 `theme.useToken()` 读取当前上下文。Tailwi
 ## 架构与维护
 
 ```text
-theme/cohesion-theme.json             品牌、模式、可读性策略的配置入口
+theme/whzhuke-theme.json             品牌、模式、可读性策略的配置入口
 theme/create-theme.mjs                Ant Design 算法组合与可读性扩展
-theme/cohesion-motion.mjs             页面、浮层、选项与卡片的产品级动效规则
-theme/tailwind-cohesion-motion.mjs    产品级动效规则的 Tailwind 插件
+theme/whzhuke-motion.mjs             页面、浮层、选项与卡片的产品级动效规则
+theme/tailwind-whzhuke-motion.mjs    产品级动效规则的 Tailwind 插件
 theme/shadcn-preset.json              shadcn 官方 Neutral 原值与来源
 theme/create-shadcn-theme.mjs         共享品牌到 shadcn 语义角色的映射
 theme/shadcn-tokens.json              shadcn whzhuke 品牌主题生成快照
@@ -279,7 +281,7 @@ preview/foundation.tailwind.css      doc: 低权重默认基线
 preview/tailwind.css                 文档 tw: 显式工具类的正式入口
 preview/tailwind.generated.css       文档工具类编译产物
 preview/app.js + app.css              esbuild 生成的静态预览产物
-styles/cohesion-base.css              cb: 工具类编译入口，配合类组合模块
+styles/whzhuke-base.css              cb: 工具类编译入口，配合类组合模块
 vendor/                              固定版本的 React 与可选品牌动效资源
 distribution/                        可复制的组件、图形、主题与生成镜像
 scripts/build-site.mjs               生成并校验独立静态站点
@@ -290,7 +292,7 @@ platforms.md                         跨端适配目标与实现边界
 
 预览把 Ant Design 编译进 `app.js`，并桥接已固定的全局 React 实例，避免重复加载 React。组件样式仍由 Ant Design 的运行时样式系统生成；静态预览构建不等同于启用了 Ant Design `zeroRuntime`。
 
-维护时从正式配置、JSX 工具类与结构化动效源码修改，再执行生成、构建和校验。不要直接编辑 Token、`preview/app.js`／`app.css`、`tailwind.generated.css`、`vendor/motion-reference.css` 或分发镜像。可选基础／Orb 需加载编译后的 `distribution/css/cohesion-base.css` 并应用 `cohesion-base.classes.mjs` 类组合；详见 [分发说明](distribution/README.md)。升级 Ant Design 时同时审查官方默认变化、主题差异、对比度记录、组件行为和四种模式。
+维护时从正式配置、JSX 工具类与结构化动效源码修改，再执行生成、构建和校验。不要直接编辑 Token、`preview/app.js`／`app.css`、`tailwind.generated.css`、`vendor/motion-reference.css` 或分发镜像。可选基础／Orb 需加载编译后的 `distribution/css/whzhuke-base.css` 并应用 `whzhuke-base.classes.mjs` 类组合；详见 [分发说明](distribution/README.md)。升级 Ant Design 时同时审查官方默认变化、主题差异、对比度记录、组件行为和四种模式。
 
 设计延续规则见 [`DESIGN.md`](DESIGN.md)。实现说明见 [Tailwind 迁移记录](docs/tailwind-migration-2026-10-19.md)、[Transitions 接入说明](docs/shadcn-transitions-2026-10-19.md)、[43 项动效核对](docs/transitions-fidelity-2026-10-19.md) 与 [Pro 动效说明](docs/pro-transitions-refinement-2026-10-19.md)。最近一次一致性检查见[审计记录](docs/design-system-consistency-audit-2026-11-03.md)；其中标明各项检查的日期与适用范围。
 
@@ -310,11 +312,11 @@ pnpm check:styles
 pnpm test:breakpoints
 ```
 
-检查编译后的真实页面，默认启动临时本地服务。常规检查覆盖父浅／深与舒适／紧凑下的局部浅深主题、主按钮三态、消息上下文、shadcn 三页签与表单／弹层／菜单、窄屏和双体系样式隔离。品牌检查补充共享主题生成链、实体操作三态与链接、可见焦点、选中态和实际键盘路径；动效检查覆盖原有参考、品牌预设和暂停后的状态。结果与可选截图写入本机 `.impeccable/review/`；该目录为本地产物，不纳入版本控制，历史文档中的报告路径仅标识当时的本地文件。`COHESION_PREVIEW_URL` 可指定已运行的预览。此检查补充 token 导出校验，不代替真实辅助技术与设备验收。
+检查编译后的真实页面，默认启动临时本地服务。常规检查覆盖父浅／深与舒适／紧凑下的局部浅深主题、主按钮三态、消息上下文、shadcn 三页签与表单／弹层／菜单、窄屏和双体系样式隔离。品牌检查补充共享主题生成链、实体操作三态与链接、可见焦点、选中态和实际键盘路径；动效检查覆盖原有参考、品牌预设和暂停后的状态。结果与可选截图写入本机 `.impeccable/review/`；该目录为本地产物，不纳入版本控制，历史文档中的报告路径仅标识当时的本地文件。`WHZHUKE_PREVIEW_URL` 可指定已运行的预览。此检查补充 token 导出校验，不代替真实辅助技术与设备验收。
 
 `test:transitions` 检查 43 项目录、交互和运行参数；`test:pro` 检查三项 Pro 动效。最近一次完整验证的命令、范围和限制见[一致性审计记录](docs/design-system-consistency-audit-2026-11-03.md)。历史构建结果只代表其记录日期和对应代码，不作为当前工作树的验证结论。
 
-独立嵌套主题示例必须显式设置 `theme: { ...createCohesionTheme(...), inherit: false }`，以免 ConfigProvider 合并父级的组件覆盖。例如，暗色 `Button.primaryColor` 不应传入浅色样例。常规只调整局部 token 的子主题则可继续按需继承。
+独立嵌套主题示例必须显式设置 `theme: { ...createWhzhukeTheme(...), inherit: false }`，以免 ConfigProvider 合并父级的组件覆盖。例如，暗色 `Button.primaryColor` 不应传入浅色样例。常规只调整局部 token 的子主题则可继续按需继承。
 
 ## 能力边界
 

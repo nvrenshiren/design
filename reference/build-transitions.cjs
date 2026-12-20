@@ -21,7 +21,7 @@ const { referenceClasses, referenceClassNames, referenceRootClasses, decorateRef
 const { buildMotionReferenceStyles } = await import('../scripts/build-motion-styles.mjs');
 let output = `/* Transition examples adapted from transitions.dev.
  * Explicitly initialize a fragment after its DOM is mounted:
- * const controls = CohesionTransitions.mount("modal", container);
+ * const controls = WhzhukeTransitions.mount("modal", container);
  * controls.openModal(); controls.closeModal(); controls.destroy();
  * Source snippets: reference/transitions/snippets.json. Styles: Tailwind utilities.
  * Regenerate with: node reference/build-transitions.cjs
@@ -110,7 +110,7 @@ output += `  };
   const classNames = names => names.split(/\\s+/).flatMap(name => [name, classes[name] || ""]).filter(Boolean).join(" ");
   const classes = ${JSON.stringify(referenceClasses)};
   const rootClasses = ${JSON.stringify(referenceRootClasses)};
-  global.CohesionTransitions = Object.freeze({ mount, classNames });
+  global.WhzhukeTransitions = Object.freeze({ mount, classNames });
 })(window);
 `;
 const css = await buildMotionReferenceStyles(process.cwd());

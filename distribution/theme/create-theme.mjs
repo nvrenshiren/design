@@ -1,5 +1,5 @@
 import { theme } from 'antd';
-import source from './cohesion-theme.json' with { type: 'json' };
+import source from './whzhuke-theme.json' with { type: 'json' };
 
 export const themeSource = source;
 
@@ -63,7 +63,7 @@ function readableColor(value, backgrounds, minimum, target) {
 }
 
 // Resolve product surfaces before deriving aliases and measuring contrast.
-export function cohesionSurfaceAlgorithm(seedToken, mapToken) {
+export function whzhukeSurfaceAlgorithm(seedToken, mapToken) {
   const dark = luminance(parseColor(mapToken.colorBgContainer)) < 0.5;
   return { ...mapToken, ...source.surfaces[dark ? 'dark' : 'light'] };
 }
@@ -73,7 +73,7 @@ export function cohesionSurfaceAlgorithm(seedToken, mapToken) {
  * Map-token corrections happen before Ant Design derives aliases, so selected
  * fills, descriptions, outlines and all components stay in the same system.
  */
-export function cohesionAccessibilityAlgorithm(seedToken, mapToken) {
+export function whzhukeAccessibilityAlgorithm(seedToken, mapToken) {
   const dark = luminance(parseColor(mapToken.colorBgContainer)) < 0.5;
   const token = { ...mapToken };
   const backgrounds = [token.colorBgLayout, token.colorBgContainer, token.colorBgElevated];
@@ -119,13 +119,13 @@ export function cohesionAccessibilityAlgorithm(seedToken, mapToken) {
 
 const configCache = new Map();
 
-export function createCohesionTheme({ mode = 'light', compact = false, reducedMotion = false } = {}) {
+export function createWhzhukeTheme({ mode = 'light', compact = false, reducedMotion = false } = {}) {
   if (!['light', 'dark'].includes(mode)) throw new Error(`Unknown theme mode: ${mode}`);
   const key = `${mode}:${Boolean(compact)}:${Boolean(reducedMotion)}`;
   if (!configCache.has(key)) {
     const algorithms = [mode === 'dark' ? theme.darkAlgorithm : theme.defaultAlgorithm];
     if (compact) algorithms.push(theme.compactAlgorithm);
-    algorithms.push(cohesionSurfaceAlgorithm, cohesionAccessibilityAlgorithm);
+    algorithms.push(whzhukeSurfaceAlgorithm, whzhukeAccessibilityAlgorithm);
     const base = { algorithm: algorithms, token: { ...source.token, ...source.modeToken[mode] } };
     const resolved = theme.getDesignToken(base);
     const config = {
@@ -148,6 +148,6 @@ export function createCohesionTheme({ mode = 'light', compact = false, reducedMo
   return configCache.get(key);
 }
 
-export const createTheme = createCohesionTheme;
-export const getCohesionTokens = options => theme.getDesignToken(createCohesionTheme(options));
-export default createCohesionTheme;
+export const createTheme = createWhzhukeTheme;
+export const getWhzhukeTokens = options => theme.getDesignToken(createWhzhukeTheme(options));
+export default createWhzhukeTheme;

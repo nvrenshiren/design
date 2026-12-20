@@ -1030,7 +1030,7 @@ const DEFAULT_PREFERENCES = {
   weekly: true,
   channels: ["product", "service"],
 };
-const PREFERENCES_KEY = "cohesion-shadcn-preferences-demo";
+const PREFERENCES_KEY = "whzhuke-shadcn-preferences-demo";
 function readPreferences() {
   try {
     const value = JSON.parse(localStorage.getItem(PREFERENCES_KEY));
@@ -1159,7 +1159,7 @@ function PatternView() {
             </div>
           </div>
           <figure className="sc:relative sc:m-0 sc:min-h-[260px] sc:overflow-hidden sc:bg-[#0B2928] sc:at-most-767:min-h-[210px]">
-            <img className="sc:absolute sc:inset-0 sc:h-full sc:w-full sc:object-cover" src="./dist/graphics/cohesion-signal.svg" alt="逐科青绿与青蓝品牌色组成的媒体信号图形" />
+            <img className="sc:absolute sc:inset-0 sc:h-full sc:w-full sc:object-cover" src="./dist/graphics/whzhuke-signal.svg" alt="逐科青绿与青蓝品牌色组成的媒体信号图形" />
             <figcaption className="sc:absolute sc:inset-x-0 sc:bottom-0 sc:p-4 sc:text-[10px] sc:tracking-[.08em] sc:text-white/70 sc:[background:linear-gradient(transparent,rgba(4,20,20,.7))]">内容分类 · 编辑精选 · 阅读体验</figcaption>
           </figure>
         </section>

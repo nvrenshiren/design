@@ -18,9 +18,9 @@ const reactGlobals = {
   setup(build) {
     build.onResolve({ filter: /^(react|react-dom|react-dom\/client)$/ }, ({ path }) => ({
       path,
-      namespace: 'cohesion-react-global',
+      namespace: 'whzhuke-react-global',
     }));
-    build.onLoad({ filter: /.*/, namespace: 'cohesion-react-global' }, ({ path }) => ({
+    build.onLoad({ filter: /.*/, namespace: 'whzhuke-react-global' }, ({ path }) => ({
       contents: `module.exports = window.${path === 'react' ? 'React' : 'ReactDOM'};`,
       loader: 'js',
     }));
@@ -64,8 +64,8 @@ async function main() {
   const scopedStyles = {
     name: 'shadcn-shadow-styles',
     setup(builder) {
-      builder.onResolve({ filter: /^cohesion-shadcn-styles$/ }, () => ({ path: 'styles', namespace: 'cohesion-shadcn' }));
-      builder.onLoad({ filter: /.*/, namespace: 'cohesion-shadcn' }, () => ({ contents: `export default ${JSON.stringify(shadcnStyles)};`, loader: 'js' }));
+      builder.onResolve({ filter: /^whzhuke-shadcn-styles$/ }, () => ({ path: 'styles', namespace: 'whzhuke-shadcn' }));
+      builder.onLoad({ filter: /.*/, namespace: 'whzhuke-shadcn' }, () => ({ contents: `export default ${JSON.stringify(shadcnStyles)};`, loader: 'js' }));
     },
   };
 

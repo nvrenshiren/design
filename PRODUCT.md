@@ -35,12 +35,12 @@ web
 
 ## Evidence on Hand
 
-- `theme/cohesion-theme.json` 是 Ant Design 品牌配置；`theme/create-theme.mjs` 负责主题派生，`tokens/` 保存生成快照。
+- `theme/whzhuke-theme.json` 是 Ant Design 品牌配置；`theme/create-theme.mjs` 负责主题派生，`tokens/` 保存生成快照。
 - `theme/shadcn-preset.json` 保留 shadcn 官方预设来源；`theme/create-shadcn-theme.mjs` 派生 whzhuke 品牌主题，组件与主题作用域位于 `preview/shadcn/`。
 - `preview/shadcn/transitions/` 提供 43 项自主交互扩展；`reference/` 与 `vendor/` 保存旧动效参考的源码及可运行资源。接入边界见 [Transitions 说明](docs/shadcn-transitions-2026-10-19.md) 与 [分发说明](distribution/README.md)。
 - 逐科产品的品牌应用与跨端指导见 `#identity`。应用场景目录在 `preview/src/scenarios.mjs` 维护，`#patterns` 把页面布局、组件选择、状态与适配建议和可操作示例放在一起。
-- 概览品牌封面使用 `brand.cover` 和静态 `distribution/graphics/cohesion-wave.mjs`。
-- C 端媒体样板使用 `distribution/graphics/cohesion-signal.svg` 和固定 Logo 三色；装饰素材不承担功能状态语义。
+- 概览品牌封面使用 `brand.cover` 和静态 `distribution/graphics/whzhuke-wave.mjs`。
+- C 端媒体样板使用 `distribution/graphics/whzhuke-signal.svg` 和固定 Logo 三色；装饰素材不承担功能状态语义。
 - 当前源码、生成产物和已知限制以 `README.md`、`DESIGN.md`、主题工厂及 [一致性审计记录](docs/design-system-consistency-audit-2026-11-03.md) 为准；带日期的验证结果仅适用于所列版本与范围。
 
 ## Product Principles

@@ -12,7 +12,7 @@ const sources = {
   '@radix-ui/react-focus-scope': { version: '1.3.1', documentReads: 6, ownerDocumentReads: 1 },
 };
 
-const helperName = 'cohesionDeepActiveElement';
+const helperName = 'whzhukeDeepActiveElement';
 const helper = `
 // whzhuke preview: resolve the focused node through open shadow boundaries.
 function ${helperName}(ownerDocument = document) {

@@ -4,7 +4,7 @@ import { fileURLToPath } from 'node:url';
 import { resolve } from 'node:path';
 import { chromium } from 'playwright';
 import { createPreviewServer } from './serve.mjs';
-import { compositeColor, createCohesionTheme, getCohesionTokens, parseColor } from '../theme/create-theme.mjs';
+import { compositeColor, createWhzhukeTheme, getWhzhukeTokens, parseColor } from '../theme/create-theme.mjs';
 import shadcnThemeSnapshot from '../theme/shadcn-tokens.json' with { type: 'json' };
 
 // Exercise the compiled, served preview rather than its React implementation.
@@ -12,7 +12,7 @@ import shadcnThemeSnapshot from '../theme/shadcn-tokens.json' with { type: 'json
 // dark Button.primaryColor, even though its own algorithm is already light.
 const root = fileURLToPath(new URL('../', import.meta.url));
 const args = process.argv.slice(2);
-const screenshots = args.includes('--screenshots') || process.env.COHESION_SCREENSHOTS === '1';
+const screenshots = args.includes('--screenshots') || process.env.WHZHUKE_SCREENSHOTS === '1';
 const only = args.find(argument => argument.startsWith('--only='))?.slice('--only='.length);
 for (const argument of args) {
   if (argument !== '--screenshots' && !argument.startsWith('--only=')) throw new Error(`Unknown argument: ${argument}`);
@@ -23,7 +23,7 @@ await mkdir(outputDirectory, { recursive: true });
 const report = { startedAt: new Date().toISOString(), baseUrl: null, checks: [], screenshots: [], browserErrors: [] };
 let server;
 let browser;
-let baseUrl = process.env.COHESION_PREVIEW_URL?.replace(/\/$/, '');
+let baseUrl = process.env.WHZHUKE_PREVIEW_URL?.replace(/\/$/, '');
 
 function check(condition, message) { assert.ok(condition, message); }
 function canonicalCSS(value) {
@@ -122,8 +122,8 @@ async function nestedThemes(page) {
       await setMode(page, parent);
       for (const [index, mode] of ['light', 'dark'].entries()) {
         await test(`nested ${parent}/${compact ? 'compact' : 'comfortable'} -> ${mode}: primary states, secondary, Tag and feedback`, async () => {
-          const tokens = getCohesionTokens({ mode, compact });
-          const config = createCohesionTheme({ mode, compact });
+          const tokens = getWhzhukeTokens({ mode, compact });
+          const config = createWhzhukeTheme({ mode, compact });
           const foreground = config.components?.Button?.primaryColor || tokens.colorTextLightSolid;
           const sample = page.locator('.ds-theme-sample').nth(index);
           const primary = sample.getByRole('button', { name: '保存更改', exact: true });
@@ -181,8 +181,8 @@ async function nestedThemes(page) {
     for (const parent of ['light', 'dark', 'light']) {
       await setMode(page, parent);
       for (const [index, mode] of ['light', 'dark'].entries()) {
-        const tokens = getCohesionTokens({ mode });
-        const foreground = createCohesionTheme({ mode }).components?.Button?.primaryColor || tokens.colorTextLightSolid;
+        const tokens = getWhzhukeTokens({ mode });
+        const foreground = createWhzhukeTheme({ mode }).components?.Button?.primaryColor || tokens.colorTextLightSolid;
         const primary = page.locator('.ds-theme-sample').nth(index).getByRole('button', { name: '保存更改', exact: true });
         await page.mouse.move(1, 1);
         await stableColor(primary, 'color', foreground, `${parent} parent / ${mode} child primary foreground`);
@@ -359,7 +359,7 @@ async function shadcnChecks(page) {
     const button = page.locator('.ds-route-components .ant-btn-primary').first();
     await button.waitFor();
     await page.mouse.move(1, 1);
-    const token = getCohesionTokens({ mode: 'light' });
+    const token = getWhzhukeTokens({ mode: 'light' });
     await stableColor(button, 'backgroundColor', token.colorPrimary, 'Ant Design primary fill after shadcn');
     await stableColor(button, 'color', token.colorTextLightSolid, 'Ant Design primary foreground after shadcn');
     check(await page.locator('html').getAttribute('data-theme') === 'light', 'global theme drifted');

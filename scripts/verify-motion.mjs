@@ -11,7 +11,7 @@ import { createPreviewServer } from './serve.mjs';
 const root = fileURLToPath(new URL('../', import.meta.url));
 const report = { startedAt: new Date().toISOString(), checks: [], browserErrors: [] };
 let server, browser, activePage;
-let baseUrl = process.env.COHESION_PREVIEW_URL?.replace(/\/$/, '');
+let baseUrl = process.env.WHZHUKE_PREVIEW_URL?.replace(/\/$/, '');
 async function test(name, run) {
   try { const details = await run(); report.checks.push({ name, passed: true, details }); console.log(`PASS ${name}`); }
   catch (error) { report.checks.push({ name, passed: false, error: error.stack || error.message }); console.error(`FAIL ${name}: ${error.message}`); await activePage?.keyboard.press('Escape'); }
@@ -170,7 +170,7 @@ try {
       const iframe = page.locator(`[data-motion-reference="${slug}"] iframe`);
       await iframe.waitFor();
       const frame = await (await iframe.elementHandle()).contentFrame();
-      await frame.waitForFunction(() => window.__cohesionMotionDemo && document.documentElement.dataset.motion === 'paused');
+      await frame.waitForFunction(() => window.__whzhukeMotionDemo && document.documentElement.dataset.motion === 'paused');
       await page.getByRole('button', { name: '重放组件动效', exact: true }).click();
       if (slug === 'texts-reveal') await page.getByRole('button', { name: '重放组件动效', exact: true }).click();
       const result = await frame.evaluate(slug => {
@@ -220,13 +220,13 @@ try {
     await pause(page, false);
     const iframe = page.locator('[data-motion-reference] iframe');
     const frame = await (await iframe.elementHandle()).contentFrame();
-    await frame.waitForFunction(() => window.__cohesionMotionDemo && document.documentElement.dataset.motion === 'running');
+    await frame.waitForFunction(() => window.__whzhukeMotionDemo && document.documentElement.dataset.motion === 'running');
     await page.getByRole('button', { name: '重放组件动效', exact: true }).click();
     assert.equal(await frame.locator('.t-clear').evaluate(element => element.classList.contains('is-clearing')), true);
     await pause(page, true);
     // Re-rendering the official theme may reconstruct the isolated frame.
     const pausedFrame = await (await iframe.elementHandle()).contentFrame();
-    await pausedFrame.waitForFunction(() => window.__cohesionMotionDemo && document.documentElement.dataset.motion === 'paused');
+    await pausedFrame.waitForFunction(() => window.__whzhukeMotionDemo && document.documentElement.dataset.motion === 'paused');
     await pausedFrame.getByRole('button', { name: '清空搜索', exact: true }).click();
     assert.equal(await pausedFrame.locator('input').inputValue(), '');
     assert.equal(await pausedFrame.locator('.t-clear').evaluate(element => element.classList.contains('is-clearing')), false);

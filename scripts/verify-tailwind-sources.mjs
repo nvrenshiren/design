@@ -2,7 +2,7 @@ import { access, readFile, readdir } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
 
 const root = new URL('../', import.meta.url);
-const entries = ['preview/tailwind.css', 'preview/foundation.tailwind.css', 'preview/shadcn.css', 'reference/motion-reference.css', 'reference/border-beam/tailwind.css', 'styles/cohesion-base.css'];
+const entries = ['preview/tailwind.css', 'preview/foundation.tailwind.css', 'preview/shadcn.css', 'reference/motion-reference.css', 'reference/border-beam/tailwind.css', 'styles/whzhuke-base.css'];
 const retired = ['preview/styles.css', 'preview/components-showcase.css', 'preview/shadcn-showcase.css', ...['gallery', 'layout', 'feedback', 'effects', 'pro-image', 'pro-smoke', 'pro-confetti'].map(name => `preview/shadcn/transitions/${name}.css`)];
 const errors = [];
 for (const path of retired) {

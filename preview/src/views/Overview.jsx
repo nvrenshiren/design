@@ -4,7 +4,7 @@ import { ArrowUpRight, Layers, PanelsTopLeft, CodeXml, Blocks } from 'lucide-rea
 import React, { useRef, useState } from 'react';
 import { App, Avatar, Button, Checkbox, ConfigProvider, Drawer, Empty, Form, Input, Modal, Progress, Segmented, Select, Space, Tag, theme } from 'antd';
 import { ArrowRightOutlined, CheckCircleOutlined, FileTextOutlined, FolderOpenOutlined, PauseCircleOutlined, PlayCircleOutlined, PlusOutlined, TeamOutlined } from '@ant-design/icons';
-import { createCohesionTheme, themeSource } from '../../../theme/create-theme.mjs';
+import { createWhzhukeTheme, themeSource } from '../../../theme/create-theme.mjs';
 import { useFocusReturn } from '../useFocusReturn.js';
 
 function ProductPreview({ mode, stopped }) {
@@ -57,7 +57,7 @@ function ProductPreview({ mode, stopped }) {
             <div className="ds-editorial-actions tw:flex tw:items-center tw:gap-3 tw:mt-2 tw:flex-wrap"><Button ref={readingTrigger} type="link" className="tw:px-0! tw:font-medium! tw:at-most-767:min-h-11" onClick={() => setReading(true)}>阅读全文 <ArrowRightOutlined /></Button><span className="tw:text-[var(--ds-example-muted)] tw:[font-size:12px]" role="status" aria-live="polite">{previewing ? '波形状态演示中' : '短片与专题示例'}</span></div>
           </div>
           <figure className="ds-editorial-art tw:relative tw:min-h-[206px] tw:m-0 tw:overflow-hidden tw:rounded-[9px] tw:bg-[#102A28] tw:at-most-767:order-first tw:at-most-767:min-h-[156px]">
-            <img src="./dist/graphics/cohesion-signal.svg" alt="" aria-hidden="true" className="tw:absolute tw:inset-0 tw:size-full tw:object-cover" />
+            <img src="./dist/graphics/whzhuke-signal.svg" alt="" aria-hidden="true" className="tw:absolute tw:inset-0 tw:size-full tw:object-cover" />
           </figure>
         </article>
         <div className="ds-editorial-related tw:grid tw:[grid-template-columns:repeat(2,minmax(0,1fr))] tw:gap-3 tw:mt-3 tw:at-most-360:[grid-template-columns:1fr]">
@@ -74,7 +74,7 @@ function ProductPreview({ mode, stopped }) {
 }
 
 function ThemeSample({ mode, compact, stopped }) {
-  return <ConfigProvider theme={{ ...createCohesionTheme({ mode, compact, reducedMotion: stopped }), inherit: false }}><App component={false}><ThemeSampleBody mode={mode} /></App></ConfigProvider>;
+  return <ConfigProvider theme={{ ...createWhzhukeTheme({ mode, compact, reducedMotion: stopped }), inherit: false }}><App component={false}><ThemeSampleBody mode={mode} /></App></ConfigProvider>;
 }
 function ThemeSampleBody({ mode }) {
   const { token } = theme.useToken(), { message } = App.useApp();

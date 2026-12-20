@@ -1,7 +1,7 @@
 /**
- * whzhuke Tailwind v3 preset. Load tokens/cohesion-tokens.css before using it.
- * Node: presets: [require('./cohesion-tailwind.preset.js')]
- * Browser preview: window.cohesionTailwindPreset
+ * whzhuke Tailwind v3 preset. Load tokens/whzhuke-tokens.css before using it.
+ * Node: presets: [require('./whzhuke-tailwind.preset.js')]
+ * Browser preview: window.whzhukeTailwindPreset
  * Optional compatibility bridge for Tailwind v3; the component baseline is antd.
  * Values resolve from generated Ant Design tokens in all four theme modes.
  * Palette utilities use official presets. Fixed Logo colors have separate names.
@@ -9,7 +9,7 @@
 (function (root, factory) {
   const preset = factory();
   if (typeof module === 'object' && module.exports) module.exports = preset;
-  else if (root) root.cohesionTailwindPreset = preset;
+  else if (root) root.whzhukeTailwindPreset = preset;
 })(typeof window !== 'undefined' ? window : globalThis, function () {
   const variable = (name) => `var(--${name})`;
   const scale = (name, steps = [50,100,200,300,400,500,600,700,800,900]) => Object.fromEntries(steps.map(step => [step, variable(`zk-${name}-${step}`)]));

@@ -9,8 +9,8 @@ import { ChevronRight, BookOpen, Search, Sun, Moon, Pause, Play, ArrowUpRight } 
 import zhCN from 'antd/locale/zh_CN';
 import { ArrowRightOutlined, DesktopOutlined, MenuOutlined, SearchOutlined, SunOutlined } from '@ant-design/icons';
 import 'antd/dist/reset.css';
-import { createCohesionTheme } from '../../theme/create-theme.mjs';
-import { useCohesionTheme, useReducedMotion } from '../../distribution/react/hooks.jsx';
+import { createWhzhukeTheme } from '../../theme/create-theme.mjs';
+import { useWhzhukeTheme, useReducedMotion } from '../../distribution/react/hooks.jsx';
 import { NAV, readRoute } from './meta.js';
 import { useFocusReturn } from './useFocusReturn.js';
 import Overview from './views/Overview.jsx';
@@ -89,7 +89,7 @@ function Shell({ mode, setTheme, preference, compact, setCompact, paused, setPau
         <kbd className="tw:ml-12 tw:px-1.5 tw:bg-[var(--ds-bg)] tw:border tw:border-solid tw:border-[var(--ds-line)] tw:rounded tw:text-[11px] tw:at-most-767:hidden">Ctrl K</kbd>
       </Button><Divider orientation="vertical" className="ds-header-divider tw:at-most-767:hidden" />
       <Segmented className="ds-density-control tw:at-most-767:hidden" aria-label="界面密度" value={compact ? 'compact' : 'comfortable'} options={[{ label: '舒适', value: 'comfortable' }, { label: '紧凑', value: 'compact' }]} onChange={value => setCompact(value === 'compact')} />
-      <Tooltip title={preference === 'system' ? '主题：跟随系统' : `主题：${mode === 'light' ? '浅色' : '深色'}`}><Dropdown menu={{ items: modes.map((item, index) => ({ ...item, className: 'cohesion-motion-menu-item', style: { '--cohesion-motion-delay': `${index * 20}ms` } })), selectedKeys: [preference], onClick: ({ key }) => setTheme(key) }} trigger={['click']}><Button type="text" icon={mode === 'dark' ? <Moon size={18} /> : <Sun size={18} />} aria-label="选择主题" /></Dropdown></Tooltip>
+      <Tooltip title={preference === 'system' ? '主题：跟随系统' : `主题：${mode === 'light' ? '浅色' : '深色'}`}><Dropdown menu={{ items: modes.map((item, index) => ({ ...item, className: 'whzhuke-motion-menu-item', style: { '--whzhuke-motion-delay': `${index * 20}ms` } })), selectedKeys: [preference], onClick: ({ key }) => setTheme(key) }} trigger={['click']}><Button type="text" icon={mode === 'dark' ? <Moon size={18} /> : <Sun size={18} />} aria-label="选择主题" /></Dropdown></Tooltip>
       <Tooltip title={reduced ? '系统已启用减少动效' : paused ? '恢复动效' : '暂停动效'}><Button type="text" icon={paused || reduced ? <Play size={17} /> : <Pause size={17} />} aria-label={paused ? '恢复动效' : '暂停动效'} aria-pressed={paused || reduced} onClick={() => setPaused(value => !value)} disabled={reduced} /></Tooltip>
     </div></header>
     <aside className="ds-sidebar tw:fixed tw:top-16 tw:bottom-0 tw:left-0 tw:w-[228px] tw:p-[28px_16px_24px] tw:flex tw:flex-col tw:[border-right:1px_solid_var(--ds-line)] tw:bg-[var(--ds-bg)] tw:overflow-y-auto tw:[scrollbar-width:thin] tw:at-most-1023:hidden"><Navigation current={route.id} /><a href="./DESIGN.md" target="_blank" rel="noreferrer" className="ds-sidebar-footer tw:text-[13px] tw:text-[var(--ds-muted)] tw:mx-3 tw:pt-5 tw:[border-top:1px_solid_var(--ds-line)] tw:flex tw:items-center tw:gap-2 tw:hover:text-[var(--ds-primary)]"><BookOpen size={16} />设计规范文档<ArrowUpRight className="tw:ml-auto" size={15} /></a></aside>
@@ -98,7 +98,7 @@ function Shell({ mode, setTheme, preference, compact, setCompact, paused, setPau
       <a className="tw:text-[var(--ds-muted)] tw:hover:text-[var(--ds-primary)]" href="#overview">概览</a>
       <ChevronRight size={14} aria-hidden="true" />
       <span>{NAV.find(item => item.id === route.id)?.label}</span>
-    </div>}<div key={route.id} className="cohesion-motion-page">{page}</div></main><footer className="ds-footer tw:max-w-[1264px] tw:m-auto tw:p-[24px_48px_32px] tw:at-most-1250:px-0 tw:[border-top:1px_solid_var(--ds-line)] tw:flex tw:gap-6 tw:items-center tw:text-[var(--ds-muted)] tw:[font-size:12px] tw:[&_>_a]:ml-auto tw:[&_>_a]:flex tw:[&_>_a]:gap-2 tw:[&_>_a]:items-center tw:at-most-1250:[margin-inline:32px] tw:at-most-1023:[margin-inline:32px] tw:at-most-767:py-6 tw:at-most-767:[margin-inline:20px] tw:at-most-767:flex-wrap tw:at-most-767:gap-4 tw:at-most-767:[&_>_span]:hidden tw:at-most-767:[&_>_a]:ml-auto tw:at-most-360:[margin-inline:16px] tw:at-most-360:gap-2"><Logo compact mode={mode} /><span>共享品牌，构建不同产品。</span><a href="#integration">查看工程接入 <ArrowRightOutlined /></a></footer></div>
+    </div>}<div key={route.id} className="whzhuke-motion-page">{page}</div></main><footer className="ds-footer tw:max-w-[1264px] tw:m-auto tw:p-[24px_48px_32px] tw:at-most-1250:px-0 tw:[border-top:1px_solid_var(--ds-line)] tw:flex tw:gap-6 tw:items-center tw:text-[var(--ds-muted)] tw:[font-size:12px] tw:[&_>_a]:ml-auto tw:[&_>_a]:flex tw:[&_>_a]:gap-2 tw:[&_>_a]:items-center tw:at-most-1250:[margin-inline:32px] tw:at-most-1023:[margin-inline:32px] tw:at-most-767:py-6 tw:at-most-767:[margin-inline:20px] tw:at-most-767:flex-wrap tw:at-most-767:gap-4 tw:at-most-767:[&_>_span]:hidden tw:at-most-767:[&_>_a]:ml-auto tw:at-most-360:[margin-inline:16px] tw:at-most-360:gap-2"><Logo compact mode={mode} /><span>共享品牌，构建不同产品。</span><a href="#integration">查看工程接入 <ArrowRightOutlined /></a></footer></div>
     <SearchDialog open={searchOpen} onClose={() => setSearchOpen(false)} />
   </>;
 }
@@ -109,10 +109,10 @@ class ErrorBoundary extends React.Component {
   render() { return this.state.failed ? <div className="ds-bootstrap tw:max-w-[620px] tw:m-[20vh_auto] tw:p-8 tw:[font-size:16px] tw:leading-[1.8]"><h1>预览暂时无法显示</h1><p>请刷新页面重试，或先阅读 <a href="./README.md">接入规范</a>。</p><button onClick={() => location.reload()}>刷新页面</button></div> : this.props.children; }
 }
 function Root() {
-  const [mode, setTheme, preference] = useCohesionTheme();
+  const [mode, setTheme, preference] = useWhzhukeTheme();
   const [compact, setCompactState] = useState(() => { try { return localStorage.getItem('zk-density') === 'compact'; } catch (_) { return false; } });
   const [paused, setPaused] = useState(false), reduced = useReducedMotion();
   const setCompact = value => { setCompactState(value); try { localStorage.setItem('zk-density', value ? 'compact' : 'comfortable'); } catch (_) {} };
-  return <ConfigProvider theme={STABLE_MOTION_BOUNDARY}><ConfigProvider locale={zhCN} theme={{ ...createCohesionTheme({ mode, compact, reducedMotion: reduced || paused }), inherit: false }}><AntApp><ThemeBridge mode={mode} compact={compact} stopped={reduced || paused} /><Shell {...{ mode, setTheme, preference, compact, setCompact, paused, setPaused, reduced }} /></AntApp></ConfigProvider></ConfigProvider>;
+  return <ConfigProvider theme={STABLE_MOTION_BOUNDARY}><ConfigProvider locale={zhCN} theme={{ ...createWhzhukeTheme({ mode, compact, reducedMotion: reduced || paused }), inherit: false }}><AntApp><ThemeBridge mode={mode} compact={compact} stopped={reduced || paused} /><Shell {...{ mode, setTheme, preference, compact, setCompact, paused, setPaused, reduced }} /></AntApp></ConfigProvider></ConfigProvider>;
 }
 createRoot(document.getElementById('root')).render(<ErrorBoundary><Root /></ErrorBoundary>);

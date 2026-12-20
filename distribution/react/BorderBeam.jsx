@@ -5,7 +5,7 @@ const pendingBundles = new Map();
 /** Bridge the application's actual React instance before evaluating the IIFE.
  * The IIFE captures window.React at load time. ReactDOM globals are not required.
  */
-export function loadBorderBeam(bundleUrl = '/cohesion/js/border-beam.js') {
+export function loadBorderBeam(bundleUrl = '/whzhuke/js/border-beam.js') {
   if (typeof window === 'undefined') return Promise.reject(new Error('BorderBeam can only be loaded in a browser.'));
   if (window.React && window.React !== React) {
     return Promise.reject(new Error('BorderBeam requires the same React instance as the application. Remove the extra React UMD script before loading the bundle.'));
@@ -52,7 +52,7 @@ export function loadBorderBeam(bundleUrl = '/cohesion/js/border-beam.js') {
  * No nested root: context, children updates and effect cleanup belong to the parent tree.
  * bundleUrl must match the location where the IIFE was copied by the consuming app.
  */
-export function BorderBeam({ size = 'md', colorVariant = 'colorful', theme = 'light', strength = 1, className = '', children, style, bundleUrl = '/cohesion/js/border-beam.js', onError, ...props }) {
+export function BorderBeam({ size = 'md', colorVariant = 'colorful', theme = 'light', strength = 1, className = '', children, style, bundleUrl = '/whzhuke/js/border-beam.js', onError, ...props }) {
   const [component, setComponent] = useState(null);
   const errorRef = useRef(onError);
   errorRef.current = onError;

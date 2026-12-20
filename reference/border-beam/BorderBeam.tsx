@@ -16,7 +16,7 @@ import { sizePresets, sizeThemePresets, createBeamStyleModel, getPulseDriverConf
 import { registerPulseInstance } from './pulseDriver';
 import { installMotionRules } from '../motion-css';
 import { beamClasses } from './classes';
-import tailwindStyles from 'cohesion-border-beam-styles';
+import tailwindStyles from 'whzhuke-border-beam-styles';
 
 function useSystemTheme(): 'dark' | 'light' {
   const [theme, setTheme] = useState<'dark' | 'light'>(() => {

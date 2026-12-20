@@ -15,7 +15,7 @@ const { TRANSITIONS } = await import(`data:text/javascript;base64,${Buffer.from(
 assert.equal(TRANSITIONS.length, 43);
 const report = { startedAt: new Date().toISOString(), checks: [], browserErrors: [], coverage: { themes: ['light', 'dark'], widths: [320, 375], items: TRANSITIONS.map(entry => entry.id) } };
 let server, browser, page;
-let baseUrl = process.env.COHESION_PREVIEW_URL?.replace(/\/$/, '');
+let baseUrl = process.env.WHZHUKE_PREVIEW_URL?.replace(/\/$/, '');
 const gallery = () => page.locator('[data-transitions-gallery]');
 const stage = () => gallery().locator('[data-transition-demo]');
 const toolbarPause = () => gallery().locator('.sc-tr-toolbar button[aria-pressed]');

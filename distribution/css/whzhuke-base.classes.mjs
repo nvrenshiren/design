@@ -1,7 +1,7 @@
 /** Optional Tailwind base. Apply root to <html> and body to <body> or an app root.
  * Colors and type follow the generated Ant Design token values, not a second palette.
  */
-export const cohesionBaseClasses = Object.freeze({
+export const whzhukeBaseClasses = Object.freeze({
   orb: 'cb:inline-grid cb:size-(--orb-size) cb:place-items-center',
   orbCanvas: 'cb:block cb:size-(--orb-size) cb:in-[[data-orb-status=error]]:hidden',
   orbFallback: 'cb:text-xs cb:wrap-anywhere',

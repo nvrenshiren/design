@@ -1,6 +1,6 @@
 import * as React from "react"
 import { createPortal } from "react-dom"
-import styles from "cohesion-shadcn-styles"
+import styles from "whzhuke-shadcn-styles"
 
 // null means a scoped portal host is still mounting; undefined keeps Radix's
 // default body portal when a copied component is used outside this preview.

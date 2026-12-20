@@ -38,7 +38,7 @@
 
 基础 shadcn 源码由 21 个扩至 27 个，新增官方 Accordion、Collapsible、Avatar、InputGroup、Progress、Sonner，保持 new-york／neutral 基础、Radix 规则和共享品牌角色。Sonner 2.0.8 的 Toaster 读取当前主题上下文，其 CSS 注入同一 ShadowRoot，避免通知样式或主题漏到 Ant Design。当前精确依赖与锁文件同步，未增加 `next-themes`。
 
-每个扩展保留真实 Button、Field、Input、Checkbox、Switch、Card、Tabs、Dialog、DropdownMenu、Tooltip 等组件的语义、默认比例与焦点规则；动效只增加局部状态表现。Logo 固定三色及 `theme/cohesion-theme.json` 不变，shadcn 仍由主题工厂生成每模式 41 个语义／圆角变量。
+每个扩展保留真实 Button、Field、Input、Checkbox、Switch、Card、Tabs、Dialog、DropdownMenu、Tooltip 等组件的语义、默认比例与焦点规则；动效只增加局部状态表现。Logo 固定三色及 `theme/whzhuke-theme.json` 不变，shadcn 仍由主题工厂生成每模式 41 个语义／圆角变量。
 
 ## 官网逐项核对与修正
 

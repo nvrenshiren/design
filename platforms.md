@@ -4,7 +4,7 @@
 
 ## 共同基础与平台责任
 
-逐科的英文标识固定为小写 `whzhuke`。正式配置来自 `theme/cohesion-theme.json`，由 `theme/create-theme.mjs` 组合 Ant Design 的默认、深色与紧凑算法，并应用必要的可读性修正。shadcn/ui 官方 Neutral 原始预设保存在 `theme/shadcn-preset.json`；whzhuke 品牌映射后的浅深主题快照保存在 `theme/shadcn-tokens.json`。两套 Web 体系分别提供组件与语义主题，产品按需选定；跨端共享品牌、语义角色与信息层级，不将 Web DOM 或完整组件样式直接视为原生实现。
+逐科的英文标识固定为小写 `whzhuke`。正式配置来自 `theme/whzhuke-theme.json`，由 `theme/create-theme.mjs` 组合 Ant Design 的默认、深色与紧凑算法，并应用必要的可读性修正。shadcn/ui 官方 Neutral 原始预设保存在 `theme/shadcn-preset.json`；whzhuke 品牌映射后的浅深主题快照保存在 `theme/shadcn-tokens.json`。两套 Web 体系分别提供组件与语义主题，产品按需选定；跨端共享品牌、语义角色与信息层级，不将 Web DOM 或完整组件样式直接视为原生实现。
 
 | 共享内容 | 由接入平台落实的内容 |
 | --- | --- |
@@ -20,7 +20,7 @@ Logo 资产色固定为 `#42A136`、`#B1C640`、`#17A4BD`。主色、链接和�
 
 浅色 C 端、内容和品牌展示可选用 `brand.productAccents.light` 的青、柠檬辅助色；它们提供内容强调的视觉层次，不代表成功或其他功能状态。深色与管理端沿用既有主题语义；原生和小程序项目按平台可读性与素材对比度自行映射。
 
-媒体内容可使用 `distribution/graphics/cohesion-signal.svg` 作为静态封面或主题图形，或在原生平台按同一品牌色意图重绘。内容发现页以主视觉带出专题，再由分类、作者、时长和阅读操作承接浏览；移动端收为单列，优先保留封面标题和主操作。波形和轨迹不依赖连续动画；播放进度、数据变化等真实状态需要另外提供可读的文字或控件反馈。
+媒体内容可使用 `distribution/graphics/whzhuke-signal.svg` 作为静态封面或主题图形，或在原生平台按同一品牌色意图重绘。内容发现页以主视觉带出专题，再由分类、作者、时长和阅读操作承接浏览；移动端收为单列，优先保留封面标题和主操作。波形和轨迹不依赖连续动画；播放进度、数据变化等真实状态需要另外提供可读的文字或控件反馈。
 
 ## 单位与数据交换
 
@@ -43,7 +43,7 @@ Logo 资产色固定为 `#42A136`、`#B1C640`、`#17A4BD`。主色、链接和�
 - 桌面侧栏在内容宽度不足时收纳；搜索、主题和主要任务入口保持可达。数据表格和代码可局部滚动，页面主体应适应视口。
 - 悬停反馈仅在指针支持时使用。键盘顺序、可见焦点、Escape 关闭、弹层焦点与操作名称需要在真实页面中检查。
 
-React 页面通过 `createCohesionTheme({ mode, compact, reducedMotion })` 接入 `ConfigProvider`。自有 CSS 读取生成的 `--ant-token-*` 变量，并同步根容器的 `data-theme` 和 `data-density`。系统偏好与持久化由应用层处理。
+React 页面通过 `createWhzhukeTheme({ mode, compact, reducedMotion })` 接入 `ConfigProvider`。自有 CSS 读取生成的 `--ant-token-*` 变量，并同步根容器的 `data-theme` 和 `data-density`。系统偏好与持久化由应用层处理。
 
 ## H5 与响应式 Web
 

@@ -101,7 +101,7 @@ components:
 #### 品牌图形的使用
 
 - Logo 三色用于品牌识别，不组成每个页面都必须重复的彩色装饰。主操作始终读取语义主色；成功、警告、错误与信息保留各自的功能色。
-- `cohesion-signal.svg` 用于内容主视觉、媒体状态或有含义的数据展示；`cohesion-field.svg` 用于一处重点区域、品牌介绍或空状态。它们不作为整站的常驻壁纸。
+- `whzhuke-signal.svg` 用于内容主视觉、媒体状态或有含义的数据展示；`whzhuke-field.svg` 用于一处重点区域、品牌介绍或空状态。它们不作为整站的常驻壁纸。
 - 一个首屏只设一个品牌焦点：标题、媒体主视觉或数据图形选择其一为主，其余元素降低对比度。图形不压住正文和控件。
 - 不为了显得科技而生成不存在的产品数据、连接状态或性能指标。演示内容应明确标记为示例，并与场景任务相关。
 
@@ -154,7 +154,7 @@ whzhuke 是逐科各类产品共同使用的英文标识；本设计系统为管
 
 ### 品牌核心与项目表达
 
-逐科的英文标识固定为小写 `whzhuke`。现有 `COHESION` 仅保留在内部技术标识和兼容接口中，不作为公司英文名或用户可见品牌名；逐科自有产品的 Logo 图形及三色继续沿用正式品牌配置。
+逐科的英文标识固定为小写 `whzhuke`。逐科自有产品的 Logo 图形及三色继续沿用正式品牌配置。
 
 | 层级 | 跨项目约定 | 可按项目调整 |
 | --- | --- | --- |
@@ -200,7 +200,7 @@ whzhuke 的统一感来自稳定的品牌资产与使用规则，也来自克制
 
 当前仓库提供 Web 规范、Ant Design 与 shadcn/ui 主题和交互参考；原生 APP、小程序组件与 Token 转换仍由接入项目实现。跨平台复用的是品牌语义、信息意图和交互结果，具体控件形态遵循目标平台。
 
-头部仅摘录常用 token，不作为独立配置入口。未加前缀的既有键保持 Ant Design `light`／`comfortable` 语义，`dark-` 来自 `dark`；`shadcn-` 键摘录 whzhuke 浅深主题。Ant Design 源为 [theme/cohesion-theme.json](theme/cohesion-theme.json) 与 `theme/create-theme.mjs`；[tokens/tokens.json](tokens/tokens.json) 保存完整快照，由 `scripts/generate-antd-tokens.mjs` 维护（536 token × 4 模式）。shadcn 官方基础保存在 [theme/shadcn-preset.json](theme/shadcn-preset.json)，`theme/create-shadcn-theme.mjs` 将共享品牌角色映射为每模式 41 个语义／圆角变量；`scripts/generate-shadcn-tokens.mjs` 同时生成 [theme/shadcn-tokens.json](theme/shadcn-tokens.json) 快照与 CSS。shadcn CLI（4.22.0）与 `retrievedAt` 是 2026-10-19 源码快照的获取记录，不是运行依赖或最新版本承诺；配置与适配记录在预设和 `components.json`，配置 style 为 `new-york`，Tailwind 4 实际解析 registry 为 `new-york-v4`。调整后同步摘要。
+头部仅摘录常用 token，不作为独立配置入口。未加前缀的既有键保持 Ant Design `light`／`comfortable` 语义，`dark-` 来自 `dark`；`shadcn-` 键摘录 whzhuke 浅深主题。Ant Design 源为 [theme/whzhuke-theme.json](theme/whzhuke-theme.json) 与 `theme/create-theme.mjs`；[tokens/tokens.json](tokens/tokens.json) 保存完整快照，由 `scripts/generate-antd-tokens.mjs` 维护（536 token × 4 模式）。shadcn 官方基础保存在 [theme/shadcn-preset.json](theme/shadcn-preset.json)，`theme/create-shadcn-theme.mjs` 将共享品牌角色映射为每模式 41 个语义／圆角变量；`scripts/generate-shadcn-tokens.mjs` 同时生成 [theme/shadcn-tokens.json](theme/shadcn-tokens.json) 快照与 CSS。shadcn CLI（4.22.0）与 `retrievedAt` 是 2026-10-19 源码快照的获取记录，不是运行依赖或最新版本承诺；配置与适配记录在预设和 `components.json`，配置 style 为 `new-york`，Tailwind 4 实际解析 registry 为 `new-york-v4`。调整后同步摘要。
 
 ## Source and validation boundaries
 
@@ -237,7 +237,7 @@ Ant Design 模式：
 | `compact` | `defaultAlgorithm` → `compactAlgorithm` | 浅色／紧凑 |
 | `darkCompact` | `darkAlgorithm` → `compactAlgorithm` | 深色／紧凑 |
 
-各模式在官方算法后运行 `cohesionSurfaceAlgorithm`，映射明暗文字、画布、容器、浮层、边界与选中背景。最后运行 `cohesionAccessibilityAlgorithm`，只修正未达阈值的可读文字、链接、占位符、主按钮／危险按钮与主色填充配对；占位符别名由工厂集中配置。生成器检查 408 个配对，正文阈值（4.5:1）、焦点阈值（3:1），禁用与装饰内容排除在正文阈值之外。这是限定配对检查，不是完整 WCAG 认证。
+各模式在官方算法后运行 `whzhukeSurfaceAlgorithm`，映射明暗文字、画布、容器、浮层、边界与选中背景。最后运行 `whzhukeAccessibilityAlgorithm`，只修正未达阈值的可读文字、链接、占位符、主按钮／危险按钮与主色填充配对；占位符别名由工厂集中配置。生成器检查 408 个配对，正文阈值（4.5:1）、焦点阈值（3:1），禁用与装饰内容排除在正文阈值之外。这是限定配对检查，不是完整 WCAG 认证。
 
 深色主按钮的 `Button.primaryColor` 使用品牌深色容器色（`#101B20`），接入时必须保留组件配置。概览固定浅深样例通过 `ConfigProvider` 的 `inherit: false` 建立完整独立主题，同时显式传入 `compact`／`stopped` 并保留局部 `App` 消息上下文；否则父级深色按钮文字会泄漏到浅色样例。仅调整局部 token 的普通子主题仍可按需继承。CSS 消费者在同一作用域设置 `data-theme` 与 `data-density`，读取 `--ant-token-*`；旧别名仅作兼容。
 
@@ -277,7 +277,7 @@ shadcn 使用源码中的细边框、Card 轻阴影、Input／outline Button 的
 
 页面画布使用 `colorBgLayout`，卡片、导航和浮层使用各自的容器 Token。明暗表面通过 `surfaces` 集中配置，`canvasAtmosphere` 仅保留给已接入的可选装饰。文档主画布使用纯色，后台和长文避免铺设图形。
 
-品牌封面使用 `brand.cover` 的专用深底、正文、辅助文字和高亮按钮配对。用 `distribution/graphics/cohesion-wave.mjs` 的静态波形延续标志折线的起伏。宽屏将波形放在标题右侧，窄屏置于操作区下方。图形只用于品牌或专题展示，业务按钮仍读取对应组件库的主色。
+品牌封面使用 `brand.cover` 的专用深底、正文、辅助文字和高亮按钮配对。用 `distribution/graphics/whzhuke-wave.mjs` 的静态波形延续标志折线的起伏。宽屏将波形放在标题右侧，窄屏置于操作区下方。图形只用于品牌或专题展示，业务按钮仍读取对应组件库的主色。
 
 **The Visual Signature Rule.** 科技感与高级感来自明确的排版层级、精细的材质和有目的的动态反馈，不靠全屏霓虹、过多玻璃面或重复发光边框。whzhuke 绿承担主要操作与交互；浅色 C 端和内容页面可用青色、柠檬色的成对前景与浅表面，以及局部品牌渐变，建立更鲜明的内容节奏。后台、数据密集区和长文维持安静层级；所有产品主题都让成功、警告、错误、信息各自保留语义。首页可使用更鲜明的标题、紧凑的技术标签、局部渐变和有序数字。玻璃材质仅用于固定导航等薄层，面板和长文保持不透明、对比清楚。卡片只在需要表达可操作性或分组时形成独立表面，避免将每段内容都装入卡片。此规则参考 [Apple Human Interface Guidelines · Materials](https://developer.apple.com/design/human-interface-guidelines/materials)：材料用于区分前景导航与背景内容，避免在正文层滥用透明材质。
 
@@ -285,13 +285,13 @@ shadcn 使用源码中的细边框、Card 轻阴影、Input／outline Button 的
 
 **The Editorial Component Rule.** 内容发现页以一项重点内容建立首屏，再以精选卡片、作者、分类、时长和阅读入口延续浏览；内容管理仍采用可扫描的数据表格与批量操作。共用品牌和组件不要求共用页面密度。排版与布局规范应同时展示任务型工作区和编辑式内容版面，让接入团队能依据目标选择结构，而不是把管理界面缩小后用于 C 端。
 
-**The Signal Graphic Rule.** 波形、轨迹、节点和频谱可表达内容传播、数据关系或媒体状态；静态图形必须在去掉动效后仍能说明它是装饰还是信息。`distribution/graphics/cohesion-signal.svg` 是可用于内容封面、专题主视觉或播放示例的静态信号图，`distribution/graphics/cohesion-field.svg` 用于有留白的品牌背景。两项素材使用固定 Logo 色，均属于装饰图形；不能替代主色、链接或成功／警告／错误／信息语义。接入端应保留纯色背景回退和适当的浅深对比。
+**The Signal Graphic Rule.** 波形、轨迹、节点和频谱可表达内容传播、数据关系或媒体状态；静态图形必须在去掉动效后仍能说明它是装饰还是信息。`distribution/graphics/whzhuke-signal.svg` 是可用于内容封面、专题主视觉或播放示例的静态信号图，`distribution/graphics/whzhuke-field.svg` 用于有留白的品牌背景。两项素材使用固定 Logo 色，均属于装饰图形；不能替代主色、链接或成功／警告／错误／信息语义。接入端应保留纯色背景回退和适当的浅深对比。
 
 **The Motion Meaning Rule.** 只在用户操作、真实媒体状态或信息变化发生时触发动效，例如进度推进、内容切换和焦点转移。页面装饰不自动持续播放；状态文字、进度和关键内容在动画停止时仍可理解。沿用组件与产品的动效 token，优先动画化 opacity 或 transform；系统减少动效或用户暂停时，立即呈现完整的静态状态。媒体内容不同于状态颜色和按钮反馈，三者需分别表达。
 
 连接线、节点和轨道可作为 whzhuke 的辅助图形，在概览、空状态或品牌介绍等有空间的区域使用。优先选择轻量、静态的 SVG 或 CSS 图形，并提供纯色画布回退；纹理只放在页面画布层，高密度表格、表单和长文应位于清晰、不透明的内容表面上，也不在每个卡片内重复装饰。媒体内容可以在主题构图、图片处理与局部色块上变化，同时保留一致的标题、元信息和内容入口规则；此灵感参考 [Muse Group by COLLINS](https://wearecollins.com/case-studies/musegroup/)、[Netflix Queue by Pentagram](https://www.pentagram.com/work/netflix-queue) 与 [Spotify by COLLINS](https://wearecollins.com/case-studies/spotify/)，实际色值仍服从 whzhuke 品牌 Token。
 
-`distribution/graphics/cohesion-field.svg` 是可选的连接场景素材，用于文档壳层和品牌介绍；`distribution/graphics/cohesion-signal.svg` 是可选的波形和轨迹素材，用于内容封面、专题主视觉和媒体状态示例。两者均以固定 Logo 资产色绘制，属于装饰，不替代主色、链接或功能语义色。浅色与深色配对需分别检查背景和前景；减少动效偏好下保持静态即可。
+`distribution/graphics/whzhuke-field.svg` 是可选的连接场景素材，用于文档壳层和品牌介绍；`distribution/graphics/whzhuke-signal.svg` 是可选的波形和轨迹素材，用于内容封面、专题主视觉和媒体状态示例。两者均以固定 Logo 资产色绘制，属于装饰，不替代主色、链接或功能语义色。浅色与深色配对需分别检查背景和前景；减少动效偏好下保持静态即可。
 
 ## Shapes
 
@@ -301,7 +301,7 @@ shadcn 基础 `radius` 为（0.625rem）；默认根字号下为（10px），But
 
 ## Components
 
-主站使用 `ConfigProvider`、真实 Ant Design 组件、官方 `antd/dist/reset.css` 与运行时 CSS-in-JS，通过 `createCohesionTheme({ mode, compact, reducedMotion })` 接入。文档自有布局由 JSX 中的 `tw:` 工具类维护，`preview/tailwind.css` 编译为 `preview/tailwind.generated.css`。可选基础／Orb 的 `styles/cohesion-base.css` 是 `cb:` Tailwind 入口，消费者加载 `distribution/css/cohesion-base.css` 并应用 `cohesion-base.classes.mjs` 的类组合，不再自动重置全局页面。接入见 [分发说明](distribution/README.md)。
+主站使用 `ConfigProvider`、真实 Ant Design 组件、官方 `antd/dist/reset.css` 与运行时 CSS-in-JS，通过 `createWhzhukeTheme({ mode, compact, reducedMotion })` 接入。文档自有布局由 JSX 中的 `tw:` 工具类维护，`preview/tailwind.css` 编译为 `preview/tailwind.generated.css`。可选基础／Orb 的 `styles/whzhuke-base.css` 是 `cb:` Tailwind 入口，消费者加载 `distribution/css/whzhuke-base.css` 并应用 `whzhuke-base.classes.mjs` 的类组合，不再自动重置全局页面。接入见 [分发说明](distribution/README.md)。
 
 shadcn/ui 的 27 个真实基础源码组件位于 `preview/shadcn/components/ui`，通过官方 CLI 获取，保留 variants；本地适配包括 `sc:` 前缀、React 18 的 Button／Input／Textarea `forwardRef`、Field／Card 前缀选择器和作用域 Portal。新增 Accordion、Collapsible、Avatar、InputGroup、Progress、Sonner 供交互扩展组合；Sonner（2.0.8）的主题从当前作用域读取，样式也注入相同 ShadowRoot。该预览是可查阅与接入的参考，现有 `distribution` 主要分发 Ant Design 主题与历史参考，并非双体系生产组件包。shadcn 源码保留上游 MIT 声明；项目自身许可证尚未确定。
 
@@ -330,7 +330,7 @@ Radix 的 roving-focus、menu 与 focus-scope 在本预览构建中读取开放 
 
 Ant Design 普通交互使用官方 `motionDurationFast`／`Mid`／`Slow`（100／200／300ms）与对应缓动，组件沿用各自 motion token。全局暂停和系统 `prefers-reduced-motion` 同时控制 `motion:false`、过渡与无限循环，包括 loading 图标、Spin、Skeleton 和品牌动效；文字与结果持续可见。动效不承载唯一信息。
 
-产品可选用 `theme/tailwind-cohesion-motion.mjs` 的实用配方：路由只重入内容区（240ms、8px）；Modal／Drawer 正文与组件原生空间转换同时开始轻入（220ms、8px）；Dropdown 与 Select 的短菜单项顺序淡入（180ms、每项间隔不超过 24ms，总延迟不超过 90ms）；明确可进入或含操作的卡片在 hover／focus-within 时上移 3px 并增加阴影。不要给长列表、数据表或每次筛选结果套逐项入场；筛选优先保持位置稳定并用局部状态反馈。页面动画只在 route key 变化时触发，过滤器、输入和选项变化不重播整页。
+产品可选用 `theme/tailwind-whzhuke-motion.mjs` 的实用配方：路由只重入内容区（240ms、8px）；Modal／Drawer 正文与组件原生空间转换同时开始轻入（220ms、8px）；Dropdown 与 Select 的短菜单项顺序淡入（180ms、每项间隔不超过 24ms，总延迟不超过 90ms）；明确可进入或含操作的卡片在 hover／focus-within 时上移 3px 并增加阴影。不要给长列表、数据表或每次筛选结果套逐项入场；筛选优先保持位置稳定并用局部状态反馈。页面动画只在 route key 变化时触发，过滤器、输入和选项变化不重播整页。
 
 实现参考 [Vercel Web Interface Guidelines](https://raw.githubusercontent.com/vercel-labs/web-interface-guidelines/main/command.md) 对可见焦点、减少动效与高性能 transform／opacity 动画的建议；所有配方均有键盘聚焦和减少动效边界。
 
@@ -348,7 +348,7 @@ shadcn 保留 Tailwind 默认状态过渡（150ms）及源码浮层动效；局�
 
 ### Do:
 
-- Do 分别通过 createCohesionTheme 或 create-shadcn-theme 的生成变量接入对应体系，保持共享品牌来源与各自官方比例。
+- Do 分别通过 createWhzhukeTheme 或 create-shadcn-theme 的生成变量接入对应体系，保持共享品牌来源与各自官方比例。
 - Do 在浅深主题下保留任务结构、状态意义和操作层级；Ant Design 两种密度服从其官方算法。
 - Do 为固定独立主题样例隔离 ConfigProvider 继承，并让 shadcn 浮层留在相同主题作用域。
 - Do 给表单提供可理解的标签、校验与恢复方式；给图标操作提供可访问名称。

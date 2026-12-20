@@ -4,7 +4,7 @@ import { resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { chromium } from 'playwright';
 import { createPreviewServer } from './serve.mjs';
-import { getCohesionShadcnTokens } from '../theme/create-shadcn-theme.mjs';
+import { getWhzhukeShadcnTokens } from '../theme/create-shadcn-theme.mjs';
 
 // Verify the served build and its rendered interaction states. Comparing only
 // generated CSS with its JSON source would miss alpha-based hover regressions.
@@ -14,7 +14,7 @@ if (process.argv.length > 2) throw new Error('verify-shadcn-brand.mjs does not a
 await mkdir(outputDirectory, { recursive: true });
 const snapshot = JSON.parse(await readFile(resolve(root, 'theme/shadcn-tokens.json'), 'utf8'));
 const report = { startedAt: new Date().toISOString(), baseUrl: null, checks: [], browserErrors: [] };
-let baseUrl = process.env.COHESION_PREVIEW_URL?.replace(/\/$/, '');
+let baseUrl = process.env.WHZHUKE_PREVIEW_URL?.replace(/\/$/, '');
 let server;
 let browser;
 
@@ -286,7 +286,7 @@ try {
     }, publicCss);
     const roles = {};
     for (const mode of ['light', 'dark']) {
-      const tokens = getCohesionShadcnTokens({ mode });
+      const tokens = getWhzhukeShadcnTokens({ mode });
       assert.deepEqual(snapshot[mode], tokens, `${mode} generated snapshot differs from the shared factory`);
       await compareTokens(page, cssModes[mode], tokens, `${mode} public CSS`);
       roles[mode] = Object.keys(tokens).length;
@@ -296,7 +296,7 @@ try {
 
   for (const mode of ['light', 'dark']) {
     await setMode(page, mode);
-    const tokens = getCohesionShadcnTokens({ mode });
+    const tokens = getWhzhukeShadcnTokens({ mode });
     await page.waitForFunction(expected => {
       const host = document.querySelector('[data-shadcn-view] [data-shadcn-host]');
       if (host?.shadowRoot?.querySelector('.shadcn-scope')?.dataset.shadcnTheme === expected) return true;

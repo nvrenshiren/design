@@ -1,12 +1,12 @@
 import preset from './shadcn-preset.json' with { type: 'json' };
-import { createCohesionTheme, getCohesionTokens } from './create-theme.mjs';
+import { createWhzhukeTheme, getWhzhukeTokens } from './create-theme.mjs';
 
 /** Preserve the official Neutral foundation, then map shared brand roles once. */
-export function getCohesionShadcnTokens({ mode = 'light' } = {}) {
+export function getWhzhukeShadcnTokens({ mode = 'light' } = {}) {
   if (!['light', 'dark'].includes(mode)) throw new Error(`Unknown shadcn theme: ${mode}`);
   const dark = mode === 'dark';
-  const token = getCohesionTokens({ mode });
-  const config = createCohesionTheme({ mode });
+  const token = getWhzhukeTokens({ mode });
+  const config = createWhzhukeTheme({ mode });
   const primaryForeground = config.components?.Button?.primaryColor || token.colorTextLightSolid;
   return {
     ...preset[mode],
@@ -54,18 +54,18 @@ export function getCohesionShadcnTokens({ mode = 'light' } = {}) {
   };
 }
 
-export function getCohesionShadcnTheme() {
+export function getWhzhukeShadcnTheme() {
   return {
     ...preset,
     source: {
       ...preset.source,
       theme: 'whzhuke',
       presetSource: 'theme/shadcn-preset.json',
-      brandSource: 'theme/cohesion-theme.json',
+      brandSource: 'theme/whzhuke-theme.json',
       resolver: 'theme/create-shadcn-theme.mjs',
       note: 'whzhuke brand theme on the official New York / Neutral foundation. Shared action, focus, selection, danger, surface and chart roles derive from the existing brand theme. Official component proportions and Radix behavior are retained; local component variants consume opaque semantic state colors and visible focus rings. This is a customized theme, not the unmodified official Neutral preset.',
     },
-    light: getCohesionShadcnTokens({ mode: 'light' }),
-    dark: getCohesionShadcnTokens({ mode: 'dark' }),
+    light: getWhzhukeShadcnTokens({ mode: 'light' }),
+    dark: getWhzhukeShadcnTokens({ mode: 'dark' }),
   };
 }
