@@ -1,0 +1,57 @@
+name: CI
+
+on:
+  push:
+    branches: ['**']
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    name: Build and verify preview
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+
+      - uses: pnpm/action-setup@v6
+        with:
+          cache: true
+
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm build
+      - run: pnpm check
+
+      - name: Upload preview and distribution files
+        uses: actions/upload-artifact@v7
+        with:
+          name: design-preview
+          retention-days: 14
+          if-no-files-found: error
+          path: |
+            index.html
+            README.md
+            DESIGN.md
+            platforms.md
+            *.png
+            scripts/serve.mjs
+            preview/app.js
+            preview/app.css
+            preview/tailwind.generated.css
+            preview/shadcn/tokens.css
+            dist/
+            docs/
+            theme/
+            tokens/
+            vendor/

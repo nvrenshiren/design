@@ -159,6 +159,12 @@ pnpm check
 node scripts/generate-antd-tokens.mjs --check
 ```
 
+## GitHub Actions 自动构建
+
+[CI 工作流](.github/workflows/ci.yml) 在每次向任意分支推送时构建该次推送的最新提交。向 `main` 发起或更新 PR 时也会检查合并结果。可以在 GitHub 的 **Actions → CI** 中手动运行。
+
+CI 使用 Node.js 24 和 `package.json` 指定的 pnpm 版本，依次执行 `pnpm install --frozen-lockfile`、`pnpm build` 和 `pnpm check`。成功后可在运行页面下载保留 14 天的 `design-preview`。解压后在根目录运行 `node scripts/serve.mjs`，打开 [本地预览](http://127.0.0.1:8766/)。分发文件位于 `dist/`。
+
 ## Ant Design React 产品接入
 
 安装与本仓库一致的依赖，把 `theme/` 复制到应用源码中。使用应用自己的 React 实例和构建工具；产品不需要加载本仓库预览的 React UMD 文件。
