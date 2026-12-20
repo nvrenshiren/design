@@ -21,7 +21,7 @@ export { ImageOpenTilt, DeleteWithSmokyDissolve, ConfettiBurst }
 
 // These examples are independently authored from the public interaction demos.
 // Their visuals consume the project's semantic tokens and official shadcn primitives.
-const artwork = "/docs/transition-assets/sample-artwork.svg"
+const artwork = "./docs/transition-assets/sample-artwork.svg"
 const hintClass = "sc-tr-effects-hint sc:m-0 sc:max-w-[42ch] sc:text-muted-foreground sc:text-center sc:[font-size:.8125rem] sc:leading-[1.7]"
 type MotionStyle = React.CSSProperties & Record<`--${string}`, string | number>
 

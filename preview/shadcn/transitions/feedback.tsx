@@ -352,7 +352,7 @@ export function ImageGenerationPlaceholder(props: TransitionDemoProps) {
           {Array.from({ length: 784 }, (_, index) => <i key={index} style={{ "--feedback-delay": `${-((index * 193 + 71) % 6000)}ms`,
             "--feedback-dot-duration": `${1260 + (index * 137) % 280}ms` } as React.CSSProperties} />)}
         </div>
-        <img src="/docs/transition-assets/sample-artwork.svg" alt="抽象几何图形生成结果，演示图像" width="240" height="180" />
+        <img src="./docs/transition-assets/sample-artwork.svg" alt="抽象几何图形生成结果，演示图像" width="240" height="180" />
       </div>
       <figcaption role="status">{playback.playing ? "正在生成示例图像" : "示例图像已生成"}</figcaption>
     </figure>

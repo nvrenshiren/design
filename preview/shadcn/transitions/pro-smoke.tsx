@@ -5,7 +5,7 @@ import { Button } from "@/components/ui/button"
 import { useMotionDemo } from "./hooks"
 import type { TransitionDemoProps } from "./types"
 
-const artwork = "/docs/transition-assets/sample-artwork.svg"
+const artwork = "./docs/transition-assets/sample-artwork.svg"
 const dissolveDuration = 540
 
 // Independently authored from the public preview's rendered pixels, not its recipe.
@@ -47,7 +47,7 @@ export function DeleteWithSmokyDissolve(props: TransitionDemoProps) {
           if (event.target === event.currentTarget && event.animationName === "sc-tr-pro-smoke-material") setPhase("removed")
         }}>
         <img className="sc-tr-pro-smoke-source" src={artwork} alt="可移除的示例品牌图形" />
-        <div className="sc-tr-pro-smoke-displaced sc:[filter:var(--smoke-filter)] sc:absolute sc:inset-0 sc:rounded-lg sc:[background:url('/docs/transition-assets/sample-artwork.svg')_center_/_cover_no-repeat] sc:opacity-0 sc:pointer-events-none sc:motion-reduce:hidden" aria-hidden="true" style={{ "--smoke-filter": `url(#${filterId})` } as React.CSSProperties} />
+        <div className="sc-tr-pro-smoke-displaced sc:[filter:var(--smoke-filter)] sc:absolute sc:inset-0 sc:rounded-lg sc:[background:url('./docs/transition-assets/sample-artwork.svg')_center_/_cover_no-repeat] sc:opacity-0 sc:pointer-events-none sc:motion-reduce:hidden" aria-hidden="true" style={{ "--smoke-filter": `url(#${filterId})` } as React.CSSProperties} />
         <Button variant="secondary" size="icon-sm" aria-label="移除示例图片"
           className="sc-tr-effects-delete-action sc:absolute sc:top-2 sc:right-2 sc:[&[aria-disabled='true']]:pointer-events-none" aria-disabled={phase === "dissolving"}
           onClick={() => { if (phase === "ready") setPhase(stopped ? "removed" : "dissolving") }}>

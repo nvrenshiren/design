@@ -223,7 +223,7 @@ function ContentExamples() {
     <Example title="内容卡片有自己的阅读节奏" description="封面先吸引注意，标题说明主题，作者与时长提供判断依据。内容色用作分类与氛围，不覆盖操作语义。" note="封面使用逐科的静态信号图形示意；正式产品需替换为有授权来源的真实素材。">
       <div className="tw:grid tw:[grid-template-columns:1.05fr_.95fr] tw:gap-5 tw:items-stretch tw:at-most-767:[grid-template-columns:1fr]">
         <article className="tw:relative tw:min-h-[280px] tw:overflow-hidden tw:rounded-[12px] tw:text-white tw:[background:linear-gradient(120deg,#102923,#123A35_58%,#104351)]">
-          <img className="tw:absolute tw:inset-0 tw:h-full tw:w-full tw:object-cover tw:opacity-[.9]" src="/dist/graphics/cohesion-signal.svg" alt="青蓝与青柠色构成的逐科声音信号封面" />
+          <img className="tw:absolute tw:inset-0 tw:h-full tw:w-full tw:object-cover tw:opacity-[.9]" src="./dist/graphics/cohesion-signal.svg" alt="青蓝与青柠色构成的逐科声音信号封面" />
           <div className="tw:absolute tw:inset-x-0 tw:bottom-0 tw:p-6 tw:[background:linear-gradient(transparent,rgba(4,20,20,.86))]"><span className="tw:text-[#9AE4C1] tw:[font-size:10px] tw:[letter-spacing:.12em] tw:font-semibold">FIELD NOTES / 声音专题</span><h3 className="tw:max-w-[18ch] tw:m-[9px_0] tw:[font-size:23px] tw:leading-[1.3] tw:font-semibold">从一段声音，找到内容的节奏</h3><div className="tw:flex tw:items-center tw:justify-between tw:gap-3 tw:text-[rgba(255,255,255,.72)] tw:[font-size:11px]"><span>whzhuke 编辑部 · 08 分钟</span><Button type="text" className="tw:text-white! tw:min-h-11" icon={<PlayCircleOutlined />} aria-label="播放声音专题演示" onClick={() => message.info('正在播放内容体验演示')} /></div></div>
         </article>
         <div className="tw:flex tw:flex-col tw:gap-4">

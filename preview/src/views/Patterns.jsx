@@ -79,7 +79,7 @@ function EditorialPattern() {
           <div className="tw:flex tw:flex-wrap tw:gap-x-6 tw:gap-y-2 tw:mt-9 tw:pt-5 tw:[border-top:1px_solid_rgba(255,255,255,.16)] tw:text-[rgba(255,255,255,.66)] tw:[font-size:11px]"><span>每周更新</span><span>声音 · 影像 · 专题</span><span>适配 Web 与移动端</span></div>
         </div>
         <figure className="tw:relative tw:m-0 tw:min-h-[390px] tw:overflow-hidden tw:bg-[#0C2928] tw:at-most-1100:min-h-[280px]">
-          <img className="tw:absolute tw:inset-0 tw:h-full tw:w-full tw:object-cover tw:opacity-[.94]" src="/dist/graphics/cohesion-signal.svg" alt="以逐科青绿品牌色绘制的声音信号图形" />
+          <img className="tw:absolute tw:inset-0 tw:h-full tw:w-full tw:object-cover tw:opacity-[.94]" src="./dist/graphics/cohesion-signal.svg" alt="以逐科青绿品牌色绘制的声音信号图形" />
           <figcaption className="tw:absolute tw:inset-x-0 tw:bottom-0 tw:flex tw:items-end tw:justify-between tw:gap-4 tw:p-6 tw:text-[10px] tw:text-[rgba(255,255,255,.68)] tw:[letter-spacing:.08em] tw:[background:linear-gradient(transparent,rgba(4,20,20,.78))]"><span>FIELD NOTES / SIGNAL STUDY</span><span>whzhuke · 2026</span></figcaption>
         </figure>
       </section>

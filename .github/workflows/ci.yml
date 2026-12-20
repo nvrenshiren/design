@@ -44,7 +44,9 @@ jobs:
             README.md
             DESIGN.md
             platforms.md
-            *.png
+            原色.png
+            白色.png
+            灰色.png
             scripts/serve.mjs
             preview/app.js
             preview/app.css
@@ -53,5 +55,41 @@ jobs:
             dist/
             docs/
             theme/
-            tokens/
+            tokens/tokens.css
+            tokens/tokens.json
             vendor/
+
+  deploy-pages:
+    name: Deploy to GitHub Pages
+    needs: build
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      pages: write
+      id-token: write
+    concurrency:
+      group: github-pages
+      cancel-in-progress: false
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+
+    steps:
+      - uses: actions/download-artifact@v8
+        with:
+          name: design-preview
+          path: _site
+
+      - name: Exclude the local preview server
+        run: rm _site/scripts/serve.mjs
+
+      - uses: actions/configure-pages@v6
+
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: _site
+
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v5

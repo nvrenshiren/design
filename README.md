@@ -8,7 +8,7 @@
 
 ## 逐科产品团队从这里开始
 
-先看[品牌识别](http://127.0.0.1:8766/#identity)确定标志与表面用法，再按任务进入[场景指南](http://127.0.0.1:8766/#patterns)。可用 Ctrl / ⌘ + K 搜索“后台”“小程序”“电商”或“AI”。场景地址 `#patterns?tab=<id>` 可直接分享，概览、导航与搜索共用 `preview/src/scenarios.mjs` 中的条目。新增场景时同时登记示例和回归检查。
+打开[在线预览](https://nvrenshiren.github.io/design/)，先看[品牌识别](https://nvrenshiren.github.io/design/#identity)确定标志与表面用法，再按任务进入[场景指南](https://nvrenshiren.github.io/design/#patterns)。可用 Ctrl / ⌘ + K 搜索“后台”“小程序”“电商”或“AI”。场景地址 `#patterns?tab=<id>` 可直接分享，概览、导航与搜索共用 `preview/src/scenarios.mjs` 中的条目。新增场景时同时登记示例和回归检查。
 
 数据看板支持模拟断档，订单确认支持库存变化，智能助手以本地首句提取演示中断、重试和人工确认。示例不提交真实订单或调用模型。配套检查 `pnpm test:guides` 覆盖封面配色、交互路径和五种宽度的明暗主题页面。
 
@@ -159,11 +159,13 @@ pnpm check
 node scripts/generate-antd-tokens.mjs --check
 ```
 
-## GitHub Actions 自动构建
+## GitHub Actions 自动构建与部署
 
 [CI 工作流](.github/workflows/ci.yml) 在每次向任意分支推送时构建该次推送的最新提交。向 `main` 发起或更新 PR 时也会检查合并结果。可以在 GitHub 的 **Actions → CI** 中手动运行。
 
 CI 使用 Node.js 24 和 `package.json` 指定的 pnpm 版本，依次执行 `pnpm install --frozen-lockfile`、`pnpm build` 和 `pnpm check`。成功后可在运行页面下载保留 14 天的 `design-preview`。解压后在根目录运行 `node scripts/serve.mjs`，打开 [本地预览](http://127.0.0.1:8766/)。分发文件位于 `dist/`。
+
+仅向 `main` 推送且构建校验通过后，CI 才会将本次预览包中的静态文件部署到 [GitHub Pages](https://nvrenshiren.github.io/design/)。仓库的 **Settings → Pages → Source** 选择 **GitHub Actions**。预览资源使用相对路径，兼容本地根目录和线上 `/design/` 子路径。
 
 ## Ant Design React 产品接入
 

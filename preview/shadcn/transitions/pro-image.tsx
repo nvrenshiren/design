@@ -6,7 +6,7 @@ import { Dialog, DialogDescription, DialogOverlay, DialogPortal, DialogTitle, Di
 import { useMotionDemo } from "./hooks"
 import type { TransitionDemoProps } from "./types"
 
-const artwork = "/docs/transition-assets/sample-artwork.svg"
+const artwork = "./docs/transition-assets/sample-artwork.svg"
 const sliceCount = 48
 type ImagePhase = "idle" | "prepared" | "opening" | "open" | "closing"
 type ImageStyle = React.CSSProperties & Record<`--${string}`, string | number>

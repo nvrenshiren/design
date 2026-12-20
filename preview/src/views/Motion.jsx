@@ -99,7 +99,7 @@ function BrandExperiments({ theme, paused }) {
                 colorVariant="cohesion"
                 staticColors
                 theme={theme}
-                bundleUrl="/vendor/border-beam.js"
+                bundleUrl="./vendor/border-beam.js"
                 strength={1}
                 style={{
                   '--bb-border-width': beamSize === 'md' ? '2px' : '1px',
