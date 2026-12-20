@@ -20,7 +20,7 @@ export async function buildBorderBeam(root, { check = false } = {}) {
     banner: { js: '/* Generated from reference/border-beam by scripts/build-border-beam.mjs; styles compiled by Tailwind. */' },
   });
   const output = result.outputFiles[0].text + '\n';
-  for (const path of ['vendor/border-beam.js', 'dist/js/border-beam.js']) {
+  for (const path of ['vendor/border-beam.js', 'distribution/js/border-beam.js']) {
     const target = resolve(root, path);
     if (check) { if (await readFile(target, 'utf8').catch(() => '') !== output) throw new Error(`${path} is stale. Run node scripts/build-border-beam.mjs.`); }
     else await writeFile(target, output);

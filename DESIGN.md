@@ -204,7 +204,7 @@ whzhuke 的统一感来自稳定的品牌资产与使用规则，也来自克制
 
 ## Source and validation boundaries
 
-正式品牌规则见本页；Ant Design 与 shadcn 的实现入口和运行方式见 [README](README.md)；资源分发见 [dist/README.md](dist/README.md)。主题工厂、Token 生成器和 Tailwind 入口是配置事实源，编译文件与镜像不应手工编辑。
+正式品牌规则见本页；Ant Design 与 shadcn 的实现入口和运行方式见 [README](README.md)；资源分发见 [distribution/README.md](distribution/README.md)。主题工厂、Token 生成器和 Tailwind 入口是配置事实源，编译文件与镜像不应手工编辑。
 
 自有布局与状态样式使用 Tailwind，静态关键帧由正式插件生成，彩屑运行时通过结构化 CSSOM 创建。生成 CSS、第三方组件样式和 Token 快照是必要的运行资源，不属于手写样式源。实现边界见 [Tailwind 迁移记录](docs/tailwind-migration-2026-10-19.md)；Transitions 的动效参数与专门规则见 [核对记录](docs/transitions-fidelity-2026-10-19.md) 和 [Pro 动效说明](docs/pro-transitions-refinement-2026-10-19.md)。
 
@@ -277,7 +277,7 @@ shadcn 使用源码中的细边框、Card 轻阴影、Input／outline Button 的
 
 页面画布使用 `colorBgLayout`，卡片、导航和浮层使用各自的容器 Token。明暗表面通过 `surfaces` 集中配置，`canvasAtmosphere` 仅保留给已接入的可选装饰。文档主画布使用纯色，后台和长文避免铺设图形。
 
-品牌封面使用 `brand.cover` 的专用深底、正文、辅助文字和高亮按钮配对。用 `dist/graphics/cohesion-wave.mjs` 的静态波形延续标志折线的起伏。宽屏将波形放在标题右侧，窄屏置于操作区下方。图形只用于品牌或专题展示，业务按钮仍读取对应组件库的主色。
+品牌封面使用 `brand.cover` 的专用深底、正文、辅助文字和高亮按钮配对。用 `distribution/graphics/cohesion-wave.mjs` 的静态波形延续标志折线的起伏。宽屏将波形放在标题右侧，窄屏置于操作区下方。图形只用于品牌或专题展示，业务按钮仍读取对应组件库的主色。
 
 **The Visual Signature Rule.** 科技感与高级感来自明确的排版层级、精细的材质和有目的的动态反馈，不靠全屏霓虹、过多玻璃面或重复发光边框。whzhuke 绿承担主要操作与交互；浅色 C 端和内容页面可用青色、柠檬色的成对前景与浅表面，以及局部品牌渐变，建立更鲜明的内容节奏。后台、数据密集区和长文维持安静层级；所有产品主题都让成功、警告、错误、信息各自保留语义。首页可使用更鲜明的标题、紧凑的技术标签、局部渐变和有序数字。玻璃材质仅用于固定导航等薄层，面板和长文保持不透明、对比清楚。卡片只在需要表达可操作性或分组时形成独立表面，避免将每段内容都装入卡片。此规则参考 [Apple Human Interface Guidelines · Materials](https://developer.apple.com/design/human-interface-guidelines/materials)：材料用于区分前景导航与背景内容，避免在正文层滥用透明材质。
 
@@ -285,13 +285,13 @@ shadcn 使用源码中的细边框、Card 轻阴影、Input／outline Button 的
 
 **The Editorial Component Rule.** 内容发现页以一项重点内容建立首屏，再以精选卡片、作者、分类、时长和阅读入口延续浏览；内容管理仍采用可扫描的数据表格与批量操作。共用品牌和组件不要求共用页面密度。排版与布局规范应同时展示任务型工作区和编辑式内容版面，让接入团队能依据目标选择结构，而不是把管理界面缩小后用于 C 端。
 
-**The Signal Graphic Rule.** 波形、轨迹、节点和频谱可表达内容传播、数据关系或媒体状态；静态图形必须在去掉动效后仍能说明它是装饰还是信息。`dist/graphics/cohesion-signal.svg` 是可用于内容封面、专题主视觉或播放示例的静态信号图，`dist/graphics/cohesion-field.svg` 用于有留白的品牌背景。两项素材使用固定 Logo 色，均属于装饰图形；不能替代主色、链接或成功／警告／错误／信息语义。接入端应保留纯色背景回退和适当的浅深对比。
+**The Signal Graphic Rule.** 波形、轨迹、节点和频谱可表达内容传播、数据关系或媒体状态；静态图形必须在去掉动效后仍能说明它是装饰还是信息。`distribution/graphics/cohesion-signal.svg` 是可用于内容封面、专题主视觉或播放示例的静态信号图，`distribution/graphics/cohesion-field.svg` 用于有留白的品牌背景。两项素材使用固定 Logo 色，均属于装饰图形；不能替代主色、链接或成功／警告／错误／信息语义。接入端应保留纯色背景回退和适当的浅深对比。
 
 **The Motion Meaning Rule.** 只在用户操作、真实媒体状态或信息变化发生时触发动效，例如进度推进、内容切换和焦点转移。页面装饰不自动持续播放；状态文字、进度和关键内容在动画停止时仍可理解。沿用组件与产品的动效 token，优先动画化 opacity 或 transform；系统减少动效或用户暂停时，立即呈现完整的静态状态。媒体内容不同于状态颜色和按钮反馈，三者需分别表达。
 
 连接线、节点和轨道可作为 whzhuke 的辅助图形，在概览、空状态或品牌介绍等有空间的区域使用。优先选择轻量、静态的 SVG 或 CSS 图形，并提供纯色画布回退；纹理只放在页面画布层，高密度表格、表单和长文应位于清晰、不透明的内容表面上，也不在每个卡片内重复装饰。媒体内容可以在主题构图、图片处理与局部色块上变化，同时保留一致的标题、元信息和内容入口规则；此灵感参考 [Muse Group by COLLINS](https://wearecollins.com/case-studies/musegroup/)、[Netflix Queue by Pentagram](https://www.pentagram.com/work/netflix-queue) 与 [Spotify by COLLINS](https://wearecollins.com/case-studies/spotify/)，实际色值仍服从 whzhuke 品牌 Token。
 
-`dist/graphics/cohesion-field.svg` 是可选的连接场景素材，用于文档壳层和品牌介绍；`dist/graphics/cohesion-signal.svg` 是可选的波形和轨迹素材，用于内容封面、专题主视觉和媒体状态示例。两者均以固定 Logo 资产色绘制，属于装饰，不替代主色、链接或功能语义色。浅色与深色配对需分别检查背景和前景；减少动效偏好下保持静态即可。
+`distribution/graphics/cohesion-field.svg` 是可选的连接场景素材，用于文档壳层和品牌介绍；`distribution/graphics/cohesion-signal.svg` 是可选的波形和轨迹素材，用于内容封面、专题主视觉和媒体状态示例。两者均以固定 Logo 资产色绘制，属于装饰，不替代主色、链接或功能语义色。浅色与深色配对需分别检查背景和前景；减少动效偏好下保持静态即可。
 
 ## Shapes
 
@@ -301,9 +301,9 @@ shadcn 基础 `radius` 为（0.625rem）；默认根字号下为（10px），But
 
 ## Components
 
-主站使用 `ConfigProvider`、真实 Ant Design 组件、官方 `antd/dist/reset.css` 与运行时 CSS-in-JS，通过 `createCohesionTheme({ mode, compact, reducedMotion })` 接入。文档自有布局由 JSX 中的 `tw:` 工具类维护，`preview/tailwind.css` 编译为 `preview/tailwind.generated.css`。可选基础／Orb 的 `styles/cohesion-base.css` 是 `cb:` Tailwind 入口，消费者加载 `dist/css/cohesion-base.css` 并应用 `cohesion-base.classes.mjs` 的类组合，不再自动重置全局页面。接入见 [分发说明](dist/README.md)。
+主站使用 `ConfigProvider`、真实 Ant Design 组件、官方 `antd/dist/reset.css` 与运行时 CSS-in-JS，通过 `createCohesionTheme({ mode, compact, reducedMotion })` 接入。文档自有布局由 JSX 中的 `tw:` 工具类维护，`preview/tailwind.css` 编译为 `preview/tailwind.generated.css`。可选基础／Orb 的 `styles/cohesion-base.css` 是 `cb:` Tailwind 入口，消费者加载 `distribution/css/cohesion-base.css` 并应用 `cohesion-base.classes.mjs` 的类组合，不再自动重置全局页面。接入见 [分发说明](distribution/README.md)。
 
-shadcn/ui 的 27 个真实基础源码组件位于 `preview/shadcn/components/ui`，通过官方 CLI 获取，保留 variants；本地适配包括 `sc:` 前缀、React 18 的 Button／Input／Textarea `forwardRef`、Field／Card 前缀选择器和作用域 Portal。新增 Accordion、Collapsible、Avatar、InputGroup、Progress、Sonner 供交互扩展组合；Sonner（2.0.8）的主题从当前作用域读取，样式也注入相同 ShadowRoot。该预览是可查阅与接入的参考，现有 `dist` 主要分发 Ant Design 主题与历史参考，并非双体系生产组件包。shadcn 源码保留上游 MIT 声明；项目自身许可证尚未确定。
+shadcn/ui 的 27 个真实基础源码组件位于 `preview/shadcn/components/ui`，通过官方 CLI 获取，保留 variants；本地适配包括 `sc:` 前缀、React 18 的 Button／Input／Textarea `forwardRef`、Field／Card 前缀选择器和作用域 Portal。新增 Accordion、Collapsible、Avatar、InputGroup、Progress、Sonner 供交互扩展组合；Sonner（2.0.8）的主题从当前作用域读取，样式也注入相同 ShadowRoot。该预览是可查阅与接入的参考，现有 `distribution` 主要分发 Ant Design 主题与历史参考，并非双体系生产组件包。shadcn 源码保留上游 MIT 声明；项目自身许可证尚未确定。
 
 - **Buttons：** Ant Design 默认与主按钮移除底部投影，标签字重 500，Tabs 水平间隔 28px。主按钮突出当前任务，默认按钮承接次要操作。默认按钮的横向内边距由 `paddingContentHorizontal - lineWidth` 推导，垂直内边距为 0；hover／active 读取对应状态，loading／disabled 使用真实组件，深色保留工厂中的文字配对。
 - **Inputs / Fields：** 默认输入采用容器、边界与可读占位符；hover 使用主色悬停边界，focus 使用主色边界与 `controlOutline`。校验和错误就近说明，占位符不替代标签；头部尺寸摘要来自官方输入组件 token。

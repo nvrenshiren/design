@@ -152,7 +152,7 @@ node scripts/generate-shadcn-tokens.mjs
 # 修改预览源码后重新构建
 pnpm build
 
-# 校验预览构建与生成镜像，命令不会写入文件
+# 构建后校验预览、生成镜像与 dist/ 文件，命令不会写入文件
 pnpm check
 
 # 单独校验主题导出；旧命令 tokens/sync-tokens.mjs 仍可使用
@@ -163,9 +163,11 @@ node scripts/generate-antd-tokens.mjs --check
 
 [CI 工作流](.github/workflows/ci.yml) 在每次向任意分支推送时构建该次推送的最新提交。向 `main` 发起或更新 PR 时也会检查合并结果。可以在 GitHub 的 **Actions → CI** 中手动运行。
 
-CI 使用 Node.js 24 和 `package.json` 指定的 pnpm 版本，依次执行 `pnpm install --frozen-lockfile`、`pnpm build` 和 `pnpm check`。成功后可在运行页面下载保留 14 天的 `design-preview`。解压后在根目录运行 `node scripts/serve.mjs`，打开 [本地预览](http://127.0.0.1:8766/)。分发文件位于 `dist/`。
+CI 使用 Node.js 24 和 `package.json` 指定的 pnpm 版本，依次执行 `pnpm install --frozen-lockfile`、`pnpm build` 和 `pnpm check`。成功后可在运行页面下载保留 14 天的 `design-preview`。解压后在根目录运行 `node scripts/serve.mjs`，打开 [本地预览](http://127.0.0.1:8766/)。
 
-仅向 `main` 推送且构建校验通过后，CI 才会将本次预览包中的静态文件部署到 [GitHub Pages](https://nvrenshiren.github.io/design/)。仓库的 **Settings → Pages → Source** 选择 **GitHub Actions**。预览资源使用相对路径，兼容本地根目录和线上 `/design/` 子路径。
+`pnpm build` 每次重建根目录的 `dist/`，其中的 `index.html` 是网站入口。可将整个目录独立部署到静态服务器。`pnpm serve` 也从这里读取文件。可复制的组件与主题资源在仓库的 `distribution/` 中维护，构建后位于 `dist/dist/`，保留原有的站内下载地址。
+
+仅向 `main` 推送且构建校验通过后，CI 才会直接上传 `dist/` 到 [GitHub Pages](https://nvrenshiren.github.io/design/)。仓库的 **Settings → Pages → Source** 选择 **GitHub Actions**。预览资源使用相对路径，兼容本地根目录和线上 `/design/` 子路径。
 
 ## Ant Design React 产品接入
 
@@ -210,7 +212,7 @@ export default function Product() {
 }
 ```
 
-`mode` 接受 `light | dark`，`compact` 控制密度，`reducedMotion` 传入应用解析出的系统偏好或用户选择。工厂负责生成主题配置，系统主题监听、偏好持久化和 SSR 首屏策略由应用管理。可参考 `dist/react/hooks.jsx` 中的 `useCohesionTheme()` 与 `useReducedMotion()`。
+`mode` 接受 `light | dark`，`compact` 控制密度，`reducedMotion` 传入应用解析出的系统偏好或用户选择。工厂负责生成主题配置，系统主题监听、偏好持久化和 SSR 首屏策略由应用管理。可参考 `distribution/react/hooks.jsx` 中的 `useCohesionTheme()` 与 `useReducedMotion()`。
 
 需要消息、通知或确认对话框时，使用 `App.useApp()` 或官方 Hook，让它们继承当前主题上下文。静态 `message.xxx`、`Modal.xxx` 等方法不一定能读取业务根部的 `ConfigProvider`。主题用法见 [Ant Design 官方说明](https://ant.design/docs/react/customize-theme/)。
 
@@ -220,7 +222,7 @@ React 组件内部优先通过 `theme.useToken()` 读取当前上下文。Tailwi
 
 - [`tokens/tokens.css`](tokens/tokens.css)：官方 Token 的 `--ant-token-*` CSS 变量与旧版 `--color-*`、`--zk-*` 等兼容别名。
 - [`tokens/tokens.json`](tokens/tokens.json)：四种模式的官方基线、定制结果、差异与对比度检查记录。
-- [`dist/`](dist/README.md)：可复制的主题、Token 和品牌动效参考资源。
+- [`distribution/`](distribution/README.md)：可复制的主题、Token 和品牌动效参考资源。
 
 ```html
 <html data-theme="light" data-density="comfortable">
@@ -239,7 +241,7 @@ React 组件内部优先通过 `theme.useToken()` 读取当前上下文。Tailwi
 
 生成 CSS 通过 `data-theme="light|dark"` 和 `data-density="comfortable|compact"` 选择模式。它提供变量，不会单独创建 Ant Design 组件、行为或主题监听。JSON 是本项目的派生快照格式，不声明为 DTCG 标准，也不是原生平台资源包。
 
-旧 CSS 别名和 `dist/cohesion-tailwind.preset.js` 为已有项目保留；新 Ant Design 页面优先使用正式主题与官方 Token，不把旧色阶、Tailwind 适配器或演示样式发展为另一套事实源。
+旧 CSS 别名和 `distribution/cohesion-tailwind.preset.js` 为已有项目保留；新 Ant Design 页面优先使用正式主题与官方 Token，不把旧色阶、Tailwind 适配器或演示样式发展为另一套事实源。
 
 ## 动效规则
 
@@ -253,7 +255,7 @@ React 组件内部优先通过 `theme.useToken()` 读取当前上下文。Tailwi
 
 新增的 **43 项 shadcn Transitions 扩展**位于 shadcn/ui 的独立页签，采用 CSS3 优先、动态补间优先 Anime.js 的策略。它们与上述 27 类历史参考入口分别维护；新组件不会加载历史参考 iframe 或控制器。
 
-`ThinkingOrb` 与 `BorderBeam` 收纳在「品牌实验」，分别提供完整 **9 种智能状态**与 **5 种边框预设**，用于确有品牌表达需要的场景。它们是可选参考组件，不改变基础组件的内置行为。局部暂停服从全局偏好，切换与卸载清理循环及控制器。使用资源依赖、暂停与卸载方式见 [`dist/README.md`](dist/README.md)。
+`ThinkingOrb` 与 `BorderBeam` 收纳在「品牌实验」，分别提供完整 **9 种智能状态**与 **5 种边框预设**，用于确有品牌表达需要的场景。它们是可选参考组件，不改变基础组件的内置行为。局部暂停服从全局偏好，切换与卸载清理循环及控制器。使用资源依赖、暂停与卸载方式见 [`distribution/README.md`](distribution/README.md)。
 
 ## 架构与维护
 
@@ -279,14 +281,16 @@ preview/tailwind.generated.css       文档工具类编译产物
 preview/app.js + app.css              esbuild 生成的静态预览产物
 styles/cohesion-base.css              cb: 工具类编译入口，配合类组合模块
 vendor/                              固定版本的 React 与可选品牌动效资源
-dist/                                可复制分发文件；不是可清空的构建临时目录
+distribution/                        可复制的组件、图形、主题与生成镜像
+scripts/build-site.mjs               生成并校验独立静态站点
+dist/                                完整网站构建产物，由 Git 忽略
 reference/                           品牌动效的参考源码
 platforms.md                         跨端适配目标与实现边界
 ```
 
 预览把 Ant Design 编译进 `app.js`，并桥接已固定的全局 React 实例，避免重复加载 React。组件样式仍由 Ant Design 的运行时样式系统生成；静态预览构建不等同于启用了 Ant Design `zeroRuntime`。
 
-维护时从正式配置、JSX 工具类与结构化动效源码修改，再执行生成、构建和校验。不要直接编辑 Token、`preview/app.js`／`app.css`、`tailwind.generated.css`、`vendor/motion-reference.css` 或分发镜像。可选基础／Orb 需加载编译后的 `dist/css/cohesion-base.css` 并应用 `cohesion-base.classes.mjs` 类组合；详见 [分发说明](dist/README.md)。升级 Ant Design 时同时审查官方默认变化、主题差异、对比度记录、组件行为和四种模式。
+维护时从正式配置、JSX 工具类与结构化动效源码修改，再执行生成、构建和校验。不要直接编辑 Token、`preview/app.js`／`app.css`、`tailwind.generated.css`、`vendor/motion-reference.css` 或分发镜像。可选基础／Orb 需加载编译后的 `distribution/css/cohesion-base.css` 并应用 `cohesion-base.classes.mjs` 类组合；详见 [分发说明](distribution/README.md)。升级 Ant Design 时同时审查官方默认变化、主题差异、对比度记录、组件行为和四种模式。
 
 设计延续规则见 [`DESIGN.md`](DESIGN.md)。实现说明见 [Tailwind 迁移记录](docs/tailwind-migration-2026-10-19.md)、[Transitions 接入说明](docs/shadcn-transitions-2026-10-19.md)、[43 项动效核对](docs/transitions-fidelity-2026-10-19.md) 与 [Pro 动效说明](docs/pro-transitions-refinement-2026-10-19.md)。最近一次一致性检查见[审计记录](docs/design-system-consistency-audit-2026-11-03.md)；其中标明各项检查的日期与适用范围。
 

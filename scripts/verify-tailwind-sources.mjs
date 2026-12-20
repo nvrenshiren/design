@@ -32,6 +32,6 @@ async function inspect(directory) {
     }
   }
 }
-for (const directory of ['preview/src', 'preview/shadcn', 'reference', 'dist/react']) await inspect(directory);
+for (const directory of ['preview/src', 'preview/shadcn', 'reference', 'distribution/react']) await inspect(directory);
 if (errors.length) throw new Error(errors.join('\n'));
 console.log(`Tailwind source policy passed: ${entries.length} directive entries, ${retired.length} retired sheets absent, ${sourceFiles} component/config sources checked. CSS token snapshots, compiled output and third-party internals remain generated assets.`);

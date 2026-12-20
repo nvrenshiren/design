@@ -5,6 +5,7 @@ import { fileURLToPath } from 'node:url';
 import { buildShadcnStyles, buildDocumentStyles } from './build-shadcn-styles.mjs';
 import { buildBorderBeam } from './build-border-beam.mjs';
 import { radixShadowFocusPlugin } from './radix-shadow-focus.mjs';
+import { buildSite } from './build-site.mjs';
 
 const root = fileURLToPath(new URL('../', import.meta.url));
 const entry = resolve(root, 'preview/src/app.jsx');
@@ -107,7 +108,8 @@ async function main() {
       if (checked.error) throw checked.error;
       if (checked.status !== 0) throw new Error(`${script} --check failed.`);
     }
-    console.log('Preview bundle and generated mirrors are current.');
+    await buildSite(root, { check: true });
+    console.log('Preview bundle, generated mirrors and static site are current.');
     return;
   }
 
@@ -116,6 +118,7 @@ async function main() {
     await writeFile(file.path, file.contents);
     console.log(`Built ${relative(root, file.path).replaceAll('\\', '/')} (${(file.contents.byteLength / 1024).toFixed(1)} kB).`);
   }
+  await buildSite(root);
 }
 
 main().catch(error => {

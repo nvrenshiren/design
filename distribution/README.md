@@ -23,7 +23,7 @@ shadcn/ui 的真实源码在源仓库 `preview/shadcn/`。官方 Neutral 原始�
 ## 目录
 
 ```text
-dist/
+distribution/
 ├── theme/                          主题配置与运行时工厂
 │   ├── cohesion-theme.json
 │   ├── create-theme.mjs

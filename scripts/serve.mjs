@@ -4,9 +4,9 @@ import { realpath, stat } from 'node:fs/promises';
 import { extname, isAbsolute, relative, resolve, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
-const root = fileURLToPath(new URL('../', import.meta.url));
+const root = fileURLToPath(new URL('../dist/', import.meta.url));
 const host = '127.0.0.1';
-const publicFiles = new Set([
+export const publicFiles = new Set([
   '/index.html', '/README.md', '/DESIGN.md', '/platforms.md',
   '/preview/app.js', '/preview/app.css', '/preview/tailwind.generated.css', '/preview/shadcn/tokens.css',
   '/原色.png', '/白色.png', '/灰色.png',
@@ -45,7 +45,7 @@ function isWithin(directory, path) {
   return difference === '' || (!difference.startsWith(`..${sep}`) && difference !== '..' && !isAbsolute(difference));
 }
 
-function isPublic(pathname) {
+export function isPublic(pathname) {
   // The curated design specification is an intentional public resource.
   if (publicFiles.has(pathname)) return true;
   const segments = pathname.split('/').slice(1);

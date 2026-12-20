@@ -9,8 +9,8 @@ import {
   CheckCircleOutlined, ExpandOutlined, LoadingOutlined,
   PlayCircleOutlined, ReloadOutlined, RightOutlined,
 } from '@ant-design/icons';
-import ThinkingOrb from '../../../dist/react/ThinkingOrb.jsx';
-import BorderBeam from '../../../dist/react/BorderBeam.jsx';
+import ThinkingOrb from '../../../distribution/react/ThinkingOrb.jsx';
+import BorderBeam from '../../../distribution/react/BorderBeam.jsx';
 import { useFocusReturn } from '../useFocusReturn.js';
 import MotionReferences from './MotionReferences.jsx';
 

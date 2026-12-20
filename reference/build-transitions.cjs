@@ -115,7 +115,7 @@ output += `  };
 `;
 const css = await buildMotionReferenceStyles(process.cwd());
 const publicSnippets = JSON.stringify(Object.fromEntries(Object.entries(snippets).map(([slug, snippet]) => [slug, { ...snippet, html: decorateReferenceMarkup(snippet.html), rootClassName: referenceRootClasses, styleSource: 'reference/transitions/classes.mjs', stylesheet: './vendor/motion-reference.css' }])), null, 2) + '\n';
-const outputs = { 'vendor/transitions.js': output, 'dist/js/transitions.js': output, 'vendor/transitions-snippets.json': publicSnippets, 'vendor/motion-reference.css': css, 'vendor/transitions.css': css, 'dist/css/transitions.css': css };
+const outputs = { 'vendor/transitions.js': output, 'distribution/js/transitions.js': output, 'vendor/transitions-snippets.json': publicSnippets, 'vendor/motion-reference.css': css, 'vendor/transitions.css': css, 'distribution/css/transitions.css': css };
 for (const [name, expected] of Object.entries(outputs)) {
   if (process.argv.includes('--check')) {
     if (!fs.existsSync(name) || fs.readFileSync(name, 'utf8') !== expected) throw new Error(`${name} is stale. Run node reference/build-transitions.cjs.`);

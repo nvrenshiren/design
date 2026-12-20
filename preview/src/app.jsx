@@ -10,7 +10,7 @@ import zhCN from 'antd/locale/zh_CN';
 import { ArrowRightOutlined, DesktopOutlined, MenuOutlined, SearchOutlined, SunOutlined } from '@ant-design/icons';
 import 'antd/dist/reset.css';
 import { createCohesionTheme } from '../../theme/create-theme.mjs';
-import { useCohesionTheme, useReducedMotion } from '../../dist/react/hooks.jsx';
+import { useCohesionTheme, useReducedMotion } from '../../distribution/react/hooks.jsx';
 import { NAV, readRoute } from './meta.js';
 import { useFocusReturn } from './useFocusReturn.js';
 import Overview from './views/Overview.jsx';
